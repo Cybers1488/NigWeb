@@ -18,3 +18,37 @@ job-description-parabalani = Milites zelotae et gladii fidei. Sine timore in pug
 # Supervisors
 job-supervisors-ordo-lady = Domina Calicum
 job-supervisors-ordo-cenobiarca = Cenobiarca
+
+# Mob entities
+ent-MobHumanEucharistCenobiarca = Cenobiarca
+    .suffix = Ordo Carnis Truncatae
+    .desc = Commander of the Order of Severed Flesh.
+
+ent-MobHumanEucharistIatrosophista = Iatrosophista
+    .suffix = Ordo Carnis Truncatae
+    .desc = Healer of the Order, treating wounds with Scripture and alchemy.
+
+ent-MobHumanEucharistCalycifer = Calycifer
+    .suffix = Ordo Carnis Truncatae
+    .desc = Chalice bearer of the Order, collecting blood and flesh for the Altar.
+
+ent-MobHumanEucharistParabalani = Parabalani
+    .suffix = Ordo Carnis Truncatae
+    .desc = Heavy shock infantry of the Order of Severed Flesh.
+
+# Spawn points
+ent-SpawnPointCenobiarca = cenobiarca
+    .suffix = { ent-SpawnPointJobBase.suffix }
+    .desc = { ent-SpawnPointJobBase.desc }
+
+ent-SpawnPointIatrosophista = iatrosophista
+    .suffix = { ent-SpawnPointJobBase.suffix }
+    .desc = { ent-SpawnPointJobBase.desc }
+
+ent-SpawnPointCalycifer = calycifer
+    .suffix = { ent-SpawnPointJobBase.suffix }
+    .desc = { ent-SpawnPointJobBase.desc }
+
+ent-SpawnPointParabalani = parabalani
+    .suffix = { ent-SpawnPointJobBase.suffix }
+    .desc = { ent-SpawnPointJobBase.desc }

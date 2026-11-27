@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# ====================================================
+# Алхимические реакции варки стимуляторов и лекарств
+# ====================================================
+
+- type: reaction
+  id: ReactionMorsSancta
+  reactants:
+    Morphite:
+      amount: 1
+    Thaesium:
+      amount: 1
+    Lithium:
+      amount: 1
+  products:
+    MorsSancta: 3
+  priority: 1
+
+- type: reaction
+  id: ReactionSacramentumNigrum
+  reactants:
+    Morphite:
+      amount: 1
+    Mercury:
+      amount: 1
+    Sulfur:
+      amount: 1
+  products:
+    SacramentumNigrum: 3
+  priority: 1
+
+- type: reaction
+  id: ReactionPulvisVisionis
+  reactants:
+    Thaesium:
+      amount: 1
+    Potassium:
+      amount: 1
+    Phosphorus:
+      amount: 1
+  products:
+    PulvisVisionis: 3
+  priority: 1
+
+- type: reaction
+  id: ReactionUnguentumCarnis
+  reactants:
+    Tantalum:
+      amount: 1
+    Magnesium:
+      amount: 1
+    Selenium:
+      amount: 1
+  products:
+    UnguentumCarnis: 3
+  priority: 1
+
+- type: reaction
+  id: ReactionLiquorSanguinis
+  reactants:
+    Iron:
+      amount: 1
+    Copper:
+      amount: 1
+    Molybdenum:
+      amount: 1
+  products:
+    LiquorSanguinis: 3
+  priority: 1
+
+- type: reaction
+  id: ReactionEmplastrumOssium
+  reactants:
+    Molybdenum:
+      amount: 1
+    Phosphorus:
+      amount: 1
+    Iron:
+      amount: 1
+  products:
+    EmplastrumOssium: 3
+  priority: 1
+
+- type: reaction
+  id: ReactionOleumSedativum
+  reactants:
+    Cesium:
+      amount: 1
+    Sulfur:
+      amount: 1
+    Iodine:
+      amount: 1
+  products:
+    OleumSedativum: 3
+  priority: 1
+
+- type: reaction
+  id: ReactionAquaPurgatoria
+  reactants:
+    Europium:
+      amount: 1
+    Iodine:
+      amount: 1
+    Selenium:
+      amount: 1
+  products:
+    AquaPurgatoria: 3
+  priority: 1

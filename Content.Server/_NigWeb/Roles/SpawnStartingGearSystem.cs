@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 
+using Content.Server.Humanoid.Systems;
 using Content.Server.Station.Systems;
+using Content.Shared.Body.Systems;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 
@@ -19,7 +21,7 @@ public sealed class SpawnStartingGearSystem : EntitySystem
     {
         base.Initialize();
         Log.Info("[SpawnStartingGearSystem] Initializing SpawnStartingGearSystem...");
-        SubscribeLocalEvent<SpawnStartingGearComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<SpawnStartingGearComponent, MapInitEvent>(OnMapInit, after: [typeof(SharedBodySystem), typeof(RandomHumanoidAppearanceSystem)]);
     }
 
     private void OnMapInit(EntityUid uid, SpawnStartingGearComponent component, MapInitEvent args)

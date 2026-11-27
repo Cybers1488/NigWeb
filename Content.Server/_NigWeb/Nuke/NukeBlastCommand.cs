@@ -18,15 +18,15 @@ public sealed class NukeBlastCommand : IConsoleCommand
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        var netCoords = NetCoordinates.Invalid;
+        var mapCoords = MapCoordinates.Nullspace;
         if (shell.Player?.AttachedEntity != null)
         {
-            var xform = _entManager.GetComponent<TransformComponent>(shell.Player.AttachedEntity.Value);
-            netCoords = _entManager.GetNetCoordinates(xform.Coordinates);
+            var xformSys = _entManager.System<SharedTransformSystem>();
+            mapCoords = xformSys.GetMapCoordinates(shell.Player.AttachedEntity.Value);
         }
 
         var sys = _entManager.EntitySysManager.GetEntitySystem<HotlineNukeServerSystem>();
-        sys.BroadcastDetonation(netCoords);
+        sys.BroadcastDetonation(mapCoords);
         shell.WriteLine("Broadcasted Hotline Miami nuclear blast to all players.");
     }
 }

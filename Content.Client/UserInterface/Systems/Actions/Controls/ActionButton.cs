@@ -4,6 +4,7 @@ using System.Numerics;
 using Content.Client.Actions;
 using Content.Client.Actions.UI;
 using Content.Client.Cooldown;
+using Content.Client.Resources;
 using Content.Client.Stylesheets;
 using Content.Shared.Actions.Components;
 using Content.Shared.Charges.Systems;
@@ -11,6 +12,7 @@ using Content.Shared.Examine;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
+using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Input;
@@ -33,6 +35,16 @@ public sealed class ActionButton : Control, IEntityControl
     private bool _beingHovered;
     private bool _depressed;
     private bool _toggled;
+    private float _combatBlinkTimer;
+    private int _combatBlinkFrame = -1;
+
+    private static readonly string[] CombatBlinkFrames =
+    {
+        "/Textures/Interface/NigWeb/cmbt1_0.png",
+        "/Textures/Interface/NigWeb/cmbt1_1.png",
+        "/Textures/Interface/NigWeb/cmbt1_2.png",
+        "/Textures/Interface/NigWeb/cmbt0.png",
+    };
 
     public BoundKeyFunction? KeyBind
     {
@@ -366,7 +378,38 @@ public sealed class ActionButton : Control, IEntityControl
             Cooldown.FromTime(cooldown.Start, cooldown.End);
 
         if (_toggled != action.Toggled)
+        {
             _toggled = action.Toggled;
+            if (!action.Toggled)
+            {
+                _combatBlinkTimer = 0f;
+                _combatBlinkFrame = -1;
+                UpdateIcons();
+            }
+        }
+
+        if (IsCombatBlinkAction(action) && (action.Toggled || _controller?.SelectingTargetFor == Action?.Owner))
+        {
+            _combatBlinkTimer += args.DeltaSeconds;
+            var frameIdx = (int) (_combatBlinkTimer / 0.18f) % CombatBlinkFrames.Length;
+            if (frameIdx != _combatBlinkFrame)
+            {
+                _combatBlinkFrame = frameIdx;
+                var tex = IoCManager.Resolve<IResourceCache>().GetTexture(CombatBlinkFrames[frameIdx]);
+                SetActionIcon(tex);
+            }
+        }
+        else if (_combatBlinkFrame != -1)
+        {
+            _combatBlinkTimer = 0f;
+            _combatBlinkFrame = -1;
+        }
+    }
+
+    private static bool IsCombatBlinkAction(ActionComponent action)
+    {
+        return action.IconOn is SpriteSpecifier.Texture tex &&
+               tex.TexturePath.ToString().EndsWith("cmbt1_0.png", StringComparison.OrdinalIgnoreCase);
     }
 
     protected override void MouseEntered()

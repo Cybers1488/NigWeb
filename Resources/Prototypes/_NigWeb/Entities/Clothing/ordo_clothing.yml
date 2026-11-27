@@ -1,19 +1,19 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # ====================================================
-# ОДЕЖДА И БРОНЯ ОРДЕНА УСЕЧЕННОЙ ПЛОТИ (ORDO CARNIS TRUNCATAE)
+# ОДЕЖДА И БРОНЯ ОРДЕНА УСЕЧЕННОЙ ПЛОТИ — ORDO CARNIS TRUNCATAE
 # ====================================================
 
 # ----------------------------------------------------
-# 1. КЕНОБИАРХ (CENOBIARCA - ВЕРХОВНЫЙ ИНКВИЗИТОР)
+# 1. КЕНОБИАРХ — CENOBIARCA - ВЕРХОВНЫЙ ИНКВИЗИТОР
 # ----------------------------------------------------
 
-# Шлем колесницы (Lifeweb chariot / minotaur helm)
+# Шлем колесницы — Lifeweb chariot / minotaur helm
 - type: entity
   parent: ClothingHeadHelmetArmoredBase
   id: ClothingHeadHelmetNigWebChariot
-  name: Галеа Аурига Карнифичис
-  description: Кованый глухой шлем с узкой стальной решеткой визора. Хранит взор возницы Ордена от греховного мира и пламени бойни.
+  name: Galea Aurigae Carnificis
+  description: Кованый глухой шлем с узкой стальной решеткой визора для возницы Ордена.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Head/chariot_helmet.rsi
@@ -36,12 +36,12 @@
         Piercing: 0.45
         Heat: 0.65
 
-# Противогаз ветерана церкви (Lifeweb vchurch0 / vchurch1)
+# Противогаз ветерана церкви — Lifeweb vchurch0 / vchurch1
 - type: entity
   parent: ClothingMaskGas
   id: ClothingMaskGasNigWebVeteran
-  name: Ларва-Визориум Мортификаторис
-  description: Бронированная ритуальная маска-респиратор с окулярами из закаленного стекла и фильтрами от трупного смрада.
+  name: Larva Visorium Mortificatoris
+  description: Бронированная ритуальная маска с окулярами из закаленного стекла и фильтрами от трупного смрада.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Masks/veteran_church_mask.rsi
@@ -70,11 +70,11 @@
         Piercing: 0.75
         Heat: 0.7
 
-# Шляпа кенобиарха (Lifeweb inquisihat)
+# Шляпа кенобиарха — Lifeweb inquisihat
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatNigWebInquisitor
-  name: Галерус Инквизиторис Кенобиархи
+  name: Galerus Inquisitoris Cenobiarcae
   description: Тяжелая широкополая шляпа верховного кенобиарха из плотного черного сукна с кованой пряжкой Ордена.
   components:
   - type: Sprite
@@ -92,13 +92,14 @@
         Piercing: 0.8
         Heat: 0.8
 
-# Мантия верховного инквизитора (Lifeweb churchcoatALT2)
+# Мантия верховного инквизитора — Lifeweb churchcoatALT2
 - type: entity
   parent: ClothingOuterArmorBase
   id: ClothingOuterCoatNigWebInquisitor
-  name: Каппа Кенобиархи Мортификаторум
-  description: Длинный глухой церемониальный плащ верховного кенобиарха, отороченный тяжелой бронзовой цепью и гербами Ордена.
+  name: Cappa Cenobiarcae Mortificatorum
+  description: Длинный глухой церемониальный плащ верховного кенобиарха с бронзовой цепью и креплением для священного клинка.
   components:
+  - type: AllowSuitStorage
   - type: Sprite
     sprite: _NigWeb/Clothing/OuterClothing/inquisitor_coat_alt2.rsi
     state: icon
@@ -123,12 +124,12 @@
   - type: StaminaResistance
     damageCoefficient: 0.65
 
-# Древний золотой крест (Lifeweb oldcross)
+# Древний золотой крест — Lifeweb oldcross
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckNigWebOldCross
-  name: Крукс Пекторалис Долороза
-  description: Массивный наперсный крест из потемневшего серебра, хранящий внутри частицу мощей первомученика.
+  name: Crux Pectoralis Dolorosa
+  description: Массивный наперсный крест из потемневшего серебра с частицей сакральных мощей первомученика.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Neck/inquisitor_cross.rsi
@@ -150,12 +151,12 @@
         Slash: 0.9
         Piercing: 0.9
 
-# Ряса церкви (Lifeweb chaplain / chapblack_s)
+# Ряса церкви — Lifeweb chaplain / chapblack_s
 - type: entity
   parent: UnsensoredClothingUniformBase
   id: ClothingUniformNigWebChurch
-  name: Хабитус Экклезиастикус Карнифичис
-  description: Строгое монашеское облачение из плотной саржи, расшитое литургическими стигматами ордена.
+  name: Habitus Ecclesiasticus Carnificis
+  description: Строгое монашеское облачение из плотной саржи со стигматами Ордена.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Uniforms/church_uniform.rsi
@@ -163,11 +164,11 @@
   - type: Clothing
     sprite: _NigWeb/Clothing/Uniforms/church_uniform.rsi
 
-# Инквизиторские сапоги (Lifeweb inshoes)
+# Инквизиторские сапоги — Lifeweb inshoes
 - type: entity
   parent: ClothingShoesMilitaryBase
   id: ClothingShoesNigWebInquisitor
-  name: Калиги Инквизиторис Экзекраторис
+  name: Caligae Inquisitoris Execratoris
   description: Высокие сапоги из жесткой дубленой кожи с подбитыми железными гвоздями подошвами.
   components:
   - type: Sprite
@@ -185,14 +186,14 @@
         variation: 0.08
 
 # ----------------------------------------------------
-# 2. ИАТРОСОФИСТ (IATROSOPHISTA - ВРАЧ-ЭСКУЛАП)
+# 2. ИАТРОСОФИСТ — IATROSOPHISTA - ВРАЧ-ЭСКУЛАП
 # ----------------------------------------------------
 
-# Шляпа эскулапа (Lifeweb healerhat)
+# Шляпа эскулапа — Lifeweb healerhat
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatNigWebIatrosophista
-  name: Биретум Иатрософисти Анатомици
+  name: Biretum Iatrosophistae Anatomici
   description: Четырехугольный бархатный биретум ученого лекаря, постигшего таинства расчленения и врачевания плоти.
   components:
   - type: Sprite
@@ -201,13 +202,14 @@
   - type: Clothing
     sprite: _NigWeb/Clothing/Head/iatrosophista_hat.rsi
 
-# Ритуальный балахон эскулапа (Lifeweb esculap)
+# Ритуальный балахон эскулапа — Lifeweb esculap
 - type: entity
   parent: ClothingOuterBase
   id: ClothingOuterCoatNigWebIatrosophista
-  name: Скапуляре Иатрософисти Экзекутор
-  description: Тяжелый клеенчатый скапулярий лекаря-анатома, защищающий от брызг черной желчи и артериальной крови.
+  name: Scapulare Iatrosophistae Executoris
+  description: Тяжелый клеенчатый скапулярий лекаря-анатома со скрытыми кожаными ремнями для крепления клинка за плечами.
   components:
+  - type: AllowSuitStorage
   - type: Sprite
     sprite: _NigWeb/Clothing/OuterClothing/iatrosophista_robes.rsi
     state: icon
@@ -227,11 +229,11 @@
         Caustic: 0.4
         Heat: 0.8
 
-# Туника практикуса (Lifeweb practicus / practicus_s)
+# Туника практикуса — Lifeweb practicus / practicus_s
 - type: entity
   parent: UnsensoredClothingUniformBase
   id: ClothingUniformNigWebPracticus
-  name: Вестиментум Практици Карнифичис
+  name: Vestimentum Practici Carnificis
   description: Практичное облачение монастырского хирурга со множеством креплений для зажимов, пил и ланцетов.
   components:
   - type: Sprite
@@ -240,11 +242,11 @@
   - type: Clothing
     sprite: _NigWeb/Clothing/Uniforms/practicus_uniform.rsi
 
-# Сапоги практикуса (Lifeweb leatherboots)
+# Сапоги практикуса — Lifeweb leatherboots
 - type: entity
   parent: ClothingShoesBase
   id: ClothingShoesNigWebIatrosophista
-  name: Кальцеи Иатрософисти Анатомици
+  name: Calcei Iatrosophistae Anatomici
   description: Высокие сапоги из вываренной кожи, устойчивые к едким медицинским растворам и сукровице.
   components:
   - type: Sprite
@@ -259,15 +261,129 @@
         volume: -4
         variation: 0.08
 
+# Накидка молчания Lifeweb blackcape
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterBlackCape
+  name: Pallium Silentii Execratoris
+  description: Глухая черная накидка молчания из просмоленной саржи с глубоким откидным капюшоном и заспинными перевязями для тяжелого оружия.
+  components:
+  - type: AllowSuitStorage
+  - type: Sprite
+    sprite: _NigWeb/Clothing/OuterClothing/black_cape.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: icon-hooded
+      map: [ "foldedLayer" ]
+      visible: false
+  - type: Clothing
+    sprite: _NigWeb/Clothing/OuterClothing/black_cape.rsi
+    equipSound:
+      collection: NigWebClothEquip
+    unequipSound:
+      collection: NigWebClothEquip
+  - type: Foldable
+    canFoldInsideContainer: true
+  - type: FoldableClothing
+    foldedEquippedPrefix: hooded
+    foldedHeldPrefix: hooded
+  - type: Armor
+    coverage:
+    - Chest
+    - Groin
+    - Arm
+    - Leg
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.75
+        Piercing: 0.85
+        Caustic: 0.5
+        Heat: 0.8
+
+# Комбинезон Дженсена Lifeweb jensen
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: ClothingUniformJensen
+  name: Subvestis Anatomica Iatrosophisti
+  description: Облегающее сукно монастырского лекаря с анатомической фиксацией сухожилий и мускулов.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Clothing/Uniforms/jensen_uniform.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NigWeb/Clothing/Uniforms/jensen_uniform.rsi
+    equipSound:
+      collection: NigWebZipSound
+    unequipSound:
+      collection: NigWebZipSound
+
+# Маска арбитра Lifeweb arbiter
+- type: entity
+  parent: ClothingMaskBase
+  id: ClothingMaskArbiter
+  name: Larva Iudicis Arbitralis
+  description: Глухая ритуальная личина судии Ордена из вороненого серебра, внушающая священный ужас грешникам.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Clothing/Masks/arbiter_mask.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NigWeb/Clothing/Masks/arbiter_mask.rsi
+    equipSound:
+      collection: NigWebClothEquip
+    unequipSound:
+      collection: NigWebClothEquip
+  - type: IngestionBlocker
+  - type: IdentityBlocker
+
+# Перчатки фехтовальщика Lifeweb bast
+- type: entity
+  parent: ClothingHandsBase
+  id: ClothingHandsGlovesBast
+  name: Chirotheca Secatrix Anatomica
+  description: Перчатки тонкой выделки из кожи жертвенных агнцев с укрепленными фалангами для точных рассечений плоти.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Clothing/Gloves/bast_gloves.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NigWeb/Clothing/Gloves/bast_gloves.rsi
+    equipSound:
+      collection: NigWebClothEquip
+    unequipSound:
+      collection: NigWebClothEquip
+
+# Змеиный амулет Lifeweb snakeamulet
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckSnakeAmulet
+  name: Ouroboros Salvatorium Carnis
+  description: Древний ритуальный медальон обвивающего себя змея, сакральный знак врачевания через очистительное рассечение.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Clothing/Neck/snake_amulet.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NigWeb/Clothing/Neck/snake_amulet.rsi
+    quickEquip: true
+    slots:
+    - neck
+    equipSound:
+      collection: NigWebAmuletEquip
+    unequipSound:
+      collection: NigWebAmuletEquip
+
 # ----------------------------------------------------
-# 3. СЛУЖИТЕЛЬ ЧАШИ КАЗНИ (CALYCIFER - ТАНАТИ-ПОСЛУШНИК)
+# 3. СЛУЖИТЕЛЬ ЧАШИ КАЗНИ — CALYCIFER - ТАНАТИ-ПОСЛУШНИК
 # ----------------------------------------------------
 
-# Капюшон служителя чаши (Lifeweb culthood / chaplain_hood)
+# Капюшон служителя чаши — Lifeweb culthood / chaplain_hood
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHoodNigWebCalycifer
-  name: Капуциум Калицифери Сангвинис
+  name: Caputium Calyciferi Sanguinis
   description: Остроконечный монашеский капюшон смирения, укрывающий чело служителя Священной Чаши.
   components:
   - type: Sprite
@@ -276,13 +392,14 @@
   - type: Clothing
     sprite: _NigWeb/Clothing/Head/calycifer_hood.rsi
 
-# Ритуальное одеяние танати (Lifeweb thanatiblack)
+# Жертвенная ряса послушника Ордена
 - type: entity
   parent: ClothingOuterBase
   id: ClothingOuterRobesNigWebThanati
-  name: Тога Танатофори Сакрификалис
-  description: Траурная роба с алыми подолами, пропитанная ароматами мирры и запекшейся жертвенной крови.
+  name: Toga Sacrificalis Calyciferi
+  description: Траурная роба с алыми подолами, пропитанная ароматами мирры и запекшейся жертвенной крови, с перевязью для орудий заклания.
   components:
+  - type: AllowSuitStorage
   - type: Sprite
     sprite: _NigWeb/Clothing/OuterClothing/thanati_robes.rsi
     state: icon
@@ -301,11 +418,11 @@
         Piercing: 0.85
         Heat: 0.75
 
-# Власяница консита (Lifeweb consyte / consyte_s)
+# Власяница консита — Lifeweb consyte / consyte_s
 - type: entity
   parent: UnsensoredClothingUniformBase
   id: ClothingUniformNigWebCalycifer
-  name: Туника Калицифери Долороза
+  name: Tunica Calyciferi Dolorosa
   description: Льняная простая туника послушника, несущего сосуд искупления сквозь юдоли скорби.
   components:
   - type: Sprite
@@ -314,11 +431,11 @@
   - type: Clothing
     sprite: _NigWeb/Clothing/Uniforms/calycifer_uniform.rsi
 
-# Башмаки послушника (Lifeweb leatherboots)
+# Башмаки послушника — Lifeweb leatherboots
 - type: entity
   parent: ClothingShoesBase
   id: ClothingShoesNigWebCalycifer
-  name: Кальцеи Калицифери Сакрати
+  name: Calcei Calyciferi Sacrati
   description: Мягкие кожаные кальцеи для бесшумной поступи во время богослужений и жертвоприношений.
   components:
   - type: Sprite
@@ -334,15 +451,15 @@
         variation: 0.08
 
 # ----------------------------------------------------
-# 4. ПАРАБАЛАН (PARABALANI - ТЯЖЕЛЫЙ ШТУРМОВИК)
+# 4. ПАРАБАЛАН — PARABALANI - ТЯЖЕЛЫЙ ШТУРМОВИК
 # ----------------------------------------------------
 
-# Шлем парабалана (Lifeweb censor)
+# Шлем парабалана — Lifeweb censor
 - type: entity
   parent: ClothingHeadHelmetArmoredBase
   id: ClothingHeadHelmetNigWebParabalani
-  name: шлем парабалана
-  description: Массивный глухой стальной шлем с крестообразным забралом. Ограничивает обзор, но защищает от любых ударов судьбы.
+  name: Galea Ferrata Parabalani
+  description: Кованый глухой шелом с крестообразным визором для штурмовой когорты Ордена.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Head/parabalani_helmet.rsi
@@ -365,13 +482,14 @@
         Piercing: 0.45
         Heat: 0.65
 
-# Панцирь парабалана (Lifeweb marduk)
+# Панцирь парабалана — Lifeweb marduk
 - type: entity
   parent: ClothingOuterArmorBase
   id: ClothingOuterArmorNigWebParabalani
-  name: панцирь парабалана
-  description: Тяжелейший латный доспех Мардука, выкованный для прорыва вражеских рядов во имя Матери Бойни.
+  name: Lorica Segmentata Mortificatoris
+  description: Тяжелый латный панцирь штурмовика Ордена с заспинными крюками для ношения молота и секиры.
   components:
+  - type: AllowSuitStorage
   - type: Sprite
     sprite: _NigWeb/Clothing/OuterClothing/parabalani_armor.rsi
     state: icon
@@ -398,12 +516,12 @@
   - type: StaminaResistance
     damageCoefficient: 0.5
 
-# Поддоспешник ординатора (Lifeweb ordinator / ordinator_s)
+# Поддоспешник ординатора — Lifeweb ordinator / ordinator_s
 - type: entity
   parent: UnsensoredClothingUniformBase
   id: ClothingUniformNigWebParabalani
-  name: Субармалис Ординаторис Мортификатор
-  description: Стеганый поддоспешник из просмоленной многослойной ткани, поглощающий дробящие удары под тяжелыми латами.
+  name: Subarmalis Ordinatoris Mortificator
+  description: Стеганый поддоспешник из просмоленной ткани, поглощающий дробящие удары под тяжелыми латами.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Uniforms/parabalani_uniform.rsi
@@ -411,12 +529,12 @@
   - type: Clothing
     sprite: _NigWeb/Clothing/Uniforms/parabalani_uniform.rsi
 
-# Кованые сапоги парабалана (Lifeweb ironboots)
+# Кованые сапоги парабалана — Lifeweb ironboots
 - type: entity
   parent: ClothingShoesMilitaryBase
   id: ClothingShoesNigWebParabalaniIron
-  name: кованые сапоги парабалана
-  description: Тяжелые стальные сапоги. Каждый шаг звучит как поступь самой смерти.
+  name: Ocrea Ferrata Parabalani
+  description: Тяжелые стальные поножи и подкованные сапоги для сокрушения костей под ногами.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Shoes/parabalani_ironboots.rsi
@@ -432,13 +550,14 @@
         volume: 0
         variation: 0.08
 
-# Одеяние Танати парабалана (Lifeweb thanatiblack с откидным капюшоном)
+# Чёрная ряса парабалана с откидным капюшоном
 - type: entity
   parent: ClothingOuterStorageToggleableBase
   id: ClothingOuterRobesNigWebParabalaniThanati
-  name: Кукулла Танатофори Парабалани
-  description: Тяжелая черная монашеская кукулла с глубоким капюшоном. Скрывает силуэт штурмовика Ордена, готового нести мученическую смерть.
+  name: Cuculla Sacra Parabalani
+  description: Тяжелая черная монашеская кукулла с глубоким капюшоном и системой ремней для двуручного оружия.
   components:
+  - type: AllowSuitStorage
   - type: Sprite
     sprite: _NigWeb/Clothing/OuterClothing/parabalani_thanatiblack.rsi
     state: icon
@@ -468,12 +587,12 @@
   - type: StaminaResistance
     damageCoefficient: 0.6
 
-# Капюшон одеяния Танати (Lifeweb thanatiblack_hood)
+# Чёрный капюшон парабалана
 - type: entity
   parent: ClothingHeadHatHoodWinterBase
   id: ClothingHeadHoodNigWebParabalaniThanati
-  name: капюшон Танати
-  description: Глубокий глухой капюшон из черной материи, скрывающий лицо и защищающий от осколков.
+  name: Caputium Nigrum Parabalani
+  description: Черный глухой капюшон послушника погребального обряда, поглощающий свет.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Head/parabalani_hood.rsi
@@ -494,12 +613,12 @@
         Piercing: 0.55
         Heat: 0.65
 
-# Церковный противогаз парабалана (Lifeweb church0 / church1 с боевым режимом)
+# Церковный противогаз парабалана — Lifeweb church0 / church1 с боевым режимом
 - type: entity
   parent: ClothingMaskGas
   id: ClothingMaskGasNigWebChurch
-  name: Ларва Пургаторис Экклезиастици
-  description: Металлическая глухая маска с респираторной решеткой и защитными линзами для очищения склепов кадилом и клинком.
+  name: Larva Purgatoris Ecclesiastici
+  description: Металлическая глухая маска с респираторной решеткой и защитными линзами для очищения склепов.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Masks/church_mask.rsi
@@ -528,11 +647,11 @@
         Piercing: 0.70
         Heat: 0.65
 
-# Сапоги бастарда (Lifeweb bastard)
+# Сапоги бастарда — Lifeweb bastard
 - type: entity
   parent: ClothingShoesMilitaryBase
   id: ClothingShoesNigWebBastard
-  name: Калиги Феррата Парабалани
+  name: Caligae Ferrata Parabalani
   description: Окованные железом штурмовые калиги с массивными защитными накладками на голень и носок.
   components:
   - type: Sprite
@@ -549,12 +668,12 @@
         volume: -1
         variation: 0.08
 
-# Форма душегуба (Lifeweb soulbreaker / soulbreaker_s)
+# Форма душегуба — Lifeweb soulbreaker / soulbreaker_s
 - type: entity
   parent: UnsensoredClothingUniformBase
   id: ClothingUniformNigWebSoulbreaker
-  name: форма душегуба
-  description: Черная боевая униформа с коваными застежками и плотными галифе, созданная для вылазок и тяжелых боев.
+  name: Habitus Fractoris Animarum
+  description: Черное боевое облачение сокрушителя душ из дубленой кожи с коваными застежками.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Uniforms/soulbreaker_uniform.rsi
@@ -562,12 +681,12 @@
   - type: Clothing
     sprite: _NigWeb/Clothing/Uniforms/soulbreaker_uniform.rsi
 
-# Крест святого Антония (Lifeweb ccross)
+# Крест святого Антония — Lifeweb ccross
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckNigWebCCross
-  name: Энколпион Санкти Патрони
-  description: Сакральный нагрудный энколпион с ликом Святого Покровителя, благословляющий на безжалостную священную сечу.
+  name: Encolpion Sancti Patroni
+  description: Сакральный нагрудный энколпион с ликом Святого Покровителя, благословляющий на безжалостную сечу.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Neck/ccross_amulet.rsi
@@ -589,12 +708,12 @@
         Slash: 0.90
         Piercing: 0.90
 
-# Оковы покаяния (Lifeweb shackles)
+# Оковы покаяния — Lifeweb shackles
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckNigWebShackles
-  name: оковы покаяния
-  description: Ржавые железные колодки и цепи, добровольно носимые на шее в знак вечного искупления грехов плоти.
+  name: Vincula Poenitentiae Carnis
+  description: Ржавые железные колодки и цепи добровольного смирения, скрепленные обетом вечной муки.
   components:
   - type: Sprite
     sprite: _NigWeb/Clothing/Neck/shackles_amulet.rsi

@@ -1,0 +1,495 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseItem
+  id: NigWebJarElementBase
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Bottle
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+  - type: RefillableSolution
+    solution: jar
+  - type: DrainableSolution
+    solution: jar
+  - type: ExaminableSolution
+    solution: jar
+    exactVolume: true
+  - type: DrawableSolution
+    solution: jar
+  - type: SolutionTransfer
+    maxTransferAmount: 50
+    canChangeTransferAmount: true
+  - type: SolutionItemStatus
+    solution: jar
+  - type: UserInterface
+    interfaces:
+      enum.TransferAmountUiKey.Key:
+        type: TransferAmountBoundUserInterface
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:SpillBehavior
+        solution: jar
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [Destruction]
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarIron
+  name: Vas Elementale Ferrum
+  description: Запечатанный алхимический кувшин с 200 единицами раствора железа.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: iron
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Iron
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarMagnesium
+  name: Vas Elementale Magnesium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора магния.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: magnesium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Magnesium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarIodine
+  name: Vas Elementale Iodium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора йода.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: iodine
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Iodine
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarPhosphorus
+  name: Vas Elementale Phosphorus
+  description: Запечатанный алхимический кувшин с 200 единицами раствора фосфора.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: phosphorus
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Phosphorus
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarSulfur
+  name: Vas Elementale Sulfur
+  description: Запечатанный алхимический кувшин с 200 единицами раствора серы.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: sulfur
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Sulfur
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarPotassium
+  name: Vas Elementale Kalium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора калия.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: potassium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Potassium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarCopper
+  name: Vas Elementale Cuprum
+  description: Запечатанный алхимический кувшин с 200 единицами раствора меди.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: copper
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Copper
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarMercury
+  name: Vas Elementale Hydrargyrum
+  description: Запечатанный алхимический кувшин с 200 единицами раствора ртути.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: mercury
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Mercury
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarBarium
+  name: Vas Elementale Barium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора бария.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: barium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Barium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarLithium
+  name: Vas Elementale Lithium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора лития.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: lithium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Lithium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarIridium
+  name: Vas Elementale Iridium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора иридия.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: iridium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Iridium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarCesium
+  name: Vas Elementale Caesium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора цезия.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: cesium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Cesium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarGallium
+  name: Vas Elementale Gallium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора галлия.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: gallium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Gallium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarSelenium
+  name: Vas Elementale Selenium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора селена.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: selenium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Selenium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarMolybdenum
+  name: Vas Elementale Molybdenum
+  description: Запечатанный алхимический кувшин с 200 единицами раствора молибдена.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: molybdenum
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Molybdenum
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarThorium
+  name: Vas Elementale Thorium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора тория.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: thorium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Thorium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarTantalum
+  name: Vas Elementale Tantalum
+  description: Запечатанный алхимический кувшин с 200 единицами раствора тантала.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: tantalum
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Tantalum
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarEuropium
+  name: Vas Elementale Europium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора европия.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: europium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Europium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarLutetium
+  name: Vas Elementale Lutetium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора лютеция.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: lutetium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Lutetium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarHassium
+  name: Vas Elementale Hassium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора хассия.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: hassium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Hassium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarThaesium
+  name: Vas Elementale Thaesium
+  description: Запечатанный алхимический кувшин с 200 единицами сакрального тезия.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: thaesium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Thaesium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarTechnetium
+  name: Vas Elementale Technetium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора технеция.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: technetium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Technetium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarRellurium
+  name: Vas Elementale Rellurium
+  description: Запечатанный алхимический кувшин с 200 единицами смертоносного реллурия.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: rellurium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Rellurium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarCalifornium
+  name: Vas Elementale Californium
+  description: Запечатанный алхимический кувшин с 200 единицами раствора калифорния.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: californium
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Californium
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarMorphite
+  name: Vas Elementale Morphitum
+  description: Запечатанный алхимический кувшин с 200 единицами опийного морфита.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: morphite
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: Morphite
+          Quantity: 200
+
+- type: entity
+  parent: NigWebJarElementBase
+  id: NigWebJarAcid
+  name: Vas Elementale Acidum
+  description: Запечатанный алхимический кувшин с 200 единицами едкой алхимической кислоты.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/element_jars.rsi
+    state: acid
+  - type: SolutionContainerManager
+    solutions:
+      jar:
+        maxVol: 200
+        reagents:
+        - ReagentId: SulfuricAcid
+          Quantity: 200

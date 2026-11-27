@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BookBase
+  id: NigWebBookAlchemicalTreatise
+  name: "Liber Iatrosophici: De Arte Alchemica"
+  description: Потертая книга в дубленой коже внутри записи по котлу 26 элементов и все рецепты снадобий Ордена
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/books.rsi
+    layers:
+    - state: paper_blood
+    - state: cover_strong
+      color: "#2b1416"
+    - state: decor_wingette_circle
+      color: "#b38c4d"
+    - state: icon_chemical
+      color: "#d4af37"
+    - state: detail_bookmark
+      color: "#8b0000"
+  - type: Paper
+    content: book-text-iatrosophist-alchemy
+    editingDisabled: true
+    contentSize: 50000

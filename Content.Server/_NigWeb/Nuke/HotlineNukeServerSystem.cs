@@ -2,14 +2,13 @@
 
 using Content.Shared._NigWeb.Nuke;
 using Robust.Shared.Map;
-using Robust.Shared.Player;
 
 namespace Content.Server._NigWeb.Nuke;
 
 public sealed class HotlineNukeServerSystem : EntitySystem
 {
-    public void BroadcastDetonation(NetCoordinates coords)
+    public void BroadcastDetonation(MapCoordinates coordinates)
     {
-        RaiseNetworkEvent(new NukeDetonationCinematicEvent(coords), Filter.Broadcast());
+        RaiseNetworkEvent(new NukeDetonationCinematicEvent(coordinates));
     }
 }

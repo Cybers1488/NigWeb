@@ -18,6 +18,8 @@ public sealed class HotlineNukeSystem : EntitySystem
 
     private HotlineNukeOverlay _overlay = default!;
 
+    public static bool IsCinematicActive;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -32,23 +34,39 @@ public sealed class HotlineNukeSystem : EntitySystem
     {
         base.Shutdown();
         _overlayManager.RemoveOverlay(_overlay);
+        IsCinematicActive = false;
+    }
+
+    public override void FrameUpdate(float frameTime)
+    {
+        base.FrameUpdate(frameTime);
+
+        if (_overlay.IsActive)
+        {
+            IsCinematicActive = true;
+        }
+        else if (IsCinematicActive)
+        {
+            IsCinematicActive = false;
+        }
     }
 
     private void OnNukeDetonation(NukeDetonationCinematicEvent ev)
     {
-        TriggerCinematic(GetCoordinates(ev.Coordinates));
+        TriggerCinematic(ev.Coordinates);
     }
 
-    public void TriggerCinematic(EntityCoordinates? coordinates = null)
+    public void TriggerCinematic(MapCoordinates? coordinates = null)
     {
         _overlay.StartTime = _timing.RealTime.TotalSeconds;
         _overlay.Epicenter = coordinates;
         _overlay.IsActive = true;
+        IsCinematicActive = true;
 
         _audio.PlayGlobal(
             "/Audio/_NigWeb/Nuke/nuclear_blast.ogg",
             Filter.Local(),
             false,
-            AudioParams.Default.WithVolume(4.0f));
+            AudioParams.Default.WithVolume(5.0f));
     }
 }

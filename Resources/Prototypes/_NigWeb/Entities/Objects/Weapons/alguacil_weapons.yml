@@ -9,7 +9,7 @@
 
 # Combat Gladius
 - type: entity
-  name: Гладиус Карнифичина Экзекутор
+  name: Gladius Carnificina Executor
   parent: [ BaseSword, BaseSecurityContraband ]
   id: WeaponGladius
   description: Двуручный боевой гладиус Ордена Усеченной Плоти с широким листовидным клинком. Создан для сокрушительного двуручного хвата, вспарывающего кости и плоть грешников во имя Матери Бойни.
@@ -53,7 +53,7 @@
 - type: entity
   parent: [ ClothingBeltBase, BaseSecurityContraband ]
   id: GladiusSheath
-  name: Тека Гладии Карнифичис
+  name: Theca Gladii Carnificis
   description: Сакральные ножны из тисненой сыромятной кожи и черненой бронзы для надежного ношения клинка на поясе или спине.
   components:
   - type: Sprite
@@ -86,12 +86,14 @@
         whitelist:
           tags:
           - Gladius
+          - NigWeaponBroadsword
   - type: ItemMapper
     mapLayers:
-      sheath-full:
+      sheath-blade:
         whitelist:
           tags:
           - Gladius
+          - NigWeaponBroadsword
   - type: Appearance
 
 # Magnum 66 Pistol
@@ -206,7 +208,7 @@
 - type: entity
   parent: Candle
   id: AlguacilCandle
-  name: Цереус Экпиационис
+  name: Cereus Expiationis
   description: Толстая сакральная свеча из очищенного топленого жира, возжигаемая во время литургий и искупления грехов плоти.
   components:
   - type: Sprite
@@ -221,7 +223,7 @@
 - type: entity
   parent: CandleInfinite
   id: AlguacilCandleLit
-  name: Цереус Экпиационис
+  name: Cereus Expiationis
   suffix: Lit
   components:
   - type: Sprite

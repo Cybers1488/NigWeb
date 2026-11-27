@@ -31,12 +31,9 @@ public sealed class ClientLightbeamSystem : VisualizerSystem<LightbeamComponent>
         // FacingLeft == false -> scale.X = 1f (faces Right towards target)
         var facingLeft = AppearanceSystem.TryGetData<bool>(uid, LightbeamVisuals.FacingLeft, out var f, args.Component) ? f : component.FacingLeft;
         _sprite.SetScale((uid, args.Sprite), new Vector2(facingLeft ? -1f : 1f, 1f));
-        Log.Debug($"[ClientLightbeamSystem] Processing Entity {uid}: FacingLeft={facingLeft}, ScaleX={(facingLeft ? -1f : 1f)}");
 
         if (AppearanceSystem.TryGetData<LightbeamState>(uid, LightbeamVisuals.State, out var state, args.Component))
         {
-            Log.Debug($"[ClientLightbeamSystem] Processing Entity {uid} with State={state}");
-
             string targetState = state switch
             {
                 LightbeamState.Idle => "idle",

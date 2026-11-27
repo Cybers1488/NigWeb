@@ -28,12 +28,9 @@ public sealed class ClientFlyingFlowerSystem : VisualizerSystem<FlyingFlowerComp
 
         var facingLeft = AppearanceSystem.TryGetData<bool>(uid, FlyingFlowerVisuals.FacingLeft, out var f, args.Component) ? f : component.FacingLeft;
         _sprite.SetScale((uid, args.Sprite), new Vector2(facingLeft ? -1f : 1f, 1f));
-        Log.Debug($"[ClientFlyingFlowerSystem] Processing Entity {uid}: FacingLeft={facingLeft}");
 
         if (AppearanceSystem.TryGetData<FlyingFlowerState>(uid, FlyingFlowerVisuals.State, out var state, args.Component))
         {
-            Log.Debug($"[ClientFlyingFlowerSystem] Processing Entity {uid} with State={state}");
-
             string targetState = state switch
             {
                 FlyingFlowerState.Idle => "idle",

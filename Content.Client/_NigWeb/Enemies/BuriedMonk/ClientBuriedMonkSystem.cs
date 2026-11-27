@@ -32,13 +32,10 @@ public sealed class ClientBuriedMonkSystem : VisualizerSystem<BuriedMonkComponen
         // FacingLeft == false -> scale.X = 1f (faces Right towards target)
         var facingLeft = AppearanceSystem.TryGetData<bool>(uid, BuriedMonkVisuals.FacingLeft, out var f, args.Component) ? f : component.FacingLeft;
         _sprite.SetScale((uid, args.Sprite), new Vector2(facingLeft ? -1f : 1f, 1f));
-        Log.Debug($"[ClientBuriedMonkSystem] Processing Entity {uid}: FacingLeft={facingLeft}, ScaleX={(facingLeft ? -1f : 1f)}");
 
         // Apply state animation
         if (AppearanceSystem.TryGetData<BuriedMonkState>(uid, BuriedMonkVisuals.State, out var state, args.Component))
         {
-            Log.Debug($"[ClientBuriedMonkSystem] Processing Entity {uid} with State={state}");
-
             string targetState = state switch
             {
                 BuriedMonkState.Idle => "idle",

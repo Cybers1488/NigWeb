@@ -44,7 +44,6 @@ public sealed class EternalSummonerVisualsSystem : VisualizerSystem<EternalSummo
             {
                 args.Sprite.LayerSetState(0, "body_idle");
                 args.Sprite.LayerSetState(1, headState);
-                Log.Debug($"[EternalSummonerVisualsSystem] Updated {uid}: Body=body_idle, Head={headState}");
             }
             else
             {
@@ -55,7 +54,6 @@ public sealed class EternalSummonerVisualsSystem : VisualizerSystem<EternalSummo
                     _ => "composite_elder_idle"
                 };
                 args.Sprite.LayerSetState(0, compositeState);
-                Log.Debug($"[EternalSummonerVisualsSystem] Updated {uid} composite: {compositeState}");
             }
         }
     }

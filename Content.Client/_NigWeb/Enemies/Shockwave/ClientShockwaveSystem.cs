@@ -25,8 +25,6 @@ public sealed class ClientShockwaveSystem : VisualizerSystem<ShockwaveComponent>
 
         if (AppearanceSystem.TryGetData<ShockwaveState>(uid, ShockwaveVisuals.State, out var state, args.Component))
         {
-            Log.Debug($"[ClientShockwaveSystem] Processing Entity {uid} with State={state}");
-
             string targetState = state switch
             {
                 ShockwaveState.Spawn => "spawn",

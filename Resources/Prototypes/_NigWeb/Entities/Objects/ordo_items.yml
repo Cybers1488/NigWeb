@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Calix Carnificinae (Чаша Мясницкой Казни)
+# Calix Carnificinae - Чаша Мясницкой Казни
 - type: entity
   parent: DrinkBase
   id: NigWebChalice
-  name: Каликс Карнифичина Сангвинолентус
+  name: Calix Carnificinae Sanguinolentus
   description: Древняя чеканная чаша из серебра для сбора священной сукровицы и проведения литургий вознесения во славу Матери Бойни.
   components:
   - type: Sprite
@@ -21,11 +21,11 @@
     materialComposition:
       Silver: 200
 
-# Жертвенный кинжал Танати (Lifeweb pdagger / dagger)
+# Жертвенный кинжал Танати
 - type: entity
   parent: BaseKnife
   id: WeaponMeleeNigWebSacrificialDagger
-  name: Пугио Сакрификалис Экзекутор
+  name: Pugio Sacrificalis Executor
   description: Острый ритуальный пугио с глубоким кровостоком и гравированными анафемами Ордена Усеченной Плоти.
   components:
   - type: Sprite
@@ -41,3 +41,9 @@
         Slash: 8
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
+  - type: Clothing
+    sprite: _NigWeb/Objects/Weapons/sacrificial_dagger.rsi
+    quickEquip: false
+    slots:
+    - Belt
+    - SuitStorage

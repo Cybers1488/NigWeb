@@ -7,8 +7,8 @@
 - type: entity
   parent: [BaseItem, BaseMinorContraband]
   id: NigWeaponExecutionerAxe
-  name: NigWeapon Securis Carnificis
-  description: An executioner's hand axe forged for decisive decapitations. Deals modest damage in open combat, but cleaves heads from shoulders in executions.
+  name: Securis Carnificis Sacrata
+  description: Тяжелая ритуальная секира палача для показательного усечения голов и плоти во славу Ордена.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_axe.rsi

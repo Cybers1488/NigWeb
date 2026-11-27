@@ -31,12 +31,9 @@ public sealed class ClientBigGunnerSystem : VisualizerSystem<BigGunnerComponent>
         // FacingLeft == false -> scale.X = 1f (faces Right towards target)
         var facingLeft = AppearanceSystem.TryGetData<bool>(uid, BigGunnerVisuals.FacingLeft, out var f, args.Component) ? f : component.FacingLeft;
         _sprite.SetScale((uid, args.Sprite), new Vector2(facingLeft ? -1f : 1f, 1f));
-        Log.Debug($"[ClientBigGunnerSystem] Processing Entity {uid}: FacingLeft={facingLeft}, ScaleX={(facingLeft ? -1f : 1f)}");
 
         if (AppearanceSystem.TryGetData<BigGunnerState>(uid, BigGunnerVisuals.State, out var state, args.Component))
         {
-            Log.Debug($"[ClientBigGunnerSystem] Processing Entity {uid} with State={state}");
-
             string targetState = state switch
             {
                 BigGunnerState.Idle => "idle",

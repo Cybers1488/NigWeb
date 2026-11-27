@@ -11,9 +11,9 @@ namespace Content.Shared._NigWeb.Nuke;
 [Serializable, NetSerializable]
 public sealed class NukeDetonationCinematicEvent : EntityEventArgs
 {
-    public NetCoordinates Coordinates;
+    public MapCoordinates Coordinates;
 
-    public NukeDetonationCinematicEvent(NetCoordinates coordinates)
+    public NukeDetonationCinematicEvent(MapCoordinates coordinates)
     {
         Coordinates = coordinates;
     }

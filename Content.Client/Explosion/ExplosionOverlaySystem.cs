@@ -63,7 +63,11 @@ public sealed class ExplosionOverlaySystem : EntitySystem
     {
         EnsureComp<ExplosionVisualsTexturesComponent>(uid);
 
+        if (component.ExplosionType == "Nuclear")
+            return;
+
         if (!_protoMan.TryIndex(component.ExplosionType, out ExplosionPrototype? type) ||
+            type.ID == "Nuclear" ||
             !TryComp(uid, out ExplosionVisualsTexturesComponent? textures))
         {
             return;

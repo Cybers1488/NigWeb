@@ -656,8 +656,8 @@ public sealed class NukeSystem : EntitySystem
 
         component.Exploded = true;
 
-        var netCoords = GetNetCoordinates(transform.Coordinates);
-        RaiseNetworkEvent(new NukeDetonationCinematicEvent(netCoords), Filter.Broadcast());
+        var mapCoords = _transform.GetMapCoordinates(uid, transform);
+        RaiseNetworkEvent(new NukeDetonationCinematicEvent(mapCoords), Filter.Broadcast());
 
         _explosions.QueueExplosion(uid,
             component.ExplosionType,

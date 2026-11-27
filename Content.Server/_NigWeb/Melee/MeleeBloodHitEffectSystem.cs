@@ -54,20 +54,16 @@ public sealed class MeleeBloodHitEffectSystem : EntitySystem
 
         var ev = new MeleeBloodHitEffectEvent(new List<BloodHitData> { new(netCoords, dir) });
         RaiseNetworkEvent(ev, Filter.Pvs(target));
-        Log.Debug($"[MeleeBloodHitEffectSystem] Emitted direct blood burst for {target} along {dir}");
     }
 
     private void OnMeleeHit(MeleeHitEvent args)
     {
-        Log.Debug($"[MeleeBloodHitEffectSystem] OnMeleeHit — {args.HitEntities.Count} hit entities from user {args.User}");
-
         if (!args.IsHit || args.HitEntities.Count == 0)
             return;
 
         // Skip generic weapon forward spray if performing a decapitating execution (the severed neck fountain handles it)
         if (TryComp<ExecutionComponent>(args.Weapon, out var execComp) && execComp.Executing && execComp.Decapitation)
         {
-            Log.Debug("[MeleeBloodHitEffectSystem] Execution decapitation blow — skipping generic swing spray in favor of neck stump fountain");
             return;
         }
 
@@ -87,7 +83,6 @@ public sealed class MeleeBloodHitEffectSystem : EntitySystem
 
             if (!HasComp<BloodstreamComponent>(hit))
             {
-                Log.Debug($"[MeleeBloodHitEffectSystem] Entity {hit} has no BloodstreamComponent — metallic clang deflection");
                 try
                 {
                     _audio.PlayPvs(ArmorClangSound, hit, AudioParams.Default.WithVolume(-4.5f).WithVariation(0.08f));
@@ -101,7 +96,6 @@ public sealed class MeleeBloodHitEffectSystem : EntitySystem
 
             if (TryComp<ArterialBleedSpurtComponent>(hit, out var activeSpurt) && activeSpurt.IsFountain)
             {
-                Log.Debug($"[MeleeBloodHitEffectSystem] Entity {hit} has active arterial neck fountain — skipping generic swing spray");
                 continue;
             }
 
@@ -144,7 +138,6 @@ public sealed class MeleeBloodHitEffectSystem : EntitySystem
             var impactOffset = -sprayDir * 0.18f;
             var netCoords = GetNetCoordinates(new EntityCoordinates(hit, impactOffset));
             hits.Add(new BloodHitData(netCoords, sprayDir));
-            Log.Debug($"[MeleeBloodHitEffectSystem] Queued blood VFX for entity {hit} with direction {sprayDir} offset {impactOffset}");
         }
 
         if (hits.Count == 0)
@@ -152,6 +145,5 @@ public sealed class MeleeBloodHitEffectSystem : EntitySystem
 
         var ev = new MeleeBloodHitEffectEvent(hits);
         RaiseNetworkEvent(ev, Filter.Pvs(args.User));
-        Log.Debug($"[MeleeBloodHitEffectSystem] Dispatched MeleeBloodHitEffectEvent with {hits.Count} hits");
     }
 }

@@ -26,6 +26,7 @@ namespace Content.Server._NigWeb.Lifeweb
         {
             base.Initialize();
             _sawmill = _logManager.GetSawmill("lifeweb.battery");
+            _sawmill.Level = LogLevel.Info;
             _sawmill.Info("[LifewebStationBatterySystem] Initializing LifewebStationBatterySystem...");
 
             SubscribeLocalEvent<LifewebStationBatteryComponent, ExaminedEvent>(OnExamined);
@@ -155,14 +156,12 @@ namespace Content.Server._NigWeb.Lifeweb
 
         private void ConnectReceiver(EntityUid batteryUid, ApcPowerProviderComponent provider, EntityUid recUid, ApcPowerReceiverComponent recComp)
         {
-            _sawmill.Debug($"[LifewebStationBatterySystem] Connecting receiver {recUid} to battery {batteryUid}.");
             recComp.Provider = provider;
             provider.AddReceiver(recComp);
         }
 
         private void DisconnectReceiver(EntityUid batteryUid, ApcPowerProviderComponent provider, EntityUid recUid, ApcPowerReceiverComponent recComp)
         {
-            _sawmill.Debug($"[LifewebStationBatterySystem] Disconnecting receiver {recUid} from battery {batteryUid}.");
             if (recComp.Provider == provider)
             {
                 provider.RemoveReceiver(recComp);

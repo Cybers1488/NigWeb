@@ -1,0 +1,298 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: reagent
+  id: Magnesium
+  name: reagent-name-magnesium
+  group: Elements
+  desc: reagent-desc-magnesium
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: chalky
+  color: "#C0D8E0"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.15
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: -1.0
+            Blunt: -0.5
+
+- type: reagent
+  id: Barium
+  name: reagent-name-barium
+  group: Elements
+  desc: reagent-desc-barium
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: bitter
+  color: "#189990"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.2
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 2.5
+      - !type:Jitter
+
+- type: reagent
+  id: Cesium
+  name: reagent-name-cesium
+  group: Elements
+  desc: reagent-desc-cesium
+  physicalDesc: reagent-physical-desc-burning
+  flavor: burning
+  color: "#2A8B59"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.25
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: 3.0
+
+- type: reagent
+  id: Gallium
+  name: reagent-name-gallium
+  group: Elements
+  desc: reagent-desc-gallium
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#00B1B2"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.1
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1.0
+
+- type: reagent
+  id: Selenium
+  name: reagent-name-selenium
+  group: Elements
+  desc: reagent-desc-selenium
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: garlic
+  color: "#636D6C"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.1
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: -0.8
+
+- type: reagent
+  id: Molybdenum
+  name: reagent-name-molybdenum
+  group: Elements
+  desc: reagent-desc-molybdenum
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#00B678"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.1
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: -1.0
+
+- type: reagent
+  id: Thorium
+  name: reagent-name-thorium
+  group: Elements
+  desc: reagent-desc-thorium
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: radioactive
+  color: "#364174"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.15
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: 2.0
+
+- type: reagent
+  id: Tantalum
+  name: reagent-name-tantalum
+  group: Elements
+  desc: reagent-desc-tantalum
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#A21010"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.1
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Slash: -1.5
+
+- type: reagent
+  id: Europium
+  name: reagent-name-europium
+  group: Elements
+  desc: reagent-desc-europium
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor: ozone
+  color: "#E05050"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.15
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: -1.5
+            Poison: -1.0
+
+- type: reagent
+  id: Lutetium
+  name: reagent-name-lutetium
+  group: Elements
+  desc: reagent-desc-lutetium
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#5A7A6A"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.05
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.5
+
+- type: reagent
+  id: Hassium
+  name: reagent-name-hassium
+  group: Elements
+  desc: reagent-desc-hassium
+  physicalDesc: reagent-physical-desc-volatile
+  flavor: burning
+  color: "#8A2060"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.3
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: 5.0
+
+- type: reagent
+  id: Thaesium
+  name: reagent-name-thaesium
+  group: Narcotics
+  desc: reagent-desc-thaesium
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: metallic
+  color: "#6B1D2F"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.2
+      effects:
+      - !type:Jitter
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.8
+
+- type: reagent
+  id: Technetium
+  name: reagent-name-technetium
+  group: Elements
+  desc: reagent-desc-technetium
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: metallic
+  color: "#2070A0"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.15
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: 1.5
+
+- type: reagent
+  id: Rellurium
+  name: reagent-name-rellurium
+  group: Elements
+  desc: reagent-desc-rellurium
+  physicalDesc: reagent-physical-desc-oily
+  flavor: bitter
+  color: "#1A2E1A"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.25
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 2.5
+            Slash: 1.5
+
+- type: reagent
+  id: Californium
+  name: reagent-name-californium
+  group: Elements
+  desc: reagent-desc-californium
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: ozone
+  color: "#0089B6"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.4
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: 8.0
+            Heat: 3.0
+
+- type: reagent
+  id: Morphite
+  name: reagent-name-morphite
+  group: Narcotics
+  desc: reagent-desc-morphite
+  physicalDesc: reagent-physical-desc-crystalline
+  flavor: sweet
+  color: "#0EA47A"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.15
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: -1.0
+            Slash: -1.0
+            Piercing: -1.0
+
+- type: reagent
+  id: Iridium
+  name: reagent-name-iridium
+  group: Elements
+  desc: reagent-desc-iridium
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: metallic
+  color: "#981818"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.05
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.3

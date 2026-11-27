@@ -4,8 +4,8 @@
 - type: entity
   parent: BaseItem
   id: NigWeaponClub
-  name: NigWeapon Clava Parva
-  description: A short studded wooden club. A handy one-handed bludgeon for swift, bone-cracking strikes.
+  name: Clava Parva Carnificis
+  description: Короткая дубинка с железными шипами для быстрых сокрушительных ударов.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_club.rsi
@@ -20,6 +20,8 @@
     quickEquip: false
     slots:
     - BELT
+    - BACK
+    - SUITSTORAGE
   - type: Tag
     tags:
     - NigWeaponClub

@@ -184,6 +184,7 @@ public sealed class BloodSplatterSystem : EntitySystem
     {
         base.Initialize();
         _sawmill = _logManager.GetSawmill("lifeweb.blood");
+        _sawmill.Level = LogLevel.Info;
         _sawmill.Info("[BloodSplatterSystem] Initializing BloodSplatterSystem...");
 
         SubscribeLocalEvent<StatusEffectsComponent, DamageChangedEvent>(OnDamage);
@@ -473,8 +474,6 @@ public sealed class BloodSplatterSystem : EntitySystem
         if (slash <= 0f && pierce <= 0f && blunt <= 0f)
             return;
 
-        _sawmill.Debug($"[BloodSplatterSystem] OnDamage on {uid}: slash={slash}, pierce={pierce}, blunt={blunt}");
-
         // Determine continuous strike vector and angle
         Vector2 strikeVec;
         Angle strikeAngle;
@@ -602,7 +601,6 @@ public sealed class BloodSplatterSystem : EntitySystem
             GetStumpGeometry(uid, spurt, xform, out var stumpOffset, out var sprayAngle, out var sprayDir);
             var stumpCoords = xform.Coordinates.Offset(stumpOffset);
 
-            _sawmill.Debug($"[BloodSplatterSystem] Arm/Hand severed on {uid} (sym={partComp.Symmetry}). Stump at {stumpCoords}, dir={sprayDir}");
             SpawnLimbSplatter(uid, comp, stumpCoords, sprayAngle, sprayDir, _armGibDecals);
         }
         else if (partComp.PartType == BodyPartType.Leg || partComp.PartType == BodyPartType.Foot)
@@ -621,7 +619,6 @@ public sealed class BloodSplatterSystem : EntitySystem
             GetStumpGeometry(uid, spurt, xform, out var stumpOffset, out var sprayAngle, out var sprayDir);
             var stumpCoords = xform.Coordinates.Offset(stumpOffset);
 
-            _sawmill.Debug($"[BloodSplatterSystem] Leg/Foot severed on {uid} (sym={partComp.Symmetry}). Stump at {stumpCoords}, dir={sprayDir}");
             SpawnLimbSplatter(uid, comp, stumpCoords, sprayAngle, sprayDir, _legGibDecals);
         }
         else
@@ -640,7 +637,6 @@ public sealed class BloodSplatterSystem : EntitySystem
 
         var bloodColor = GetBloodColor(victim);
 
-        _sawmill.Debug($"[BloodSplatterSystem] Piercing strike on {victim}");
         _audio.PlayPvs(_soundBloodSplatter, victim, AudioParams.Default.WithVolume(-5.5f).WithVariation(0.12f));
 
         // Squirt jet in strike direction
@@ -670,8 +666,6 @@ public sealed class BloodSplatterSystem : EntitySystem
         float pressure)
     {
         var bloodColor = GetBloodColor(uid);
-
-        _sawmill.Debug($"[BloodSplatterSystem] Arterial bleed spurt on {uid} dir={sprayAngle} fountain={isFountain} pressure={pressure:F2}");
 
         // Focused cone: 2-4 splatters per pulse reaching further out
         int decalCount = isFountain ? _random.Next(2, 5) : _random.Next(1, 3);
@@ -712,7 +706,6 @@ public sealed class BloodSplatterSystem : EntitySystem
         var bloodColor = GetBloodColor(uid);
         var coords = Transform(uid).Coordinates;
 
-        _sawmill.Debug($"[BloodSplatterSystem] Slashing splatter on {uid} cone={coneCount} circle={circleCount} angle={strikeAngle}");
         _audio.PlayPvs(_soundBloodSplatter, uid, AudioParams.Default.WithVolume(-5f).WithVariation(0.1f));
 
         // 1. Directed cone of slashes in the direction of the blade swing (reaching far out!)
@@ -760,7 +753,6 @@ public sealed class BloodSplatterSystem : EntitySystem
         var bloodColor = GetBloodColor(uid);
         var coords = Transform(uid).Coordinates;
 
-        _sawmill.Debug($"[BloodSplatterSystem] Blunt splatter on {uid} count={count}");
         _audio.PlayPvs(_soundBloodSplatter, uid, AudioParams.Default.WithVolume(-5f).WithVariation(0.1f));
 
         // 1. Blunt impact cone
@@ -982,8 +974,6 @@ public sealed class BloodSplatterSystem : EntitySystem
     {
         var bloodColor = GetBloodColor(uid);
         var coords = Transform(uid).Coordinates;
-
-        _sawmill.Debug($"[BloodSplatterSystem] SplatterBlood on {uid} count={splatCount} radius={radius}");
 
         for (int i = 0; i < splatCount; i++)
         {

@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: MIT
+
+- type: Tag
+  id: NigWeaponWristDagger
+
+# Малый наручный кинжал
+- type: entity
+  parent: BaseKnife
+  id: NigWeaponWristDagger
+  name: Pugio Occultus
+  description: Небольшой узкий кинжал с кованым перекрестьем, созданный для скрытого ношения в наручных ножнах.
+  components:
+  - type: Tag
+    tags:
+    - Knife
+    - NigWeaponWristDagger
+  - type: Sprite
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_wrist_dagger.rsi
+    layers:
+    - state: dagger
+      map: [ "blade" ]
+  - type: Item
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_wrist_dagger.rsi
+    size: Tiny
+  - type: MeleeWeapon
+    attackRate: 1.5
+    damage:
+      types:
+        Slash: 6
+        Piercing: 7
+    soundHit:
+      collection: NigWeaponSwordHit
+    soundNoDamage:
+      collection: NigWeaponSwordSwing
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BloodyBladeVisuals.Bloody:
+        blade:
+          True: { state: dagger_blood }
+          False: { state: dagger }
+  - type: BloodyBlade
+    hitsToBloody: 2
+    heldPrefix: blood
+
+# Наручные ножны под правое и левое запястье
+- type: entity
+  parent: ClothingSlotBase
+  id: NigWeaponWristDaggerSheath
+  name: Theca Pugionis Bracchialis
+  description: Кожаные наручные ножны с ремнями для скрытого крепления малого клинка на правом или левом запястье.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Clothing/Wrist/wrist_dagger_sheath.rsi
+    layers:
+    - state: sheath-empty
+      map: [ "sheath-layer" ]
+  - type: Clothing
+    sprite: _NigWeb/Clothing/Wrist/wrist_dagger_sheath.rsi
+    quickEquip: true
+    equipSound:
+      collection: NigWebSwordSheath
+    unequipSound:
+      collection: NigWebSwordUnsheath
+    slots:
+    - WRIST
+  - type: Item
+    size: Small
+  - type: ItemSlots
+    slots:
+      dagger:
+        name: dagger
+        insertVerbText: sheath-insert-verb
+        ejectVerbText: sheath-eject-verb
+        insertSound:
+          collection: NigWebSwordSheath
+        ejectSound:
+          collection: NigWebSwordUnsheath
+        whitelist:
+          tags:
+          - NigWeaponWristDagger
+  - type: ItemMapper
+    mapLayers:
+      sheath-blade:
+        whitelist:
+          tags:
+          - NigWeaponWristDagger
+  - type: Appearance
+
+- type: entity
+  parent: NigWeaponWristDaggerSheath
+  id: NigWeaponWristDaggerSheathFilled
+  suffix: Заполненные
+  components:
+  - type: ContainerFill
+    containers:
+      dagger:
+      - NigWeaponWristDagger

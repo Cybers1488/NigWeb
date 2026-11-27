@@ -60,24 +60,16 @@ public sealed class ClientMeleeBloodHitEffectSystem : EntitySystem
 
     private void OnBloodHitEffect(MeleeBloodHitEffectEvent ev)
     {
-        Log.Debug($"[ClientMeleeBloodHitEffectSystem] Received blood VFX for {ev.Hits.Count} hits");
-
         foreach (var hit in ev.Hits)
         {
             var coords = GetCoordinates(hit.Coordinates);
 
             if (!coords.IsValid(EntityManager))
-            {
-                Log.Debug("[ClientMeleeBloodHitEffectSystem] Invalid coordinates — skipping");
                 continue;
-            }
 
             var mapCoords = _transform.ToMapCoordinates(coords);
             if (mapCoords.MapId == MapId.Nullspace)
-            {
-                Log.Debug("[ClientMeleeBloodHitEffectSystem] Nullspace coordinates — skipping");
                 continue;
-            }
 
             var baseDir = hit.Direction.LengthSquared() > 0.001f
                 ? Vector2.Normalize(hit.Direction)

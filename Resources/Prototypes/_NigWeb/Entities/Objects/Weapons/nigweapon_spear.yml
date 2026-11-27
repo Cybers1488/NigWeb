@@ -4,8 +4,8 @@
 - type: entity
   parent: [BaseItem, BaseMinorContraband]
   id: NigWeaponSpear
-  name: NigWeapon Hasta Adamantina
-  description: A formidable spear tipped with gleaming adamantine. Thrusts deep into armor and sinew alike.
+  name: Hasta Adamantina Parabalani
+  description: Грозное копье с граненым наконечником из адамантина. Пронзает латы и плоть при глубоком выпаде.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_adspear.rsi

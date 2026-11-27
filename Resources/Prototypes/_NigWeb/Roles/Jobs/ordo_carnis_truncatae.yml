@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # ====================================================
-# Ordo Carnis Truncatae (Faction: Post-Christian Martyrdom)
+# Ordo Carnis Truncatae: Post-Christian Martyrdom
 # ====================================================
 
 - type: department
@@ -135,6 +135,7 @@
     shoes: ClothingShoesNigWebInquisitor
     gloves: ClothingHandsGlovesNigWebSteel
     neck: ClothingNeckNigWebOldCross
+    belt: NigWeaponBroadswordSheath
     back: ClothingBackpackSatchelNigWeb
   storage:
     back:
@@ -147,16 +148,19 @@
 - type: startingGear
   id: IatrosophistaGear
   equipment:
-    head: ClothingHeadHatNigWebIatrosophista
-    outerClothing: ClothingOuterCoatNigWebIatrosophista
-    jumpsuit: ClothingUniformNigWebPracticus
-    shoes: ClothingShoesNigWebIatrosophista
-    gloves: ClothingHandsGlovesColorWhite
-    belt: Scalpel
+    mask: ClothingMaskArbiter
+    outerClothing: ClothingOuterBlackCape
+    jumpsuit: ClothingUniformJensen
+    shoes: ClothingShoesNigWebBastard
+    gloves: ClothingHandsGlovesBast
+    neck: ClothingNeckSnakeAmulet
+    belt: NigWeaponBroadswordSheath
     back: ClothingBackpackSatchelNigWeb
   storage:
     back:
     - BookLadyScripture
+    - NigWebBookAlchemicalTreatise
+    - Scalpel
     - Saw
     - Brutepack
     - Gauze
@@ -167,8 +171,8 @@
     head: ClothingHeadHoodNigWebCalycifer
     outerClothing: ClothingOuterRobesNigWebThanati
     jumpsuit: ClothingUniformNigWebCalycifer
-    shoes: ClothingShoesNigWebCalycifer
-    gloves: ClothingHandsGlovesColorBlack
+    shoes: ClothingShoesNigWebBastard
+    gloves: ClothingHandsGlovesBast
     belt: WeaponMeleeNigWebSacrificialDagger
     back: ClothingBackpackSatchelNigWeb
   storage:
@@ -185,15 +189,16 @@
     shoes: ClothingShoesNigWebBastard
     gloves: ClothingHandsGlovesNigWebSteel
     neck: ClothingNeckNigWebCCross
+    belt: NigWeaponBroadswordSheath
     back: ClothingBackpackSatchelNigWeb
 
 # ----------------------------------------------------
-# Spawn Points (Map Spawners)
+# Spawn Points - Map Spawners
 # ----------------------------------------------------
 - type: entity
   id: SpawnPointCenobiarca
   parent: SpawnPointJobBase
-  name: spawn point Cenobiarca
+  name: cenobiarca
   components:
   - type: SpawnPoint
     job_id: NigWebCenobiarca
@@ -205,7 +210,7 @@
 - type: entity
   id: SpawnPointIatrosophista
   parent: SpawnPointJobBase
-  name: spawn point Iatrosophista
+  name: iatrosophista
   components:
   - type: SpawnPoint
     job_id: NigWebIatrosophista
@@ -217,7 +222,7 @@
 - type: entity
   id: SpawnPointCalycifer
   parent: SpawnPointJobBase
-  name: spawn point Calycifer
+  name: calycifer
   components:
   - type: SpawnPoint
     job_id: NigWebCalycifer
@@ -229,7 +234,7 @@
 - type: entity
   id: SpawnPointParabalani
   parent: SpawnPointJobBase
-  name: spawn point Parabalani
+  name: parabalani
   components:
   - type: SpawnPoint
     job_id: NigWebParabalani
@@ -239,48 +244,57 @@
       - state: security_officer
 
 # ----------------------------------------------------
-# Spawnable Mobs (F5 Entity Menu Pawns)
+# Spawnable Mobs - F5 Entity Menu Pawns
 # ----------------------------------------------------
 - type: entity
   parent: MobHuman
-  id: MobHumanCenobiarca
+  id: MobHumanEucharist
+  abstract: true
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: LadyFaithful
+
+- type: entity
+  parent: MobHumanEucharist
+  id: MobHumanEucharistCenobiarca
   name: Cenobiarca
+  suffix: Ordo Carnis Truncatae
   description: Praeceptor et dux sacri martyrii. Командующий Ордена Усечённой Плоти.
   components:
-  - type: LadyFaithful
   - type: SpawnStartingGear
     gear: CenobiarcaGear
     job: NigWebCenobiarca
 
 - type: entity
-  parent: MobHuman
-  id: MobHumanIatrosophista
+  parent: MobHumanEucharist
+  id: MobHumanEucharistIatrosophista
   name: Iatrosophista
+  suffix: Ordo Carnis Truncatae
   description: Medicus sacrorum vulnerum. Врачеватель ран Ордена, исцеляющий словом Писания.
   components:
-  - type: LadyFaithful
   - type: SpawnStartingGear
     gear: IatrosophistaGear
     job: NigWebIatrosophista
 
 - type: entity
-  parent: MobHuman
-  id: MobHumanCalycifer
+  parent: MobHumanEucharist
+  id: MobHumanEucharistCalycifer
   name: Calycifer
+  suffix: Ordo Carnis Truncatae
   description: Custos Calicis Carnificinae. Служитель Чаши Казни, собирающий кровь и плоть для Алтаря.
   components:
-  - type: LadyFaithful
   - type: SpawnStartingGear
     gear: CalyciferGear
     job: NigWebCalycifer
 
 - type: entity
-  parent: MobHuman
-  id: MobHumanParabalani
+  parent: MobHumanEucharist
+  id: MobHumanEucharistParabalani
   name: Parabalani
+  suffix: Ordo Carnis Truncatae
   description: Milites zelotae et gladii fidei. Штурмовик веры Ордена Усечённой Плоти.
   components:
-  - type: LadyFaithful
   - type: SpawnStartingGear
     gear: ParabalaniGear
     job: NigWebParabalani

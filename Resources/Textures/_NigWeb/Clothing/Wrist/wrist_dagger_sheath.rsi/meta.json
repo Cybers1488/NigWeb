@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "sheath-empty"
+    },
+    {
+      "name": "sheath-full"
+    },
+    {
+      "name": "sheath-blade"
+    },
+    {
+      "name": "equipped-WRIST",
+      "directions": 4
+    }
+  ]
+}

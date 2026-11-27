@@ -57,14 +57,14 @@ ent-ClothingUniformNigWebPracticus = туника практикуса
 ent-ClothingShoesNigWebIatrosophista = сапоги практикуса
     .desc = Мягкие кожаные сапоги, позволяющие бесшумно ступать в лазаретах среди умирающих.
 
-# Чашеносец (Танати-послушник)
+# Чашеносец (Послушник Ордена)
 ent-ClothingHeadHoodNigWebCalycifer = капюшон служителя чаши
     .desc = Глубокий черный капюшон, скрывающий лицо служителя Чаши Казни во время священных обрядов причастия.
 
-ent-ClothingOuterRobesNigWebThanati = одеяние танати
-    .desc = Траурные погребальные одежды послушника Танати, пахнущие горьким ладаном и старой кровью.
+ent-ClothingOuterRobesNigWebThanati = жертвенная ряса послушника
+    .desc = Траурная погребальная ряса послушника Ордена Усеченной Плоти, пахнущая горьким ладаном и старой кровью.
 
-ent-ClothingUniformNigWebCalycifer = власяница консита
+ent-ClothingUniformNigWebCalycifer = послушническая власяница
     .desc = Грубая колючая власяница, носимая в знак смирения перед волей Матери Бойни.
 
 ent-ClothingShoesNigWebCalycifer = башмаки послушника
@@ -88,3 +88,9 @@ ent-ClothingUniformNigWebParabalani = поддоспешник ординато�
 
 ent-ClothingShoesNigWebParabalaniIron = кованые сапоги парабалана
     .desc = Тяжелые стальные сапоги. Каждый шаг звучит как поступь самой смерти.
+
+ent-ClothingOuterRobesNigWebParabalaniThanati = чёрная ряса парабалана
+    .desc = Тяжелая черная монашеская ряса с глубоким капюшоном и системой ремней для двуручного оружия.
+
+ent-ClothingHeadHoodNigWebParabalaniThanati = чёрный капюшон парабалана
+    .desc = Черный глухой капюшон послушника погребального обряда, поглощающий свет.

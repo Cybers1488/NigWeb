@@ -4,8 +4,8 @@
 - type: entity
   parent: BaseSword
   id: NigWeaponBroadsword
-  name: NigWeapon Spatha Bellica
-  description: A heavy double-edged broadsword. Delivers light slashes in one hand, devastating heavy strikes when wielded with two hands.
+  name: Spatha Bellica Carnificis
+  description: Тяжелая двуручная спата Ордена с широким обоюдоострым клинком для сокрушительных ударов.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_broadsword.rsi
@@ -18,6 +18,12 @@
   - type: Tag
     tags:
     - NigWeaponBroadsword
+  - type: Clothing
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_broadsword.rsi
+    quickEquip: false
+    slots:
+    - back
+    - suitStorage
   - type: MeleeWeapon
     animationRotation: -135
     wideAnimationRotation: -135
@@ -50,17 +56,25 @@
 - type: entity
   parent: [ClothingBeltBase, ClothingSlotBase]
   id: NigWeaponBroadswordSheath
-  name: NigWeapon Theca Spathae
-  description: A sturdy leather scabbard reinforced with metal bands to carry a broadsword on the belt or across the back.
+  name: Theca Spathae Carnificis
+  description: Сакральные ножны из усиленной железом кожи для ношения спады на поясе или спине.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_broadsword_sheath.rsi
-    state: sheath-empty
+    layers:
+    - state: sheath-empty
+      map: [ "sheath-layer" ]
   - type: Clothing
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_broadsword_sheath.rsi
+    quickEquip: false
+    equipSound:
+      collection: NigWeaponSwordSheath
+    unequipSound:
+      collection: NigWeaponSwordUnsheath
     slots:
-    - BELT
-    - BACK
+    - Belt
+    - Back
+    - SuitStorage
   - type: Item
     size: Ginormous
   - type: ItemSlots
@@ -76,10 +90,12 @@
         whitelist:
           tags:
           - NigWeaponBroadsword
+          - Gladius
   - type: ItemMapper
     mapLayers:
       sheath-blade:
         whitelist:
           tags:
           - NigWeaponBroadsword
+          - Gladius
   - type: Appearance

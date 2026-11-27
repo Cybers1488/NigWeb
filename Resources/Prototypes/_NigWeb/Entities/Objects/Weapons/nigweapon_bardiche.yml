@@ -4,8 +4,8 @@
 - type: entity
   parent: [BaseItem, BaseMinorContraband]
   id: NigWeaponBardiche
-  name: NigWeapon Barducium
-  description: A long-shafted heavy poleaxe with a crescent blade. Delivers devastating cleaving blows without impeding the bearer's stride.
+  name: Barducium Mortiferum
+  description: Длиннодревковый боевой бердыш с полулунным лезвием для сокрушительных рубящих ударов.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_bardiche.rsi

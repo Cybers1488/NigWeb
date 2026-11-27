@@ -26,11 +26,19 @@
       "directions": 4
     },
     {
+      "name": "equipped-SUITSTORAGE",
+      "directions": 4
+    },
+    {
       "name": "sheath-blade-equipped-BELT",
       "directions": 4
     },
     {
       "name": "sheath-blade-equipped-BACK",
+      "directions": 4
+    },
+    {
+      "name": "sheath-blade-equipped-SUITSTORAGE",
       "directions": 4
     }
   ]

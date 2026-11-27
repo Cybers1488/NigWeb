@@ -42,6 +42,8 @@ public sealed class ClientClothingSystem : ClothingSystem
         {"back", "BACKPACK"},
         {"belt", "BELT"},
         {"gloves", "HAND"},
+        {"wristRight", "WRIST"},
+        {"wristLeft", "WRIST"},
         {"shoes", "FEET"},
         {"id", "IDCARD"},
         {"pocket1", "POCKET1"},

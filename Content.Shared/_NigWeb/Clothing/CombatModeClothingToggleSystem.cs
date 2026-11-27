@@ -28,8 +28,6 @@ public sealed class CombatModeClothingToggleSystem : EntitySystem
 
     private void OnCombatModeToggled(ref CombatModeToggledEvent ev)
     {
-        Log.Debug($"[CombatModeClothingToggleSystem] Processing CombatModeToggled for User: {ev.User}, Activated: {ev.Activated}");
-
         if (!_inventorySystem.TryGetContainerSlotEnumerator(ev.User, out var enumerator))
             return;
 
@@ -39,7 +37,6 @@ public sealed class CombatModeClothingToggleSystem : EntitySystem
                 continue;
 
             var targetPrefix = ev.Activated ? toggleComp.CombatPrefix : toggleComp.NormalPrefix;
-            Log.Debug($"[CombatModeClothingToggleSystem] Swapping EquippedPrefix for {item} to '{targetPrefix}' (Active: {ev.Activated})");
             _clothing.SetEquippedPrefix(item, targetPrefix);
             _appearance.SetData(item, ToggleableVisuals.Enabled, ev.Activated);
         }
@@ -47,8 +44,6 @@ public sealed class CombatModeClothingToggleSystem : EntitySystem
 
     private void OnGotEquipped(Entity<CombatModeClothingToggleComponent> ent, ref ClothingGotEquippedEvent args)
     {
-        Log.Debug($"[CombatModeClothingToggleSystem] Item {ent.Owner} equipped by {args.Wearer}");
-
         var isInCombat = false;
         if (TryComp<CombatModeComponent>(args.Wearer, out var combat))
         {
@@ -56,14 +51,12 @@ public sealed class CombatModeClothingToggleSystem : EntitySystem
         }
 
         var targetPrefix = isInCombat ? ent.Comp.CombatPrefix : ent.Comp.NormalPrefix;
-        Log.Debug($"[CombatModeClothingToggleSystem] Initial EquippedPrefix for {ent.Owner} set to '{targetPrefix}' (InCombat: {isInCombat})");
         _clothing.SetEquippedPrefix(ent.Owner, targetPrefix);
         _appearance.SetData(ent.Owner, ToggleableVisuals.Enabled, isInCombat);
     }
 
     private void OnGotUnequipped(Entity<CombatModeClothingToggleComponent> ent, ref ClothingGotUnequippedEvent args)
     {
-        Log.Debug($"[CombatModeClothingToggleSystem] Item {ent.Owner} unequipped by {args.Wearer}");
         _clothing.SetEquippedPrefix(ent.Owner, ent.Comp.NormalPrefix);
         _appearance.SetData(ent.Owner, ToggleableVisuals.Enabled, false);
     }

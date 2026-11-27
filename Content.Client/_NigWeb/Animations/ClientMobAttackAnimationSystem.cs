@@ -37,7 +37,6 @@ public sealed class ClientMobAttackAnimationSystem : EntitySystem
         if (args.User != ent.Owner)
             return;
 
-        Log.Debug($"[MobAttackAnimationSystem] OnMeleeHit Processing Entity {ent.Owner}");
         PlayAttackAnimation(ent.Owner, ent.Comp);
     }
 
@@ -51,7 +50,6 @@ public sealed class ClientMobAttackAnimationSystem : EntitySystem
         if (TryComp<ActorComponent>(user, out var actor) && actor.PlayerSession == _playerManager.LocalSession)
             return;
 
-        Log.Debug($"[MobAttackAnimationSystem] OnMeleeLunge Processing Entity {user}");
         PlayAttackAnimation(user, comp);
     }
 
@@ -93,8 +91,6 @@ public sealed class ClientMobAttackAnimationSystem : EntitySystem
     {
         if (args.Key != ent.Comp.AnimationKey)
             return;
-
-        Log.Debug($"[MobAttackAnimationSystem] Animation completed on {ent.Owner}");
 
         if (!TryComp<SpriteComponent>(ent, out var sprite))
             return;

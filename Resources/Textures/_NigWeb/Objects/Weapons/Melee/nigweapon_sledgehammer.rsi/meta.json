@@ -69,6 +69,14 @@
     {
       "name": "blood-equipped-BACK",
       "directions": 4
+    },
+    {
+      "name": "equipped-SUITSTORAGE",
+      "directions": 4
+    },
+    {
+      "name": "blood-equipped-SUITSTORAGE",
+      "directions": 4
     }
   ]
 }

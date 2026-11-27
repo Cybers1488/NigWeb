@@ -27,12 +27,9 @@ public sealed class ClientSpiritSpawnerSystem : VisualizerSystem<SpiritSpawnerCo
 
         var facingLeft = AppearanceSystem.TryGetData<bool>(uid, SpiritSpawnerVisuals.FacingLeft, out var f, args.Component) ? f : component.FacingLeft;
         _sprite.SetScale((uid, args.Sprite), new Vector2(facingLeft ? -1f : 1f, 1f));
-        Log.Debug($"[ClientSpiritSpawnerSystem] Processing Entity {uid}: FacingLeft={facingLeft}");
 
         if (AppearanceSystem.TryGetData<SpiritSpawnerState>(uid, SpiritSpawnerVisuals.State, out var state, args.Component))
         {
-            Log.Debug($"[ClientSpiritSpawnerSystem] Processing Entity {uid} with State={state}");
-
             string targetState = state switch
             {
                 SpiritSpawnerState.Idle => "idle",

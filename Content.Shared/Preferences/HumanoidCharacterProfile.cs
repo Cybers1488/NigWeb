@@ -691,7 +691,7 @@ namespace Content.Shared.Preferences
             var priorities = new Dictionary<ProtoId<JobPrototype>, JobPriority>(JobPriorities
                 .Where(p => prototypeManager.TryIndex<JobPrototype>(p.Key, out var job)
                     && job.SetPreference
-                    && (job.ID == "Passenger" || job.ID.StartsWith("NigWeb"))
+                    && job.ID.StartsWith("NigWeb")
                     && p.Value switch
                 {
                     JobPriority.Never => false, // Drop never since that's assumed default.
@@ -701,9 +701,12 @@ namespace Content.Shared.Preferences
                     _ => false
                 }));
 
-            if (priorities.Count == 0 && prototypeManager.HasIndex<JobPrototype>(SharedGameTicker.FallbackOverflowJob))
+            if (priorities.Count == 0)
             {
-                priorities.Add(SharedGameTicker.FallbackOverflowJob, JobPriority.High);
+                if (prototypeManager.HasIndex<JobPrototype>("NigWebParabalani"))
+                    priorities.Add("NigWebParabalani", JobPriority.High);
+                else if (prototypeManager.HasIndex<JobPrototype>(SharedGameTicker.FallbackOverflowJob))
+                    priorities.Add(SharedGameTicker.FallbackOverflowJob, JobPriority.High);
             }
 
             var hasHighPrio = false;
@@ -750,7 +753,6 @@ namespace Content.Shared.Preferences
             _antagPreferences.UnionWith(antags);
 
             _traitPreferences.Clear();
-            _traitPreferences.UnionWith(GetValidTraits(traits, prototypeManager));
 
             // CorvaxGoob-TTS-Start
             prototypeManager.TryIndex<TTSVoicePrototype>(TTSVoice, out var ttsVoice);

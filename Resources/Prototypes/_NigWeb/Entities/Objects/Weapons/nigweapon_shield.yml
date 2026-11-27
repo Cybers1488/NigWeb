@@ -4,8 +4,8 @@
 - type: entity
   parent: [BaseShield, BaseSecurityContraband]
   id: NigWeaponPaladinShield
-  name: NigWeapon Scutum Palatini
-  description: A heavy kite shield of tempered steel emblazoned with a solemn cross. Absorbs devastating impacts and deflects fatal strikes.
+  name: Scutum Ferreum Mortificatoris
+  description: Тяжелый стальной щит с кованым крестом Ордена, отводящий смертельные удары и сокрушающий врагов наскоком.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_paladin_shield.rsi

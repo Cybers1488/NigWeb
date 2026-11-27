@@ -1,5 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 - type: lobbyBackground
   id: NigWebBackground
   background: /Textures/LobbyScreens/NigWeb_bg.png
+  name: NigWeb
+  artist: NigWeb
+
+- type: lobbyBackground
+  id: NigWebBanner1
+  background: /Textures/LobbyScreens/nigweb_banner_1.png
+  name: NigWeb
+  artist: NigWeb
+
+- type: lobbyBackground
+  id: NigWebBanner2
+  background: /Textures/LobbyScreens/nigweb_banner_2.png
+  name: NigWeb
+  artist: NigWeb
+
+- type: lobbyBackground
+  id: NigWebBanner3
+  background: /Textures/LobbyScreens/nigweb_banner_3.png
   name: NigWeb
   artist: NigWeb

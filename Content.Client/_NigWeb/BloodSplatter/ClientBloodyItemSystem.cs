@@ -37,21 +37,18 @@ public sealed class ClientBloodyItemSystem : SharedBloodyItemSystem
 
     private void OnStartup(Entity<BloodyItemComponent> ent, ref ComponentStartup args)
     {
-        Log.Debug($"[ClientBloodyItemSystem] Startup for bloody item {ent.Owner}");
         ApplyItemShader(ent.Owner, ent.Comp);
         _item.VisualsChanged(ent.Owner);
     }
 
     private void OnColorStateHandled(Entity<BloodyItemComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        Log.Debug($"[ClientBloodyItemSystem] State handled for bloody item {ent.Owner}");
         ApplyItemShader(ent.Owner, ent.Comp);
         _item.VisualsChanged(ent.Owner);
     }
 
     private void OnShutdown(Entity<BloodyItemComponent> ent, ref ComponentShutdown args)
     {
-        Log.Debug($"[ClientBloodyItemSystem] Shutdown for bloody item {ent.Owner}");
         RemoveItemShader(ent.Owner);
         _item.VisualsChanged(ent.Owner);
     }
@@ -80,8 +77,6 @@ public sealed class ClientBloodyItemSystem : SharedBloodyItemSystem
                 sprite.LayerSetShader(layer, shader);
             }
         }
-
-        Log.Debug($"[ClientBloodyItemSystem] Applied clothing blood shader to {args.Equipee} for slot {args.Slot}");
     }
 
     /// <summary>
@@ -107,8 +102,6 @@ public sealed class ClientBloodyItemSystem : SharedBloodyItemSystem
                 sprite.LayerSetShader(layer, shader);
             }
         }
-
-        Log.Debug($"[ClientBloodyItemSystem] Applied in-hand blood shader to {args.User} for held item {ent.Owner}");
     }
 
     /// <summary>
@@ -138,8 +131,6 @@ public sealed class ClientBloodyItemSystem : SharedBloodyItemSystem
         {
             sprite.LayerSetShader(i, shader);
         }
-
-        Log.Debug($"[ClientBloodyItemSystem] Applied blood shader to item {item} with level {comp.BloodLevel:F2}");
     }
 
     /// <summary>
@@ -156,7 +147,5 @@ public sealed class ClientBloodyItemSystem : SharedBloodyItemSystem
         {
             sprite.LayerSetShader(i, null, null);
         }
-
-        Log.Debug($"[ClientBloodyItemSystem] Removed blood shader from item {item}");
     }
 }

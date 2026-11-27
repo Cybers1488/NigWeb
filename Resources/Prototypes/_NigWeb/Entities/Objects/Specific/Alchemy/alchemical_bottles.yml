@@ -1,0 +1,210 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseItem
+  id: NigWebBottleBase
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Bottle
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/alchemical_bottles.rsi
+    state: bottle_empty
+  - type: Item
+    size: Small
+  - type: Edible
+    edible: Drink
+    solution: drink
+    destroyOnEmpty: false
+    utensil: None
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+  - type: RefillableSolution
+    solution: drink
+  - type: DrainableSolution
+    solution: drink
+  - type: ExaminableSolution
+    solution: drink
+    exactVolume: true
+  - type: DrawableSolution
+    solution: drink
+  - type: SolutionTransfer
+    maxTransferAmount: 30
+    minTransferAmount: 5
+    canChangeTransferAmount: true
+  - type: SolutionItemStatus
+    solution: drink
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:SpillBehavior
+        solution: drink
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:DoActsBehavior
+        acts: [Destruction]
+
+# Пустая склянка
+- type: entity
+  parent: NigWebBottleBase
+  id: NigWebBottleEmpty
+  name: Ampulla Vacua
+  description: Пустая алхимическая склянка из темного аптекарского стекла для сбора и хранения настоек и отваров из котла.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/alchemical_bottles.rsi
+    state: bottle_empty
+
+# Мазь Иатрософиста — порезы и уколы
+- type: entity
+  parent: NigWebBottleBase
+  id: NigWebBottleUnguentumCarnis
+  name: Ampulla Unguentum Carnis
+  description: Густая целебная мазь из тантала и магния. Быстро затягивает глубокие порезы и колотые раны, мгновенно останавливает кровотечение.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/alchemical_bottles.rsi
+    state: bottle_01
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: UnguentumCarnis
+          Quantity: 60
+
+# Кроветворный бальзам — кровопотеря
+- type: entity
+  parent: NigWebBottleBase
+  id: NigWebBottleLiquorSanguinis
+  name: Ampulla Liquor Sanguinis
+  description: Рубиновый бальзам на основе железа и меди. Стремительно восполняет кровь при критической кровопотере и питает ткани.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/alchemical_bottles.rsi
+    state: bottle_02
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: LiquorSanguinis
+          Quantity: 60
+
+# Костный эликсир — переломы и раздробленность костей
+- type: entity
+  parent: NigWebBottleBase
+  id: NigWebBottleEmplastrumOssium
+  name: Ampulla Emplastrum Ossium
+  description: Мелообразный настой молибдена и фосфора. Быстро сращивает раздробленные кости и снимает тяжелые тупые травмы.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/alchemical_bottles.rsi
+    state: bottle_03
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: EmplastrumOssium
+          Quantity: 60
+
+# Ожоговый елей — термические и кислотные ожоги
+- type: entity
+  parent: NigWebBottleBase
+  id: NigWebBottleOleumSedativum
+  name: Ampulla Oleum Sedativum
+  description: Охлаждающий маслянистый настой серы и цезия. Заживляет глубокие термические ожоги, обморожения и поражения от кислот.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/alchemical_bottles.rsi
+    state: bottle_04
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: OleumSedativum
+          Quantity: 60
+
+# Слезы Очищения — антирад и детоксикация
+- type: entity
+  parent: NigWebBottleBase
+  id: NigWebBottleAquaPurgatoria
+  name: Ampulla Aqua Purgatoria
+  description: Изумрудный раствор европия и селена. Мощный детоксикант, выводящий из организма смертельные яды и тяжелую радиацию.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/alchemical_bottles.rsi
+    state: bottle_05
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: AquaPurgatoria
+          Quantity: 60
+
+# Экстаз Мученика — боевой стимулятор
+- type: entity
+  parent: NigWebBottleBase
+  id: NigWebBottleMorsSancta
+  name: Ampulla Mors Sancta
+  description: Священный боевой стимулятор Ордена. Дарует неистовую скорость, притупляет любую боль и защищает от оглушения и нокдауна.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/alchemical_bottles.rsi
+    state: bottle_06
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: MorsSancta
+          Quantity: 60
+
+# Черное Причастие — адреналиновый транс
+- type: entity
+  parent: NigWebBottleBase
+  id: NigWebBottleSacramentumNigrum
+  name: Ampulla Sacramentum Nigrum
+  description: Смолянистый состав на основе ртути и морфита. Удерживает бойца на ногах и восстанавливает раны в смертельном бою.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/alchemical_bottles.rsi
+    state: bottle_07
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: SacramentumNigrum
+          Quantity: 60
+
+# Пепел Видений — психостимулятор
+- type: entity
+  parent: NigWebBottleBase
+  id: NigWebBottlePulvisVisionis
+  name: Ampulla PulvisVisionis
+  description: Лазурный настой чтецов веры. Проясняет взор, дает устойчивость к токсинам и ускоряет реакцию без потери концентрации.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Alchemy/alchemical_bottles.rsi
+    state: bottle_08
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 60
+        reagents:
+        - ReagentId: PulvisVisionis
+          Quantity: 60

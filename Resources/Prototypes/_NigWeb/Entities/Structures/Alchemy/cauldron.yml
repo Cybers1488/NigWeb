@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BaseStructure
+  id: NigWebCauldronAlchemical
+  name: Aritenum Alchemicum Carnificis
+  description: Тяжелый кованый котел на каменном очаге с пылающим огнем. Вмещает 500 единиц раствора для варки священных снадобий, ядов и эликсиров Ордена.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Structures/Alchemy/cauldron.rsi
+    layers:
+    - state: cauldron_lit
+      map: ["base"]
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    fillBaseName: fill-
+    changeColor: true
+  - type: SolutionContainerManager
+    solutions:
+      cauldron:
+        maxVol: 500
+  - type: RefillableSolution
+    solution: cauldron
+  - type: DrainableSolution
+    solution: cauldron
+  - type: ExaminableSolution
+    solution: cauldron
+    exactVolume: true
+  - type: DrawableSolution
+    solution: cauldron
+  - type: SolutionTransfer
+    canChangeTransferAmount: true
+    maxTransferAmount: 100
+    minTransferAmount: 5
+  - type: SolutionItemStatus
+    solution: cauldron
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - Impassable
+        - HighImpassable
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 250
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: PointLight
+    radius: 2.5
+    energy: 1.2
+    color: "#ff7a40"

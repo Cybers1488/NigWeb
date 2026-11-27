@@ -15,23 +15,24 @@ public sealed class SliderSheetlet<T> : Sheetlet<T> where T: PalettedStylesheet,
         ISliderConfig sliderCfg = sheet;
 
         var sliderFillTex = sheet.GetTextureOr(sliderCfg.SliderFillPath, NanotrasenStylesheet.TextureRoot);
+        var sliderBackTex = sheet.GetTextureOr(new Robust.Shared.Utility.ResPath("slider_track_bg.png"), NanotrasenStylesheet.TextureRoot);
 
         var sliderFillBox = new StyleBoxTexture
         {
             Texture = sliderFillTex,
-            Modulate = sheet.PositivePalette.TextDark,
+            Modulate = Color.White,
         };
 
         var sliderBackBox = new StyleBoxTexture
         {
-            Texture = sliderFillTex,
-            Modulate = sheet.SecondaryPalette.BackgroundDark,
+            Texture = sliderBackTex,
+            Modulate = Color.White,
         };
 
         var sliderForeBox = new StyleBoxTexture
         {
             Texture = sheet.GetTextureOr(sliderCfg.SliderOutlinePath, NanotrasenStylesheet.TextureRoot),
-            Modulate = Color.FromHex("#494949") // TODO: Unhardcode.
+            Modulate = Color.White,
         };
 
         var sliderGrabBox = new StyleBoxTexture

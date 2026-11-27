@@ -18,8 +18,6 @@
     sprite: _NigWeb/Structures/Storage/ascenta_chest.rsi
     layers:
     - state: crate
-      map: ["enum.StorageVisualLayers.Base"]
-    - state: crate
       map: ["enum.StorageVisualLayers.Door"]
   - type: InteractionOutline
   - type: Physics

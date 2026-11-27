@@ -10,8 +10,8 @@
 - type: entity
   parent: [BaseArrow, BaseMinorContraband]
   id: NigWeaponBolt
-  name: NigWeapon Bolus Arcuballistae
-  description: A heavy forged iron bolt with a faceted point engineered to punch clean through heavy armor.
+  name: Bolus Arcuballistae Ferratus
+  description: Кованый граненый болт для самострела с массивным сердечником, пробивающий тяжелые латы.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Ranged/nigweapon_bolt.rsi
@@ -43,8 +43,8 @@
 - type: entity
   parent: [BaseItem, BaseMajorContraband]
   id: NigWeaponCrossbow
-  name: NigWeapon Arcuballista
-  description: A heavy combat crossbow forged from tempered steel and dark ash. Cocked and loaded with a bolt to loose devastating armor-piercing shots.
+  name: Arcuballista Bellica Carnificis
+  description: Тяжелый боевой самострел из вороненой стали и мореного ясеня для бронебойных выстрелов.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Ranged/nigweapon_crossbow.rsi
@@ -129,8 +129,8 @@
 - type: entity
   parent: [ClothingBeltStorageBase, BaseMinorContraband]
   id: NigWeaponQuiver
-  name: NigWeapon Pharetra Bolorum
-  description: A sturdy leather bolt quiver designed to carry crossbow bolts on the belt or across the back.
+  name: Pharetra Bolorum Carnificis
+  description: Прочный кожаный колчан для самострельных болтов, закрепляемый на поясе или через плечо.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Ranged/nigweapon_quiver.rsi

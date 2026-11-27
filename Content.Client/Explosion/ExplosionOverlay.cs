@@ -47,7 +47,7 @@ public sealed class ExplosionOverlay : Overlay
             if (visuals.Epicenter.MapId != args.MapId)
                 continue;
 
-            if (visuals.ExplosionType == "Nuclear" || textures.FireFrames.Count == 0)
+            if (visuals.ExplosionType == "Nuclear" || Content.Client._NigWeb.Nuke.HotlineNukeSystem.IsCinematicActive || textures.FireFrames.Count == 0)
                 continue;
 
             if (!_appearance.TryGetData(uid, ExplosionAppearanceData.Progress, out int index))

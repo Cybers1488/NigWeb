@@ -1,7 +1,5 @@
 {
   "version": 1,
-  "license": "CC-BY-SA-3.0",
-  "copyright": "Lifeweb / NigWeb",
   "size": {
     "x": 32,
     "y": 32
@@ -17,12 +15,7 @@
       "name": "sheath-full"
     },
     {
-      "name": "inhand-left",
-      "directions": 4
-    },
-    {
-      "name": "inhand-right",
-      "directions": 4
+      "name": "sheath-blade"
     },
     {
       "name": "equipped-BELT",
@@ -30,6 +23,22 @@
     },
     {
       "name": "equipped-BACK",
+      "directions": 4
+    },
+    {
+      "name": "equipped-SUITSTORAGE",
+      "directions": 4
+    },
+    {
+      "name": "sheath-blade-equipped-BELT",
+      "directions": 4
+    },
+    {
+      "name": "sheath-blade-equipped-BACK",
+      "directions": 4
+    },
+    {
+      "name": "sheath-blade-equipped-SUITSTORAGE",
       "directions": 4
     }
   ]

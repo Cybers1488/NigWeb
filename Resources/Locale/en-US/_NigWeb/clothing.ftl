@@ -57,14 +57,14 @@ ent-ClothingUniformNigWebPracticus = practicus tunic
 ent-ClothingShoesNigWebIatrosophista = practicus boots
     .desc = Soft leather boots designed for silent pacing across hospice halls among the dying.
 
-# Calycifer (Thanati Acolyte)
-ent-ClothingHeadHoodNigWebCalycifer = thanati hood
+# Calycifer (Order Acolyte)
+ent-ClothingHeadHoodNigWebCalycifer = acolyte hood
     .desc = A deep black cowl that veils the face of the chalice-bearer during bloody sacraments.
 
-ent-ClothingOuterRobesNigWebThanati = thanati robes
-    .desc = Funerary vestments of a Thanati acolyte, smelling of bitter incense and dried blood.
+ent-ClothingOuterRobesNigWebThanati = sacrificial acolyte robes
+    .desc = Funerary vestments of an Order acolyte, smelling of bitter incense and dried blood.
 
-ent-ClothingUniformNigWebCalycifer = consyte hairshirt
+ent-ClothingUniformNigWebCalycifer = penitent hairshirt
     .desc = A coarse penitent tunic worn against bare skin as an offering of suffering to the Lady.
 
 ent-ClothingShoesNigWebCalycifer = acolyte shoes

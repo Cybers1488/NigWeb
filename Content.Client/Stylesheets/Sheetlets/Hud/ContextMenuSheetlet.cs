@@ -17,24 +17,38 @@ namespace Content.Client.Stylesheets.Sheetlets.Hud;
 public sealed class ContextMenuSheetlet<T> : Sheetlet<T>
     where T : PalettedStylesheet, IWindowConfig, IButtonConfig, IIconConfig
 {
-    // TODO: make this not hardcoded (I am too scared to change the context menu colors)
-    private static readonly ColorPalette ContextButtonPalette = ColorPalette.FromHexBase("#000000") with
+    private static readonly ColorPalette ContextButtonPalette = ColorPalette.FromHexBase("#ffffff") with
     {
-        HoveredElement = Color.DarkSlateGray,
-        Element = Color.FromHex("#1119"),
-        PressedElement = Color.LightSlateGray,
+        HoveredElement = new Color(220, 220, 220),
+        Element = Color.White,
+        PressedElement = new Color(170, 170, 170),
+        DisabledElement = new Color(100, 100, 100),
     };
 
     public override StyleRule[] GetRules(T sheet, object config)
     {
         IWindowConfig windowCfg = sheet;
 
+        var chatPanelTex = ResCache.GetResource<Robust.Client.ResourceManagement.TextureResource>("/Textures/Interface/Nano/lfwb_chat_panel.png").Texture;
+        var goobButtonTex = ResCache.GetResource<Robust.Client.ResourceManagement.TextureResource>("/Textures/Interface/Nano/goob_button.png").Texture;
+
         var borderedWindowBackground = new StyleBoxTexture
         {
-            Texture = sheet.GetTextureOr(windowCfg.WindowBackgroundBorderedPath, NanotrasenStylesheet.TextureRoot),
+            Texture = chatPanelTex,
+            Mode = StyleBoxTexture.StretchMode.Tile,
         };
         borderedWindowBackground.SetPatchMargin(StyleBox.Margin.All, ContextMenuElement.ElementMargin);
-        var buttonContext = new StyleBoxTexture { Texture = Texture.White };
+
+        var buttonContext = new StyleBoxTexture
+        {
+            Texture = goobButtonTex,
+            Mode = StyleBoxTexture.StretchMode.Tile,
+        };
+        buttonContext.SetPatchMargin(StyleBox.Margin.All, 4);
+        buttonContext.SetPadding(StyleBox.Margin.All, 1);
+        buttonContext.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
+        buttonContext.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
+
         var contextMenuExpansionTexture = ResCache.GetTexture("/Textures/Interface/VerbIcons/group.svg.192dpi.png");
         var verbMenuConfirmationTexture = ResCache.GetTexture("/Textures/Interface/VerbIcons/group.svg.192dpi.png");
 

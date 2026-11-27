@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: soundCollection
+  id: NigWebClothEquip
+  files:
+  - /Audio/_NigWeb/Clothing/drop_clothing.ogg
+
+- type: soundCollection
+  id: NigWebClothRip
+  files:
+  - /Audio/_NigWeb/Clothing/cloth_rip.ogg
+
+- type: soundCollection
+  id: NigWebAmuletEquip
+  files:
+  - /Audio/_NigWeb/Clothing/ring_drop.ogg
+
+- type: soundCollection
+  id: NigWebChainArmorEquip
+  files:
+  - /Audio/_NigWeb/Clothing/chainarmor_drop.ogg
+
+- type: soundCollection
+  id: NigWebHelmEquip
+  files:
+  - /Audio/_NigWeb/Clothing/helm_drop.ogg
+
+- type: soundCollection
+  id: NigWebMetalBootsEquip
+  files:
+  - /Audio/_NigWeb/Clothing/metalboots_drop.ogg
+
+- type: soundCollection
+  id: NigWebZipSound
+  files:
+  - /Audio/_NigWeb/Clothing/zip.ogg

@@ -4,6 +4,15 @@ ent-NigWeaponBroadsword = NigWeapon Spatha Bellica
 ent-NigWeaponBroadswordSheath = NigWeapon Theca Spathae
     .desc = A sturdy leather scabbard reinforced with metal bands to carry a broadsword on the belt or across the back.
 
+ent-NigWeaponWristDagger = Concealed Wrist Dagger
+    .desc = A narrow steel dagger forged to fit snugly inside a wrist sheath.
+
+ent-NigWeaponWristDaggerSheath = Wrist Dagger Sheath
+    .desc = A strapped leather sheath worn on either wrist to conceal a small dagger.
+
+ent-NigWeaponWristDaggerSheathFilled = Wrist Dagger Sheath
+    .desc = A strapped leather wrist sheath carrying a small steel dagger inside.
+
 ent-NigWeaponBigsword = NigWeapon Spatha Immensa
     .desc = A colossal two-handed greatsword of immense weight. Can only strike when wielded with two hands. Its sheer heft slows the bearer down, but cleaves foes in twain.
 

@@ -4,8 +4,8 @@
 - type: entity
   parent: BaseSword
   id: NigWeaponBigsword
-  name: NigWeapon Spatha Immensa
-  description: A colossal two-handed greatsword of immense weight. Can only strike when wielded with two hands. Its sheer heft slows the bearer down, but cleaves foes in twain.
+  name: Spatha Immensa Carnificis
+  description: Колоссальная двуручная спата Ордена огромного веса. Наносит сокрушительные рассекающие удары, рассекая нечестивцев надвое.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_bigsword.rsi
@@ -18,8 +18,10 @@
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_bigsword_inhand.rsi
   - type: Clothing
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_bigsword_inhand.rsi
+    quickEquip: false
     slots:
-    - BACK
+    - back
+    - suitStorage
   - type: Tag
     tags:
     - NigWeaponBigsword

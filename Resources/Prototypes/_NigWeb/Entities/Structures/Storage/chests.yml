@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: CrateBaseWeldable
+  id: NigChestWooden
+  name: Arca Lignea Carnificis
+  description: Добротный сундук из мореного дуба с железной оковкой для припасов Ордена.
+  components:
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 2
+            max: 4
+  - type: Icon
+    sprite: _NigWeb/Structures/Storage/wooden_chest.rsi
+    state: icon
+  - type: Sprite
+    sprite: _NigWeb/Structures/Storage/wooden_chest.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: EntityStorage
+    openSound:
+      collection: NigChestOpen
+    closeSound:
+      collection: NigChestClose
+  - type: EntityStorageVisuals
+    stateDoorOpen: open
+    stateDoorClosed: closed
+
+- type: entity
+  parent: CrateBaseWeldable
+  id: NigChestWeapon
+  name: Armamentarium Ligneum
+  description: Тяжелый кованый сундук для надежного хранения священных клинков и арсенала Ордена.
+  components:
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 2
+            max: 4
+  - type: Icon
+    sprite: _NigWeb/Structures/Storage/weapon_chest.rsi
+    state: icon
+  - type: Sprite
+    sprite: _NigWeb/Structures/Storage/weapon_chest.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: EntityStorage
+    openSound:
+      collection: NigChestOpen
+    closeSound:
+      collection: NigChestClose
+  - type: EntityStorageVisuals
+    stateDoorOpen: open
+    stateDoorClosed: closed
+
+- type: entity
+  parent: NigChestWeapon
+  id: NigChestWeaponFilled
+  suffix: Заполненный оружием
+  components:
+  - type: StorageFill
+    contents:
+    - id: NigWeaponBigsword
+    - id: NigWeaponBroadsword
+    - id: NigWeaponAxe
+    - id: NigWeaponCrossbow
+    - id: NigWeaponQuiver
+    - id: NigWeaponSledgehammer
+    - id: NigWeaponShield
+
+- type: entity
+  parent: CrateBaseWeldable
+  id: NigChestAncient
+  name: Cista Antiqua Sacrata
+  description: Массивный старинный реликварий с выбитыми на крышке священными знаками.
+  components:
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 2
+            max: 4
+  - type: Icon
+    sprite: _NigWeb/Structures/Storage/ancient_chest.rsi
+    state: icon
+  - type: Sprite
+    sprite: _NigWeb/Structures/Storage/ancient_chest.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: EntityStorage
+    openSound:
+      collection: NigChestOpen
+    closeSound:
+      collection: NigChestClose
+  - type: EntityStorageVisuals
+    stateDoorOpen: open
+    stateDoorClosed: closed

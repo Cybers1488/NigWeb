@@ -1,4 +1,5 @@
 using Content.Client.Stylesheets.SheetletConfigs;
+using Content.Client.Stylesheets.Stylesheets;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -11,19 +12,33 @@ public sealed class PanelSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet,
 {
     public override StyleRule[] GetRules(T sheet, object config)
     {
-        IButtonConfig buttonCfg = sheet;
+        var grimeTex = sheet.GetTextureOr(new Robust.Shared.Utility.ResPath("lfwb_chat_panel.png"), NanotrasenStylesheet.TextureRoot);
+        var panelBorderTex = sheet.GetTextureOr(new Robust.Shared.Utility.ResPath("nigweb_highlighted_panel.png"), NanotrasenStylesheet.TextureRoot);
 
-        var boxLight = new StyleBoxFlat()
+        var boxLight = new StyleBoxTexture
         {
-            BackgroundColor = sheet.SecondaryPalette.BackgroundLight,
+            Texture = grimeTex,
+            Mode = StyleBoxTexture.StretchMode.Tile,
+            Modulate = Color.FromHex("#e6e0d4"),
         };
-        var boxDark = new StyleBoxFlat()
+        var boxDark = new StyleBoxTexture
         {
-            BackgroundColor = sheet.SecondaryPalette.BackgroundDark,
+            Texture = grimeTex,
+            Mode = StyleBoxTexture.StretchMode.Tile,
+            Modulate = Color.FromHex("#c8c2b6"),
+        };
+        var boxBackgroundDark = new StyleBoxTexture
+        {
+            Texture = grimeTex,
+            Mode = StyleBoxTexture.StretchMode.Tile,
         };
         var boxPositive = new StyleBoxFlat { BackgroundColor = sheet.PositivePalette.Background };
         var boxNegative = new StyleBoxFlat { BackgroundColor = sheet.NegativePalette.Background };
-        var boxHighlight = new StyleBoxFlat { BackgroundColor = sheet.HighlightPalette.Background };
+        var boxHighlight = new StyleBoxTexture
+        {
+            Texture = panelBorderTex,
+        };
+        boxHighlight.SetPatchMargin(StyleBox.Margin.All, 8);
 
         return
         [
@@ -34,24 +49,23 @@ public sealed class PanelSheetlet<T> : Sheetlet<T> where T : PalettedStylesheet,
             E<PanelContainer>().Class(StyleClass.Negative).Panel(boxNegative),
             E<PanelContainer>().Class(StyleClass.Highlight).Panel(boxHighlight),
 
-            // TODO: this should probably be cleaned up but too many UIs rely on this hardcoded color so I'm scared to touch it
             E<PanelContainer>()
                 .Class("BackgroundDark")
-                .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(Color.FromHex("#25252A"))),
+                .Prop(PanelContainer.StylePropertyPanel, boxBackgroundDark),
 
             // panels that have the same corner bezels as buttons
             E()
                 .Class(StyleClass.BackgroundPanel)
                 .Prop(PanelContainer.StylePropertyPanel, StyleBoxHelpers.BaseStyleBox(sheet))
-                .Modulate(sheet.SecondaryPalette.Background),
+                .Modulate(Color.White),
             E()
                 .Class(StyleClass.BackgroundPanelOpenLeft)
                 .Prop(PanelContainer.StylePropertyPanel, StyleBoxHelpers.OpenLeftStyleBox(sheet))
-                .Modulate(sheet.SecondaryPalette.Background),
+                .Modulate(Color.White),
             E()
                 .Class(StyleClass.BackgroundPanelOpenRight)
                 .Prop(PanelContainer.StylePropertyPanel, StyleBoxHelpers.OpenRightStyleBox(sheet))
-                .Modulate(sheet.SecondaryPalette.Background),
+                .Modulate(Color.White),
         ];
     }
 }

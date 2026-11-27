@@ -4,8 +4,8 @@
 - type: entity
   parent: BaseItem
   id: NigWeaponSledgehammer
-  name: NigWeapon Malleus Bellicus
-  description: A massive forged sledgehammer of immense crushing power. Must be swung with both hands. Shatters bone and demolishes structures with ease.
+  name: Malleus Bellicus Mortificatoris
+  description: Массивный кованый боевой молот сокрушительной дробящей мощи. Раскалывает доспехи и крушит кости при двуручном замахе.
   components:
   - type: Sprite
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_sledgehammer.rsi
@@ -19,7 +19,8 @@
     sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_sledgehammer.rsi
     quickEquip: false
     slots:
-    - BACK
+    - back
+    - suitStorage
   - type: Tag
     tags:
     - NigWeaponSledgehammer

@@ -21,7 +21,6 @@ public sealed class HotlineNukeOverlay : Overlay
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IResourceCache _resCache = default!;
 
-    private readonly SharedTransformSystem _transform;
     private readonly ShaderInstance _shaderInstance;
     private readonly Texture _smokeTexture;
     private readonly Texture _spreadTexture;
@@ -31,13 +30,12 @@ public sealed class HotlineNukeOverlay : Overlay
 
     public bool IsActive;
     public double StartTime;
-    public EntityCoordinates? Epicenter;
+    public MapCoordinates? Epicenter;
 
     public HotlineNukeOverlay()
     {
         IoCManager.InjectDependencies(this);
         ZIndex = 250;
-        _transform = _entityManager.System<SharedTransformSystem>();
         _shaderInstance = _prototypeManager.Index(ShaderProto).InstanceUnique();
         _smokeTexture = _resCache.GetResource<TextureResource>("/Textures/_NigWeb/Nuke/nuclear_smoke.png").Texture;
         _spreadTexture = _resCache.GetResource<TextureResource>("/Textures/_NigWeb/Nuke/spread_atlas.png").Texture;
@@ -49,11 +47,17 @@ public sealed class HotlineNukeOverlay : Overlay
             return false;
 
         var elapsed = (float) (_timing.RealTime.TotalSeconds - StartTime);
-        if (elapsed < 0.0f || elapsed >= 13.0f)
+        if (elapsed < 0.0f || elapsed >= 36.5f)
         {
             IsActive = false;
             return false;
         }
+
+        if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
+            return false;
+
+        if (args.Viewport.Eye != eyeComp.Eye)
+            return false;
 
         return true;
     }
@@ -72,14 +76,10 @@ public sealed class HotlineNukeOverlay : Overlay
         var aspect = vpSize.X / vpSize.Y;
         var epicenterUV = new Vector2(0.5f, 0.5f);
 
-        if (Epicenter != null && Epicenter.Value.IsValid(_entityManager))
+        if (Epicenter != null && Epicenter.Value.MapId == args.MapId)
         {
-            var mapCoords = _transform.ToMapCoordinates(Epicenter.Value);
-            if (mapCoords.MapId == args.MapId)
-            {
-                var screenPos = viewport.WorldToLocal(mapCoords.Position);
-                epicenterUV = new Vector2(screenPos.X / vpSize.X, 1.0f - (screenPos.Y / vpSize.Y));
-            }
+            var screenPos = viewport.WorldToLocal(Epicenter.Value.Position);
+            epicenterUV = new Vector2(screenPos.X / vpSize.X, 1.0f - (screenPos.Y / vpSize.Y));
         }
 
         var handle = args.WorldHandle;

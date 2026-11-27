@@ -7,11 +7,14 @@ using Content.Client.GameTicking.Managers;
 using Content.Client.Lobby;
 using Content.Client.UserInterface.Controls;
 using Content.Client.Players.PlayTimeTracking;
+using Content.Client.Resources;
 using Content.Shared.CCVar;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Robust.Client.Console;
 using Robust.Client.GameObjects;
+using Robust.Client.Graphics;
+using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
@@ -184,7 +187,7 @@ namespace Content.Client.LateJoin
                         if (!stationAvailable.ContainsKey(jobId))
                             continue;
 
-                        if (jobId != "Passenger" && !jobId.Id.StartsWith("NigWeb"))
+                        if (!jobId.Id.StartsWith("NigWeb"))
                             continue;
 
                         jobsAvailable.Add(_prototypeManager.Index<JobPrototype>(jobId));
@@ -216,8 +219,17 @@ namespace Content.Client.LateJoin
                         });
                     }
 
+                    var headerBox = new StyleBoxTexture
+                    {
+                        Texture = IoCManager.Resolve<IResourceCache>().GetTexture("/Textures/Interface/Nano/button_custom.png"),
+                    };
+                    headerBox.SetPatchMargin(StyleBox.Margin.All, 8);
+                    headerBox.SetContentMarginOverride(StyleBox.Margin.Vertical, 3);
+                    headerBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, 6);
+
                     category.AddChild(new PanelContainer
                     {
+                        PanelOverride = headerBox,
                         Children =
                         {
                             new Label

@@ -18,7 +18,7 @@ public sealed class ActionSheetlet<T> : Sheetlet<T> where T: PalettedStylesheet,
         IPanelConfig panelCfg = sheet;
 
         // TODO: absolute texture access
-        var handSlotHighlightTex = ResCache.GetTexture("/Textures/Interface/Inventory/hand_slot_highlight.png");
+        var handSlotHighlightTex = ResCache.GetTexture("/Textures/Interface/NigWeb/slot_highlight.png");
         var handSlotHighlight = new StyleBoxTexture
         {
             Texture = handSlotHighlightTex,

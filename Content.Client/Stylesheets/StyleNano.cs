@@ -152,10 +152,10 @@ namespace Content.Client.Stylesheets
         public static readonly Color PointMagenta = Color.FromHex("#FF00FF");
 
         // Context menu button colors
-        public static readonly Color ButtonColorContext = Color.FromHex("#1119");
-        public static readonly Color ButtonColorContextHover = Color.DarkSlateGray;
-        public static readonly Color ButtonColorContextPressed = Color.LightSlateGray;
-        public static readonly Color ButtonColorContextDisabled = Color.Black;
+        public static readonly Color ButtonColorContext = Color.White;
+        public static readonly Color ButtonColorContextHover = new Color(220, 220, 220);
+        public static readonly Color ButtonColorContextPressed = new Color(170, 170, 170);
+        public static readonly Color ButtonColorContextDisabled = new Color(100, 100, 100);
 
         // Examine button colors
         public static readonly Color ExamineButtonColorContext = Color.Transparent;
@@ -254,9 +254,13 @@ namespace Content.Client.Stylesheets
             };
             borderedWindowBackground.SetPatchMargin(StyleBox.Margin.All, 2);
 
+            var chatPanelTex = resCache.GetTexture("/Textures/Interface/Nano/lfwb_chat_panel.png");
+            var goobButtonTex = resCache.GetTexture("/Textures/Interface/Nano/goob_button.png");
+
             var contextMenuBackground = new StyleBoxTexture
             {
-                Texture = borderedWindowBackgroundTex,
+                Texture = chatPanelTex,
+                Mode = StyleBoxTexture.StretchMode.Tile,
             };
             contextMenuBackground.SetPatchMargin(StyleBox.Margin.All, ContextMenuElement.ElementMargin);
 
@@ -288,7 +292,15 @@ namespace Content.Client.Stylesheets
             buttonStorage.SetContentMarginOverride(StyleBox.Margin.Vertical, 0);
             buttonStorage.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
 
-            var buttonContext = new StyleBoxTexture { Texture = Texture.White };
+            var buttonContext = new StyleBoxTexture
+            {
+                Texture = goobButtonTex,
+                Mode = StyleBoxTexture.StretchMode.Tile,
+            };
+            buttonContext.SetPatchMargin(StyleBox.Margin.All, 4);
+            buttonContext.SetPadding(StyleBox.Margin.All, 1);
+            buttonContext.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
+            buttonContext.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
 
             var buttonRectTex = resCache.GetTexture("/Textures/Interface/Nano/light_panel_background_bordered.png");
             var buttonRect = new StyleBoxTexture(BaseButton)
@@ -407,7 +419,7 @@ namespace Content.Client.Stylesheets
             lineEdit.SetPatchMargin(StyleBox.Margin.All, 3);
             lineEdit.SetContentMarginOverride(StyleBox.Margin.Horizontal, 5);
 
-            var chatPanelTex = resCache.GetTexture("/Textures/Interface/Nano/lfwb_chat_panel.png");
+            // chatPanelTex is declared above
             var chatBg = new StyleBoxTexture
             {
                 Texture = chatPanelTex,

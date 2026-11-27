@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "bottle_empty"
+    },
+    {
+      "name": "bottle_01"
+    },
+    {
+      "name": "bottle_02"
+    },
+    {
+      "name": "bottle_03"
+    },
+    {
+      "name": "bottle_04"
+    },
+    {
+      "name": "bottle_05"
+    },
+    {
+      "name": "bottle_06"
+    },
+    {
+      "name": "bottle_07"
+    },
+    {
+      "name": "bottle_08"
+    }
+  ]
+}

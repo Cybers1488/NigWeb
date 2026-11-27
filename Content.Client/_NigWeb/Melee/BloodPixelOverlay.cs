@@ -73,6 +73,7 @@ public sealed class BloodPixelOverlay : Overlay
     public BloodPixelOverlay(IRobustRandom random)
     {
         _random = random;
+        _sawmill.Level = LogLevel.Info;
         _sawmill.Info("[BloodPixelOverlay] Initiated realistic dark visceral GPU blood gush overlay with 18s floor persistence.");
     }
 
@@ -187,8 +188,6 @@ public sealed class BloodPixelOverlay : Overlay
                 IsStationary = false,
             });
         }
-
-        _sawmill.Debug($"[BloodPixelOverlay] Emitted {count} organic visceral blood pixels at {origin} along {normDir}. Active total: {_pixels.Count}");
     }
 
     /// <summary>

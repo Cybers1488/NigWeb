@@ -110,8 +110,6 @@ public sealed class BloodyItemSystem : EntitySystem
 
         Dirty(item, comp);
         _item.VisualsChanged(item);
-
-        Log.Debug($"[BloodyItemSystem] Stained item {item} with blood level {comp.BloodLevel:F2} color {comp.BloodColor.ToHex()}");
     }
 
     /// <summary>
@@ -143,8 +141,6 @@ public sealed class BloodyItemSystem : EntitySystem
 
         RemCompDeferred<BloodyItemComponent>(item);
         _item.VisualsChanged(item);
-
-        Log.Debug($"[BloodyItemSystem] Cleaned blood from item {item}");
     }
 
     /// <summary>
@@ -186,8 +182,6 @@ public sealed class BloodyItemSystem : EntitySystem
         // Also stain clothing of attacker (gloves/outerwear)
         BloodyEquippedItems(args.User, 0.10f, SlotFlags.GLOVES, 0.50f, bloodColor);
         BloodyEquippedItems(args.User, 0.08f, SlotFlags.OUTERCLOTHING, 0.20f, bloodColor);
-
-        Log.Debug($"[BloodyItemSystem] Melee combat bloodying applied from attacker {args.User} with weapon {args.Weapon}");
     }
 
     /// <summary>
@@ -208,8 +202,6 @@ public sealed class BloodyItemSystem : EntitySystem
         var bloodColor = GetBloodColor(ent.Owner);
         // Gradually stain back and outerwear while dragged
         BloodyEquippedItems(ent.Owner, 0.08f, SlotFlags.OUTERCLOTHING | SlotFlags.BACK | SlotFlags.FEET, 0.35f, bloodColor);
-
-        Log.Debug($"[BloodyItemSystem] Drag clothing stain updated for {ent.Owner}");
     }
 
     /// <summary>
@@ -229,8 +221,6 @@ public sealed class BloodyItemSystem : EntitySystem
 
         var bloodColor = GetBloodColor(ent.Owner);
         BloodyEquippedItems(ent.Owner, 0.06f, SlotFlags.OUTERCLOTHING | SlotFlags.FEET | SlotFlags.LEGS, 0.30f, bloodColor);
-
-        Log.Debug($"[BloodyItemSystem] Crawling clothing stain updated for {ent.Owner}");
     }
 
     /// <summary>
@@ -252,6 +242,5 @@ public sealed class BloodyItemSystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("Кровь смыта с предмета."), ent.Owner, args.User);
 
         args.Handled = true;
-        Log.Debug($"[BloodyItemSystem] Item {ent.Owner} cleaned by {args.User} using {args.Used}");
     }
 }

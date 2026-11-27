@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: soundCollection
+  id: NigChestOpen
+  files:
+  - /Audio/_NigWeb/Storage/drsc_treasure_open_01.ogg
+  - /Audio/_NigWeb/Storage/drsc_treasure_open_02.ogg
+
+- type: soundCollection
+  id: NigChestClose
+  files:
+  - /Audio/_NigWeb/Storage/drsc_treasure_close_01.ogg
+  - /Audio/_NigWeb/Storage/drsc_treasure_close_02.ogg
