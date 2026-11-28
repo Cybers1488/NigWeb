@@ -19,6 +19,7 @@ public sealed class LadyAscensionOverlaySystem : EntitySystem
     [Dependency] private readonly ILightManager _lightManager = default!;
 
     private LadyAscensionOverlay _overlay = default!;
+    private LadyStageFlickerOverlay _flickerOverlay = default!;
     private bool _ascensionLightDisabled;
 
     public override void Initialize()
@@ -27,12 +28,18 @@ public sealed class LadyAscensionOverlaySystem : EntitySystem
         Log.Info("[LadyAscensionOverlaySystem] Initializing LadyAscensionOverlaySystem...");
 
         _overlay = new LadyAscensionOverlay();
+        _flickerOverlay = new LadyStageFlickerOverlay();
         if (!_overlayMan.HasOverlay<LadyAscensionOverlay>())
         {
             _overlayMan.AddOverlay(_overlay);
         }
+        if (!_overlayMan.HasOverlay<LadyStageFlickerOverlay>())
+        {
+            _overlayMan.AddOverlay(_flickerOverlay);
+        }
 
         SubscribeNetworkEvent<LadyAscendedEvent>(OnLadyAscended);
+        SubscribeNetworkEvent<LadyStageFlickerEvent>(OnLadyStageFlicker);
         SubscribeNetworkEvent<RoundRestartCleanupEvent>(OnRoundRestart);
     }
 
@@ -51,6 +58,10 @@ public sealed class LadyAscensionOverlaySystem : EntitySystem
         if (_overlayMan.HasOverlay<LadyAscensionOverlay>())
         {
             _overlayMan.RemoveOverlay(_overlay);
+        }
+        if (_overlayMan.HasOverlay<LadyStageFlickerOverlay>())
+        {
+            _overlayMan.RemoveOverlay(_flickerOverlay);
         }
     }
 
@@ -94,8 +105,14 @@ public sealed class LadyAscensionOverlaySystem : EntitySystem
         _audio.PlayGlobal("/Audio/_NigWeb/Lady/lady_bell_low.ogg", Filter.Local(), false, AudioParams.Default.WithVolume(3.5f));
     }
 
+    private void OnLadyStageFlicker(LadyStageFlickerEvent ev)
+    {
+        _flickerOverlay.Trigger(ev.Duration);
+    }
+
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
+        _flickerOverlay.Reset();
         if (_ascensionLightDisabled)
         {
             Log.Info("[LadyAscensionOverlaySystem] Restoring light rendering on round restart.");

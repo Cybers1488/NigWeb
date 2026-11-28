@@ -101,6 +101,7 @@
     components:
     - type: BibleUser
     - type: LadyFaithful
+    - type: ChaliceBearer
 
 # 4. Shock Infantry: Parabalani
 - type: job

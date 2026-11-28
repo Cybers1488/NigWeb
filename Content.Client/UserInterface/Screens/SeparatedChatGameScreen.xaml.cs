@@ -18,6 +18,8 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
     public const string StyleClassChatContainer = "ChatContainer";
     public const string StyleClassChatOutput = "ChatOutput";
 
+    private bool _isGhostHud;
+
     public SeparatedChatGameScreen()
     {
         RobustXamlLoader.Load(this);
@@ -87,10 +89,20 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
 
         LayoutContainer.SetMarginRight(Inventory, panelWidth);
         LayoutContainer.SetMarginTop(Hotbar, slotSize * 4f - 5f);
-        LayoutContainer.SetMarginLeft(TopLeftContainer, panelWidth + 10f);
+        LayoutContainer.SetMarginLeft(TopLeftContainer, _isGhostHud ? 10f : panelWidth + 10f);
 
         Inventory.UpdateSlotSize(slotSize);
         Hotbar.UpdateSlotSize(slotSize);
+    }
+
+    public override void SetGhostHudState(bool isGhost)
+    {
+        _isGhostHud = isGhost;
+        Inventory.Visible = !isGhost;
+        Hotbar.Visible = !isGhost;
+        Alerts.Visible = !isGhost;
+        Targeting.Visible = !isGhost;
+        UpdateLeftHud();
     }
 
     private void ResizeActionContainer()

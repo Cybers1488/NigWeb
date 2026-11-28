@@ -3,6 +3,7 @@
 using Content.Goobstation.Maths.FixedPoint;
 using Content.Server.Popups;
 using Content.Shared._NigWeb.Altar;
+using Content.Shared._NigWeb.Religion;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
@@ -74,6 +75,13 @@ public sealed class ChaliceSystem : EntitySystem
 
         if (args.Handled)
             return;
+
+        if (!HasComp<ChaliceBearerComponent>(args.User))
+        {
+            _popup.PopupEntity("Лишь Чашеносец вправе совершать приношения в Calix Carnificinae.", uid, args.User, PopupType.SmallCaution);
+            args.Handled = true;
+            return;
+        }
 
         // 1. Check if offering a body part
         if (TryComp<BodyPartComponent>(args.Used, out var bodyPart))
@@ -157,10 +165,6 @@ public sealed class ChaliceSystem : EntitySystem
     {
         _audio.PlayPvs(comp.FillSound, uid);
         _audio.PlayPvs(new SoundPathSpecifier("/Audio/_NigWeb/Blood/squelch1.ogg"), uid);
-        if (comp.ChantSound != null)
-        {
-            _audio.PlayPvs(comp.ChantSound, uid);
-        }
     }
 
     private void AddChaliceProgress(EntityUid uid, ChaliceComponent comp, FixedPoint2 points, EntityUid user)

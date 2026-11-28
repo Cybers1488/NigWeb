@@ -11,4 +11,6 @@ namespace Content.Shared._NigWeb.Religion;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class LadyFaithfulComponent : Component
 {
+    [ViewVariables]
+    public bool CommunionBriefed;
 }

@@ -474,6 +474,23 @@
       effects:
       - !type:SatiateThirst
         factor: 4
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Eucharist ]
+          inverted: true
+      - !type:Vomit
+        probability: 0.65
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Eucharist ]
+      - !type:HealthChange
+        ignoreResistances: true
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Eucharist ]
+        damage:
+          types:
+            Poison: 2.5
     Gas: # DeltaV - Feroxi get to breathe with this too!
       effects:
       - !type:HealthChange

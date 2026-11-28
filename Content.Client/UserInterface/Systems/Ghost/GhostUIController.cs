@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Client.Ghost;
+using Content.Client.UserInterface.Screens;
 using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Client.UserInterface.Systems.Ghost.Widgets;
 using Content.Goobstation.Shared.MisandryBox.Thunderdome;
@@ -64,18 +65,22 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
 
     public void UpdateGui()
     {
+        var isGhost = _system?.IsGhost ?? false;
+        (UIManager.ActiveScreen as InGameScreen)?.SetGhostHudState(isGhost);
+
         if (Gui == null)
         {
             return;
         }
 
-        Gui.Visible = _system?.IsGhost ?? false;
+        Gui.Visible = isGhost;
         Gui.Update(_system?.AvailableGhostRoleCount, _system?.Player?.CanReturnToBody, _system?.Player?.CanEnterGhostBar, _system?.Player?.CanTakeGhostRoles); // CorvaxGoob-GhostBar edit
     }
 
     private void OnPlayerRemoved(GhostComponent component)
     {
         Gui?.Hide();
+        (UIManager.ActiveScreen as InGameScreen)?.SetGhostHudState(false);
     }
 
     private void OnPlayerUpdated(GhostComponent component)
@@ -85,6 +90,7 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
 
     private void OnPlayerAttached(GhostComponent component)
     {
+        (UIManager.ActiveScreen as InGameScreen)?.SetGhostHudState(true);
         if (Gui == null)
             return;
 
@@ -95,6 +101,7 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
     private void OnPlayerDetached()
     {
         Gui?.Hide();
+        (UIManager.ActiveScreen as InGameScreen)?.SetGhostHudState(false);
     }
 
     private void OnWarpsResponse(GhostWarpsResponseEvent msg)
@@ -152,6 +159,7 @@ public sealed class GhostUIController : UIController, IOnSystemChanged<GhostSyst
         Gui.TargetWindow.WarpClicked -= OnWarpClicked;
 
         Gui.Hide();
+        (UIManager.ActiveScreen as InGameScreen)?.SetGhostHudState(false);
     }
 
     private void ReturnToBody()

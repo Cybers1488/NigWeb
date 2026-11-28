@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Gutterhold
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Sanguine telepathic link shared among members of Ordo Carnis Truncatae.
+# Bound by the severed sacral nerve and the shared cup of the Flayed Lady's blood,
+# every Eucharist hears the inner prayer of the order across stone, flesh, and distance.
+- type: collectiveMind
+  id: EucharistCommunion
+  name: collective-mind-eucharist
+  keycode: 'е'
+  color: "#b83232"
+  showNames: true

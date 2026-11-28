@@ -7,8 +7,8 @@
   - type: Transform
     anchored: true
   - type: DesertPlanetMusic
-    shrineVolume: -4.5
-    planetVolume: -4.5
+    shrineVolume: -10.0
+    planetVolume: -10.0
     fadeDuration: 3.0
     shrineOffsetMin: -11.2,-13.5
     shrineOffsetMax: 18.5,14.5
@@ -16,6 +16,9 @@
       path: /Audio/_NigWeb/Ambience/more_disturbance.ogg
     planetSound:
       path: /Audio/_NigWeb/Ambience/cog_wheel_machinery.ogg
+    extraPlanetSounds:
+    - !type:SoundPathSpecifier
+      path: /Audio/_NigWeb/Ambience/my_lonely_brain.ogg
   - type: Tag
     tags:
     - HideContextMenu

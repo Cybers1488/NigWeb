@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 
-using System.Numerics;
 using Content.Client.Audio;
 using Content.Client.Gameplay;
 using Content.Shared._NigWeb.Audio;
@@ -17,19 +16,25 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
+using Robust.Shared.Random;
 
 namespace Content.Client._NigWeb.Audio;
 
 /// <summary>
-/// Crossfades smoothly between the desert shrine ambience and the desert planet theme,
-/// suppressing vanilla station ambient music while on the custom desert planet.
+/// Crossfades smoothly between the desert shrine ambience and the desert planet playlist,
+/// picking planet tracks randomly without consecutive repeats and suppressing vanilla ambient music.
 /// </summary>
 public sealed class DesertPlanetMusicSystem : EntitySystem
 {
     private static readonly ResolvedPathSpecifier DefaultShrineTrack = new("/Audio/_NigWeb/Ambience/more_disturbance.ogg");
-    private static readonly ResolvedPathSpecifier DefaultPlanetTrack = new("/Audio/_NigWeb/Ambience/cog_wheel_machinery.ogg");
 
-    private const float DefaultVolumeDb = -4.5f;
+    private static readonly ResolvedSoundSpecifier[] DefaultPlanetTracks =
+    [
+        new ResolvedPathSpecifier("/Audio/_NigWeb/Ambience/cog_wheel_machinery.ogg"),
+        new ResolvedPathSpecifier("/Audio/_NigWeb/Ambience/my_lonely_brain.ogg"),
+    ];
+
+    private const float DefaultVolumeDb = -10.0f;
     private const float DefaultFadeDuration = 3.0f;
     private const float PlanetProbeInterval = 0.25f;
 
@@ -41,12 +46,15 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
     [Dependency] private readonly IStateManager _state = default!;
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly ITileDefinitionManager _tileDefs = default!;
+    [Dependency] private readonly IRobustRandom _random = default!;
 
     private float _sliderGain = 1.5f;
     private EntityUid? _shrineStream;
     private EntityUid? _planetStream;
     private ResolvedSoundSpecifier? _activeShrineTrack;
     private ResolvedSoundSpecifier? _activePlanetTrack;
+    private ResolvedSoundSpecifier? _selectedPlanetTrack;
+    private ResolvedSoundSpecifier? _lastPlanetTrack;
 
     private float _shrineWeight;
     private float _planetWeight;
@@ -55,6 +63,9 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
     private MapId _cachedMapId = MapId.Nullspace;
     private bool _cachedMapIsDesertPlanet;
     private float _probeCooldown;
+
+    private readonly List<ResolvedSoundSpecifier> _planetTracksBuffer = new(4);
+    private readonly List<ResolvedSoundSpecifier> _candidateTracksBuffer = new(4);
 
     public override void Initialize()
     {
@@ -141,14 +152,22 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
             ref _activeShrineTrack,
             state.ShrineTrack,
             state.ShrineVolumeDb,
-            _shrineWeight);
+            _shrineWeight,
+            loop: true);
+
+        var planetTrack = ResolveDesiredPlanetTrack(state.PlanetTracks, allowPick: targetPlanet > 0f);
+        var loopPlanet = state.PlanetTracks.Count <= 1;
 
         UpdateTrackStream(
             ref _planetStream,
             ref _activePlanetTrack,
-            state.PlanetTrack,
+            planetTrack,
             state.PlanetVolumeDb,
-            _planetWeight);
+            _planetWeight,
+            loop: loopPlanet);
+
+        if (_planetWeight <= 0.0005f && targetPlanet <= 0f)
+            _selectedPlanetTrack = null;
     }
 
     private void FadeOutAndUpdate(float frameTime, float fadeDuration)
@@ -162,14 +181,19 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
             ref _activeShrineTrack,
             _activeShrineTrack ?? DefaultShrineTrack,
             DefaultVolumeDb,
-            _shrineWeight);
+            _shrineWeight,
+            loop: true);
 
         UpdateTrackStream(
             ref _planetStream,
             ref _activePlanetTrack,
-            _activePlanetTrack ?? DefaultPlanetTrack,
+            _activePlanetTrack ?? DefaultPlanetTracks[0],
             DefaultVolumeDb,
-            _planetWeight);
+            _planetWeight,
+            loop: false);
+
+        if (_planetWeight <= 0.0005f)
+            _selectedPlanetTrack = null;
     }
 
     private MusicTargetState EvaluateMusicState(EntityUid player, bool allowTileProbe)
@@ -188,7 +212,8 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
         }
 
         ResolvedSoundSpecifier shrineTrack = DefaultShrineTrack;
-        ResolvedSoundSpecifier planetTrack = DefaultPlanetTrack;
+        _planetTracksBuffer.Clear();
+
         var shrineVol = DefaultVolumeDb;
         var planetVol = DefaultVolumeDb;
         var fadeDuration = DefaultFadeDuration;
@@ -204,7 +229,7 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
 
             hasShrineOnMap = true;
             shrineTrack = _audio.ResolveSound(musicComp.ShrineSound);
-            planetTrack = _audio.ResolveSound(musicComp.PlanetSound);
+            CollectPlaylist(musicComp);
             shrineVol = musicComp.ShrineVolume;
             planetVol = musicComp.PlanetVolume;
             fadeDuration = musicComp.FadeDuration;
@@ -220,6 +245,9 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
             }
         }
 
+        if (_planetTracksBuffer.Count == 0)
+            _planetTracksBuffer.AddRange(DefaultPlanetTracks);
+
         var onDesertPlanet = hasShrineOnMap || _cachedMapIsDesertPlanet;
 
         if (!onDesertPlanet && allowTileProbe)
@@ -233,10 +261,84 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
             onDesertPlanet,
             insideShrine,
             shrineTrack,
-            planetTrack,
+            _planetTracksBuffer,
             shrineVol,
             planetVol,
             fadeDuration);
+    }
+
+    private void CollectPlaylist(DesertPlanetMusicComponent musicComp)
+    {
+        _planetTracksBuffer.Clear();
+        AddUniqueTrack(_audio.ResolveSound(musicComp.PlanetSound));
+
+        foreach (var extra in musicComp.ExtraPlanetSounds)
+        {
+            AddUniqueTrack(_audio.ResolveSound(extra));
+        }
+    }
+
+    private void AddUniqueTrack(ResolvedSoundSpecifier? track)
+    {
+        if (track == null || ContainsTrack(_planetTracksBuffer, track))
+            return;
+
+        _planetTracksBuffer.Add(track);
+    }
+
+    private ResolvedSoundSpecifier? ResolveDesiredPlanetTrack(
+        IReadOnlyList<ResolvedSoundSpecifier> playlist,
+        bool allowPick)
+    {
+        if (playlist.Count == 0)
+            return null;
+
+        var streamPlaying = _planetStream != null &&
+                            TryComp<AudioComponent>(_planetStream.Value, out var audioComp) &&
+                            audioComp.Playing;
+
+        if (_selectedPlanetTrack != null &&
+            ContainsTrack(playlist, _selectedPlanetTrack) &&
+            streamPlaying)
+        {
+            return _selectedPlanetTrack;
+        }
+
+        if (!allowPick)
+            return _selectedPlanetTrack;
+
+        _candidateTracksBuffer.Clear();
+        foreach (var track in playlist)
+        {
+            if (playlist.Count > 1 && Equals(track, _lastPlanetTrack))
+                continue;
+
+            _candidateTracksBuffer.Add(track);
+        }
+
+        if (_candidateTracksBuffer.Count == 0)
+        {
+            foreach (var track in playlist)
+            {
+                _candidateTracksBuffer.Add(track);
+            }
+        }
+
+        var next = _random.Pick(_candidateTracksBuffer);
+        _selectedPlanetTrack = next;
+        _lastPlanetTrack = next;
+        return next;
+    }
+
+    private static bool ContainsTrack(IReadOnlyList<ResolvedSoundSpecifier> tracks, ResolvedSoundSpecifier target)
+    {
+        for (var i = 0; i < tracks.Count; i++)
+        {
+            if (Equals(tracks[i], target))
+                return true;
+        }
+
+        return false;
     }
 
     private bool ProbeMapIsDesertPlanet(TransformComponent playerXform, MapId mapId)
@@ -274,7 +376,8 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
         ref ResolvedSoundSpecifier? activeTrack,
         ResolvedSoundSpecifier? desiredTrack,
         float baseVolumeDb,
-        float weight)
+        float weight,
+        bool loop)
     {
         if (weight <= 0.0005f || _sliderGain <= 0.0001f || desiredTrack == null)
         {
@@ -304,7 +407,7 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
                 desiredTrack,
                 Filter.Local(),
                 false,
-                AudioParams.Default.WithLoop(true).WithVolume(volumeDb))?.Entity;
+                AudioParams.Default.WithLoop(loop).WithVolume(volumeDb))?.Entity;
             activeTrack = desiredTrack;
             return;
         }
@@ -318,6 +421,8 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
         _planetStream = _audio.Stop(_planetStream);
         _activeShrineTrack = null;
         _activePlanetTrack = null;
+        _selectedPlanetTrack = null;
+        _lastPlanetTrack = null;
         _shrineWeight = 0f;
         _planetWeight = 0f;
         _wasOnPlanet = false;
@@ -337,7 +442,7 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
         bool OnDesertPlanet,
         bool InsideShrine,
         ResolvedSoundSpecifier? ShrineTrack,
-        ResolvedSoundSpecifier? PlanetTrack,
+        IReadOnlyList<ResolvedSoundSpecifier> PlanetTracks,
         float ShrineVolumeDb,
         float PlanetVolumeDb,
         float FadeDuration);

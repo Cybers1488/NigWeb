@@ -38,6 +38,18 @@ public sealed partial class LadyAltarComponent : Component
     public int CurrentStage = 1;
 
     /// <summary>
+    /// Pending visual stage queued behind the brief dark flicker so skin-shedding is smooth.
+    /// </summary>
+    [ViewVariables]
+    public int? PendingStage;
+
+    /// <summary>
+    /// Server CurTime at which <see cref="PendingStage"/> will apply.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan PendingStageTime;
+
+    /// <summary>
     /// Points awarded for offering a severed hand.
     /// Severed hands are especially prized in canonical Blasphemous lore.
     /// </summary>

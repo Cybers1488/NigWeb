@@ -4,6 +4,7 @@ using Content.Goobstation.Maths.FixedPoint;
 using Content.Server.Popups;
 using Content.Server._NigWeb.BloodSplatter;
 using Content.Shared._NigWeb.Altar;
+using Content.Shared._NigWeb.Religion;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
@@ -20,6 +21,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
 
 namespace Content.Server._NigWeb.Altar;
@@ -34,6 +36,7 @@ public sealed class LadyAltarSystem : EntitySystem
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private readonly BloodSplatterSystem _bloodSplatter = default!;
+    [Dependency] private readonly ExamineSystemShared _examine = default!;
     [Dependency] private readonly IMapManager _mapManager = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
 
@@ -85,6 +88,13 @@ public sealed class LadyAltarSystem : EntitySystem
         if (args.Handled)
             return;
 
+        if (!HasComp<ChaliceBearerComponent>(args.User))
+        {
+            _popup.PopupEntity("Лишь Чашеносец вправе совершать приношения Матери Бойни.", uid, args.User, PopupType.SmallCaution);
+            args.Handled = true;
+            return;
+        }
+
         // 1. Check if holding a severed body part or organ
         if (TrySacrificeItem(uid, component, args.Used, args.User))
         {
@@ -118,6 +128,9 @@ public sealed class LadyAltarSystem : EntitySystem
 
     private void OnCanDropTarget(EntityUid uid, LadyAltarComponent component, ref CanDropTargetEvent args)
     {
+        if (!HasComp<ChaliceBearerComponent>(args.User))
+            return;
+
         if (HasComp<BodyPartComponent>(args.Dragged) ||
             HasComp<OrganComponent>(args.Dragged) ||
             HasComp<BloodstreamComponent>(args.Dragged) ||
@@ -134,6 +147,13 @@ public sealed class LadyAltarSystem : EntitySystem
 
         if (args.Handled)
             return;
+
+        if (!HasComp<ChaliceBearerComponent>(args.User))
+        {
+            _popup.PopupEntity("Лишь Чашеносец вправе совершать приношения Матери Бойни.", uid, args.User, PopupType.SmallCaution);
+            args.Handled = true;
+            return;
+        }
 
         // Try item sacrifice (body part or organ)
         if (TrySacrificeItem(uid, component, args.Dragged, args.User))
@@ -237,12 +257,49 @@ public sealed class LadyAltarSystem : EntitySystem
 
         Dirty(uid, comp);
 
-        if (newStage > comp.CurrentStage)
+        var effectiveStage = comp.PendingStage ?? comp.CurrentStage;
+        if (newStage > effectiveStage)
         {
-            comp.CurrentStage = newStage;
+            comp.PendingStage = newStage;
+            comp.PendingStageTime = _timing.CurTime + TimeSpan.FromSeconds(0.18f);
+            TriggerNearbyFlicker(uid, 0.85f);
+        }
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var curTime = _timing.CurTime;
+        var query = EntityQueryEnumerator<LadyAltarComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (comp.PendingStage is not { } pending || curTime < comp.PendingStageTime)
+                continue;
+
+            comp.PendingStage = null;
+            if (pending <= comp.CurrentStage)
+                continue;
+
+            comp.CurrentStage = pending;
             Dirty(uid, comp);
             UpdateStageAppearance(uid, comp);
-            OnStageAdvanced(uid, comp, newStage);
+            OnStageAdvanced(uid, comp, pending);
+        }
+    }
+
+    private void TriggerNearbyFlicker(EntityUid altarUid, float duration)
+    {
+        var query = EntityQueryEnumerator<ActorComponent>();
+        while (query.MoveNext(out var viewerUid, out var actor))
+        {
+            if (Transform(viewerUid).MapID != Transform(altarUid).MapID)
+                continue;
+
+            if (_examine.InRangeUnOccluded(viewerUid, altarUid, 15f))
+            {
+                RaiseNetworkEvent(new LadyStageFlickerEvent(duration), actor.PlayerSession);
+            }
         }
     }
 

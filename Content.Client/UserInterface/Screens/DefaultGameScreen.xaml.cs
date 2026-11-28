@@ -11,6 +11,8 @@ namespace Content.Client.UserInterface.Screens;
 [GenerateTypedNameReferences]
 public sealed partial class DefaultGameScreen : InGameScreen
 {
+    private bool _isGhostHud;
+
     public DefaultGameScreen()
     {
         RobustXamlLoader.Load(this);
@@ -61,10 +63,20 @@ public sealed partial class DefaultGameScreen : InGameScreen
 
         SetMarginRight(Inventory, panelWidth);
         SetMarginTop(Hotbar, slotSize * 4f - 5f);
-        LayoutContainer.SetMarginLeft(TopLeft, panelWidth + 10f);
+        LayoutContainer.SetMarginLeft(TopLeft, _isGhostHud ? 10f : panelWidth + 10f);
 
         Inventory.UpdateSlotSize(slotSize);
         Hotbar.UpdateSlotSize(slotSize);
+    }
+
+    public override void SetGhostHudState(bool isGhost)
+    {
+        _isGhostHud = isGhost;
+        Inventory.Visible = !isGhost;
+        Hotbar.Visible = !isGhost;
+        Alerts.Visible = !isGhost;
+        Targeting.Visible = !isGhost;
+        UpdateLeftHud();
     }
 
     private void ResizeActionContainer()

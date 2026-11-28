@@ -150,7 +150,7 @@
     - suitStorage
   - type: Storage
     grid:
-    - 0,0,7,1
+    - 0,0,7,3
     maxItemSize: Small
     whitelist:
       tags:

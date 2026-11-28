@@ -25,11 +25,25 @@
           - !type:MetabolizerTypeCondition
             type: [ Human ]
             inverted: true
+      - !type:SatiateThirst
+        factor: 2.0
+        conditions:
+          - !type:MetabolizerTypeCondition
+            type: [ Eucharist ]
     Food:
       effects:
+        - !type:SatiateHunger
+          factor: 1.5
+          conditions:
+            - !type:MetabolizerTypeCondition
+              type: [ Eucharist ]
         - !type:AdjustReagent
           reagent: UncookedAnimalProteins
           amount: 0.1
+          conditions:
+            - !type:MetabolizerTypeCondition
+              type: [ Eucharist ]
+              inverted: true
     Medicine:
       effects:
       - !type:HealthChange

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: soundCollection
+  id: EucharistDeathSounds
+  files:
+  - /Audio/_NigWeb/Ordo/eucharist_death_1.ogg
+  - /Audio/_NigWeb/Ordo/eucharist_death_2.ogg

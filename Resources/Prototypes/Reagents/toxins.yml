@@ -558,6 +558,7 @@
           - Yowie # Goobstation - Yowie
           - XenobioSlime # Goobstation - XenobioSlime
           - Hydrakin # Fuck you
+          - Eucharist
           inverted: true
         type: Local
         visualType: MediumCaution
@@ -574,6 +575,7 @@
           - Yowie # Goobstation - Yowie
           - XenobioSlime # Goobstation - XenobioSlime
           - Hydrakin # Fuck you
+          - Eucharist
           inverted: true
       - !type:HealthChange
         conditions:
@@ -585,10 +587,16 @@
           - Yowie # Goobstation - Yowie
           - XenobioSlime # Goobstation - XenobioSlime
           - Hydrakin # Fuck you
+          - Eucharist
           inverted: true
         damage:
           types:
             Poison: 1
+      - !type:SatiateHunger
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Eucharist ]
+        factor: 2.5
       - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition

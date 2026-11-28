@@ -38,11 +38,10 @@ language-NovuNederic-description =
     Spoken in the New-Netherlands, this direct and pragmatic trade language carries the sharp consonants and clipped vowels of its old-world roots.
     Built on centuries of seafaring, land reclamation, and commerce, it thrives among those who shape entire worlds — just as their ancestors shaped the land from the sea.
 
-language-TauCetiBasic-name = Tau-Ceti Basic
-language-TauCetiBasic-description =
-    A spiritual successor of Esperanto, established in 2404 in Tau Ceti by Ceti intellectuals.
-    Its unique, fully customized alphabet and structure allow it to be spoken even by most alien species.
-    It's the official language of Tau Ceti and has growing traction in diplomatic circles and Universalists across human space.
+language-TauCetiBasic-name = Common Tongue
+language-TauCetiBasic-description = A rough common tongue spoken across the wastes and gutters.
+language-Latina-name = Latin
+language-Latina-description = Liturgical Church Latin spoken natively by members of Ordo Carnis Truncatae.
 
 language-Tradeband-name = Tradeband
 language-Tradeband-description =
