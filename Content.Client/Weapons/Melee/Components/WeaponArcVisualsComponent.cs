@@ -15,6 +15,9 @@ public sealed partial class WeaponArcVisualsComponent : Component
 
     [ViewVariables(VVAccess.ReadWrite), DataField("fadeOut")]
     public bool Fadeout = true;
+
+    [ViewVariables(VVAccess.ReadWrite), DataField("anchorToUser")]
+    public bool AnchorToUser;
 }
 
 public enum WeaponArcAnimation : byte

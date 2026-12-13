@@ -687,3 +687,15 @@ binds:
 - function: TargetNavRight
   type: State
   key: Right
+- function: OrdoReturnToAltar
+  type: State
+  key: J
+- function: RuegoToggleFire
+  type: State
+  key: N
+- function: MeaCulpaSpecialAttack
+  type: State
+  key: M
+- function: MeaCulpaRecall
+  type: State
+  key: O

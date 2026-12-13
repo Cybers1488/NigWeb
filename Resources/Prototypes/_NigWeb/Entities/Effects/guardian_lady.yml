@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+
+- type: entity
+  id: EffectGuardianLadyProtect
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 1.40
+  - type: Sprite
+    drawdepth: OverMobs
+    noRot: true
+    sprite: _NigWeb/Effects/guardian_lady_protect.rsi
+    state: protect
+    scale: 0.85, 0.85
+    offset: 0, 1.05
+  - type: PointLight
+    enabled: true
+    radius: 5.0
+    energy: 3.2
+    color: "#6de3ff"
+    castShadows: false
+  - type: Tag
+    tags:
+    - HideContextMenu

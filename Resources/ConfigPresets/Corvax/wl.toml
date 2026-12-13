@@ -1,6 +1,6 @@
 ﻿[game]
-hostname = "🛰️ Corvax — Вайтлист ☕[TTS]"
-desc = "Русскоязычный сервер проекта Corvax с повышенным уровнем РП и доступом по вайтлисту.\nДля получения доступа обратитесь в наш Discord!"
+hostname = "Gutterhold — Вайтлист"
+desc = "Русскоязычный сервер Gutterhold с доступом по вайтлисту."
 maxplayers = 80
 soft_max_players = 70
 map_rotation = true
@@ -8,7 +8,7 @@ role_timers = false
 # peaceful_end = false
 
 [server]
-lobby_name = "️🛰️ Corvax — Вайтлист ☕"
+lobby_name = "Gutterhold — Вайтлист"
 
 [atmos]
 space_wind = true

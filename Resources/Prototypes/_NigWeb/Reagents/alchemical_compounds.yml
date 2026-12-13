@@ -109,6 +109,17 @@
   physicalDesc: reagent-physical-desc-thick-and-grainy
   flavor: metallic
   color: "#8B2500"
+  reactiveEffects:
+    Touch:
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Slash: -4.0
+            Piercing: -4.0
+      - !type:ModifyBleed
+        amount: -3.0
   metabolisms:
     Medicine:
       metabolismRate: 0.2
@@ -150,6 +161,14 @@
   physicalDesc: reagent-physical-desc-chalky
   flavor: chalky
   color: "#DCD0C0"
+  reactiveEffects:
+    Touch:
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Blunt: -5.0
   metabolisms:
     Medicine:
       metabolismRate: 0.2
@@ -167,6 +186,16 @@
   physicalDesc: reagent-physical-desc-oily
   flavor: ozone
   color: "#F4A460"
+  reactiveEffects:
+    Touch:
+      methods: [ Touch ]
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Heat: -4.0
+            Cold: -3.0
+            Caustic: -3.0
   metabolisms:
     Medicine:
       metabolismRate: 0.2

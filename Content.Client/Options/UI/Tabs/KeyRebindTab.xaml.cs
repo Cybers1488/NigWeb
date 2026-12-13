@@ -172,6 +172,10 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.Sprint);
             InitToggleWalk();
             AddButton(ContentKeyFunctions.ToggleKnockdown);
+            AddButton(ContentKeyFunctions.OrdoReturnToAltar);
+            AddButton(ContentKeyFunctions.RuegoToggleFire);
+            AddButton(ContentKeyFunctions.MeaCulpaSpecialAttack);
+            AddButton(ContentKeyFunctions.MeaCulpaRecall);
 
             AddHeader("ui-options-header-camera");
             AddButton(EngineKeyFunctions.CameraRotateLeft);

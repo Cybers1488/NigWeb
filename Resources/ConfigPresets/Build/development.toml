@@ -14,10 +14,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 [game]
-# Straight in-game baby
-lobbyenabled = false
-# Dev map for faster loading & convenience
-map = "Dev"
+# Lobby enabled with Desert Sun as the active map
+lobbyenabled = true
+lobbyduration = 60
+map = "DesertSun"
+map_pool = "NigWebMapPool"
 role_timers = false
 admin_job_tracking = true
 role_loadout_timers = false

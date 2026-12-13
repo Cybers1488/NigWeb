@@ -58,6 +58,30 @@ ent-NigWeaponMagazineKpfw = Capsula Kpfw Ausf E
 ent-NigWeaponMagazineKpfwEmpty = Capsula Kpfw Ausf E
     .desc = Стальной коробчатый магазин на 50 патронов калибра 5.56 для винтовки Kpfw-6.
 
+ent-NigWeaponWhip = Flagellum Ferreum
+    .desc = Стальной цепной бич с заострённым остриём и окровавленной рукоятью. При взмахе распрямляется в смертоносный хлыст.
+
+ent-NigWeaponRuegoAlAlba = Ruego Al Alba
+    .desc = Изогнутый палаш с переплетённой кожаной рукоятью, резной костяной гардой и обвивающими лезвие чётками. По нажатию клавиши N клинок вспыхивает священным пламенем.
+
+ent-ActionRuegoToggleFire = Зажечь Ruego Al Alba
+    .desc = Воспламеняет клинок Ruego Al Alba священным огнём (горячая клавиша N).
+
+ent-NigWeaponMeaCulpa = Mea Culpa
+    .desc = Священный клинок вины и покаяния с терновой гардой и гравированным лезвием. Привязывается к первому владельцу, наносит разнообразные удары, выпускает карающую волну (M) и возвращается с херувимом (O).
+
+ent-ActionMeaCulpaSpecial = Карающий удар Mea Culpa
+    .desc = Мощный заряженный взмах клинком Mea Culpa, выпускающий вперёд алую волну возмездия (клавиша M).
+
+ent-ActionMeaCulpaRecall = Зов херувима (вернуть Mea Culpa)
+    .desc = Призывает златокудрого херувима, который возвращает потерянный клинок Mea Culpa в руку первого владельца (клавиша O).
+
+ent-ProjectileMeaCulpaWave = алая волна Mea Culpa
+    .desc = Карающая волна вины, выпущенная взмахом Mea Culpa.
+
+ent-NigWeaponSarmientoRapiers = Sarmiento & Centella
+    .desc = Парная реликвия фехтовальщиков — тонкая длинная рапира Сармьенто и кинжал Сентелла, удерживаемые сразу в обеих руках. Стремительные уколы пробуждают небесную молнию, наполняющую оба клинка нарастающей силой Verdadera Destreza.
+
 ent-NigWeaponCartridgeKpfw = Cartuccia 5.56 Kpfw
     .desc = Экспериментальный промежуточный патрон калибра 5.56 для боевой винтовки Kpfw-6.
 

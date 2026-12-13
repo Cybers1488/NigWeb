@@ -22,12 +22,20 @@ public sealed class ListContainerSheetlet<T> : Sheetlet<T> where T : PalettedSty
             Texture = grimeTex,
             Mode = StyleBoxTexture.StretchMode.Tile,
         };
+        normalBox.SetContentMarginOverride(StyleBox.Margin.Left, 6);
+        normalBox.SetContentMarginOverride(StyleBox.Margin.Top, 3);
+        normalBox.SetContentMarginOverride(StyleBox.Margin.Right, 6);
+        normalBox.SetContentMarginOverride(StyleBox.Margin.Bottom, 3);
 
         var activeBox = new StyleBoxTexture
         {
             Texture = btnTex,
         };
         activeBox.SetPatchMargin(StyleBox.Margin.All, 6);
+        activeBox.SetContentMarginOverride(StyleBox.Margin.Left, 6);
+        activeBox.SetContentMarginOverride(StyleBox.Margin.Top, 3);
+        activeBox.SetContentMarginOverride(StyleBox.Margin.Right, 6);
+        activeBox.SetContentMarginOverride(StyleBox.Margin.Bottom, 3);
 
         return
         [
@@ -37,22 +45,22 @@ public sealed class ListContainerSheetlet<T> : Sheetlet<T> where T : PalettedSty
             E<ContainerButton>()
                 .Class(ListContainer.StyleClassListContainerButton)
                 .PseudoNormal()
-                .Modulate(Color.FromHex("#d6d0c4")),
+                .Modulate(Color.FromHex("#9e9688")),
             E<ContainerButton>()
                 .Class(ListContainer.StyleClassListContainerButton)
                 .PseudoHovered()
                 .Box(activeBox)
-                .Modulate(Color.FromHex("#dcd6c8")),
+                .Modulate(Color.FromHex("#c8b89a")),
             E<ContainerButton>()
                 .Class(ListContainer.StyleClassListContainerButton)
                 .PseudoPressed()
                 .Box(activeBox)
-                .Modulate(Color.White),
+                .Modulate(Color.FromHex("#dfcca8")),
             E<ContainerButton>()
                 .Class(ListContainer.StyleClassListContainerButton)
                 .PseudoDisabled()
                 .Box(normalBox)
-                .Modulate(Color.FromHex("#888278")),
+                .Modulate(Color.FromHex("#5e5850")),
         ];
     }
 }

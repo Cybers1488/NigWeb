@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: MIT
+
+- type: Tag
+  id: NigWeaponSarmientoRapiers
+
+- type: entity
+  parent: [BaseItem, BaseMinorContraband]
+  id: NigWeaponSarmientoRapiers
+  name: Sarmiento & Centella
+  description: Парная реликвия фехтовальщиков — тонкая длинная рапира Сармьенто и кинжал Сентелла, удерживаемые сразу в обеих руках. Стремительные уколы пробуждают небесную молнию, наполняющую оба клинка нарастающей силой Verdadera Destreza.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_sarmiento.rsi
+    layers:
+    - state: sarmiento
+    - state: sarmiento_lightning
+      visible: false
+      shader: unshaded
+      map: [ "lightning" ]
+  - type: Icon
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_sarmiento.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,1,3
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_sarmiento_inhand.rsi
+    storedRotation: 0
+  - type: Tag
+    tags:
+    - NigWeaponSarmientoRapiers
+  - type: Clothing
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_sarmiento.rsi
+    quickEquip: false
+    slots:
+    - belt
+    - back
+    - suitStorage
+  - type: Sharp
+  - type: SarmientoRapiers
+  - type: ItemToggle
+    onUse: false
+    onActivate: false
+    predictable: false
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    radius: 1.65
+    energy: 1.15
+    color: "#69e8ff"
+    castShadows: false
+    netsync: false
+  - type: Appearance
+  - type: ToggleableVisuals
+    spriteLayer: lightning
+    inhandVisuals:
+      left:
+      - state: inhand-left-lightning
+        shader: unshaded
+      right:
+      - state: inhand-right-lightning
+        shader: unshaded
+  - type: MeleeWeapon
+    animation: WeaponArcSarmientoHoriz
+    missAnimation: WeaponArcSarmientoHoriz
+    wideAnimation: WeaponArcSarmientoFinisher
+    angle: 45
+    range: 2.0
+    attackRate: 2.25
+    heavyStaminaCost: 7
+    damage:
+      types:
+        Piercing: 4
+        Slash: 2
+      woundSeverityMultipliers:
+        Piercing: 0.9
+    soundHit:
+      collection: NigWeaponSarmientoHit
+    soundSwing:
+      collection: NigWeaponSarmientoSwing
+    soundNoDamage:
+      collection: NigWeaponSarmientoSwing

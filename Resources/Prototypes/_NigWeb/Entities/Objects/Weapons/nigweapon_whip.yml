@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: MIT
+
+- type: Tag
+  id: NigWeaponWhip
+
+- type: entity
+  parent: [BaseItem, BaseMinorContraband]
+  id: NigWeaponWhip
+  name: Flagellum Ferreum
+  description: Стальной цепной бич с заострённым остриём и окровавленной рукоятью. При взмахе распрямляется в смертоносный хлыст.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_whip.rsi
+    layers:
+    - state: whip
+      map: [ "whip" ]
+  - type: Item
+    size: Large
+    storedRotation: 0
+  - type: Tag
+    tags:
+    - NigWeaponWhip
+  - type: Clothing
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_whip.rsi
+    quickEquip: false
+    slots:
+    - belt
+    - back
+    - suitStorage
+  - type: Sharp
+  - type: MeleeWeapon
+    animation: WeaponArcNigWebWhip
+    missAnimation: WeaponArcNigWebWhip
+    wideAnimation: WeaponArcNigWebWhip
+    angle: 60
+    range: 2.8
+    attackRate: 1.0
+    heavyStaminaCost: 12
+    damage:
+      types:
+        Slash: 10
+        Piercing: 2
+      woundSeverityMultipliers:
+        Slash: 1.25
+    soundHit:
+      collection: NigWeaponWhipHit
+    soundSwing:
+      collection: NigWeaponWhipSwing
+    soundNoDamage:
+      collection: NigWeaponWhipSwing
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BloodyBladeVisuals.Bloody:
+        whip:
+          True: {state: whip_blood}
+          False: {state: whip}
+  - type: BloodyBlade
+    hitsToBloody: 3
+    heldPrefix: blood

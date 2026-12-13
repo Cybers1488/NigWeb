@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# ====================================================
+# СНАРЯЖЕНИЕ ПОДРАЗДЕЛЕНИЯ WAHHABITAE
+# ====================================================
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatNigWebPapakha
+  name: папаха горского бойца
+  description: Высокая косматая папаха из грубой овчины, согревающая голову в пустынную ночь и защищающая от песка.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Clothing/Head/papakha.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NigWeb/Clothing/Head/papakha.rsi
+  - type: Armor
+    coverage:
+    - Head
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.90
+        Heat: 0.90
+
+- type: entity
+  parent: ClothingHandsGlovesCombat
+  id: ClothingHandsGlovesNigWebSoulbreaker
+  name: кожаные перчатки стрелка
+  description: Плотные перчатки из черной дубленой кожи со срезанными накладками и усиленными костяшками для надежного хвата клинка.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Clothing/Gloves/soulbreaker_gloves.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NigWeb/Clothing/Gloves/soulbreaker_gloves.rsi
+  - type: Armor
+    coverage:
+    - Arm
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.80
+        Piercing: 0.85
+        Heat: 0.85
+
+- type: entity
+  parent: ClothingShoesMilitaryBase
+  id: ClothingShoesNigWebSoulbreaker
+  name: высокие походные сапоги
+  description: Черные грубые сапоги на толстой рифленой подошве, созданные для долгих переходов по камням и барханам.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Clothing/Shoes/soulbreaker_boots.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NigWeb/Clothing/Shoes/soulbreaker_boots.rsi
+  - type: ClothingSlowOnDamageModifier
+    modifier: 0.45
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: NigWebFootstepJackboots
+      params:
+        volume: -2
+        variation: 0.08

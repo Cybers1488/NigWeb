@@ -77,6 +77,7 @@ public sealed class ThunderdomeRuleSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        return;
 
         // CorvaxGoob-Thunderdome-start
         if (!_cfg.GetCVar(ThunderdomeCVars.ThunderdomeEnabled))

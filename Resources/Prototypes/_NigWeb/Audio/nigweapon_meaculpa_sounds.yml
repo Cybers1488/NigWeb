@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+
+- type: soundCollection
+  id: NigWeaponMeaCulpaSwing
+  files:
+  - /Audio/_NigWeb/Weapons/MeaCulpa/swing1.ogg
+  - /Audio/_NigWeb/Weapons/MeaCulpa/swing2.ogg
+  - /Audio/_NigWeb/Weapons/MeaCulpa/swing3.ogg
+  - /Audio/_NigWeb/Weapons/MeaCulpa/swing4.ogg
+
+- type: soundCollection
+  id: NigWeaponMeaCulpaHit
+  files:
+  - /Audio/_NigWeb/Weapons/MeaCulpa/hit1.ogg
+  - /Audio/_NigWeb/Weapons/MeaCulpa/hit2.ogg
+  - /Audio/_NigWeb/Weapons/MeaCulpa/hit3.ogg
+  - /Audio/_NigWeb/Weapons/MeaCulpa/hit4.ogg

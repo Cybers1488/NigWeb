@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: MIT
+
+- type: entity
+  parent: BaseAction
+  id: ActionMeaCulpaSpecial
+  name: Карающий удар Mea Culpa
+  description: Мощный заряженный взмах клинком Mea Culpa, выпускающий вперёд алую волну возмездия (клавиша M).
+  components:
+  - type: Action
+    useDelay: 5
+    icon:
+      sprite: _NigWeb/Actions/meaculpa_actions.rsi
+      state: icon_special
+    checkCanInteract: true
+    priority: -3
+  - type: InstantAction
+    event: !type:MeaCulpaSpecialActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionMeaCulpaRecall
+  name: Зов херувима (вернуть Mea Culpa)
+  description: Призывает златокудрого херувима, который возвращает потерянный клинок Mea Culpa в руку первого владельца (клавиша O).
+  components:
+  - type: Action
+    useDelay: 10
+    icon:
+      sprite: _NigWeb/Actions/meaculpa_actions.rsi
+      state: icon_cherub
+    checkCanInteract: true
+    priority: -2
+  - type: InstantAction
+    event: !type:MeaCulpaRecallActionEvent

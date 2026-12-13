@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Arabic spoken by Wahhabitae fighters; Church and outsiders see green Arabic script.
+- type: language
+  id: Arabia
+  isVisibleLanguage: true
+  speech:
+    color: "#34C759"
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 2
+    replacement:
+    - الله
+    - حق
+    - نار
+    - دم
+    - سيف
+    - حرب
+    - فتح
+    - نصر
+    - صبر
+    - عهد
+    - موت
+    - أرض
+    - مجد
+    - فجر
+    - عدل
+    - قوة
+    - بأس
+    - شرف
+    - نور
+    - روح
+    - رعد
+    - ليل
+    - قمر
+    - رمح
+    - درع
+    - ملك
+    - رب
+    - دين
+    - سلام
+    - كبير
+    - عظيم
+    - جهاد
+    - أكبر
+    - سبحان
+    - مؤمن
+    - صحراء

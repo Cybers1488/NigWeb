@@ -198,6 +198,10 @@ ui-options-function-move-down = Move Down
 ui-options-function-move-right = Move Right
 ui-options-function-walk = Walk
 ui-options-function-toggle-knockdown = Toggle Crawling
+ui-options-function-ordo-return-to-altar = Ordo: Return to Prie-Dieu Altar
+ui-options-function-ruego-toggle-fire = Ruego Al Alba: Ignite / Extinguish Flame
+ui-options-function-mea-culpa-special-attack = Mea Culpa: Penance Wave Strike
+ui-options-function-mea-culpa-recall = Mea Culpa: Summon Cherub Recall
 
 ui-options-function-camera-rotate-left = Rotate left
 ui-options-function-camera-rotate-right = Rotate right

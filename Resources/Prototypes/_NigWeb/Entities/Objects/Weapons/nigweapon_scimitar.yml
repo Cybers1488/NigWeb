@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: Tag
+  id: NigWeaponScimitar
+
+- type: entity
+  parent: BaseSword
+  id: NigWeaponScimitar
+  name: сабля-шамшир
+  description: Изогнутый боевой скимитар с глубоким долом и острой как бритва кромкой для молниеносных секущих ударов.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Weapons/Melee/scimitar.rsi
+    layers:
+    - state: scimitar
+      map: [ "blade" ]
+  - type: Item
+    size: Large
+    storedRotation: 90
+  - type: Tag
+    tags:
+    - NigWeaponScimitar
+  - type: Clothing
+    sprite: _NigWeb/Objects/Weapons/Melee/scimitar.rsi
+    quickEquip: false
+    slots:
+    - back
+    - suitStorage
+  - type: MeleeWeapon
+    attackRate: 1.35
+    animationRotation: -120
+    wideAnimationRotation: -120
+    damage:
+      types:
+        Slash: 14
+        Piercing: 4
+    soundHit:
+      collection: NigWeaponSwordHit
+    soundNoDamage:
+      collection: NigWeaponSwordSwing
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BloodyBladeVisuals.Bloody:
+        blade:
+          True: {state: scimitar_blood}
+          False: {state: scimitar}
+  - type: BloodyBlade
+    hitsToBloody: 1
+    heldPrefix: blood
+
+- type: entity
+  parent: [ClothingBeltBase, ClothingSlotBase]
+  id: NigWeaponScimitarSheath
+  name: поясные ножны шамшира
+  description: Изогнутые кожаные ножны с латунной оковкой и ремнями для крепления сабли на поясе или разгрузке.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Weapons/Melee/scimitar_sheath.rsi
+    layers:
+    - state: sheath-empty
+      map: [ "sheath-layer" ]
+  - type: Clothing
+    sprite: _NigWeb/Objects/Weapons/Melee/scimitar_sheath.rsi
+    quickEquip: false
+    equipSound:
+      collection: NigWeaponSwordSheath
+    unequipSound:
+      collection: NigWeaponSwordUnsheath
+    slots:
+    - Belt
+    - Back
+    - SuitStorage
+  - type: Item
+    size: Large
+  - type: ItemSlots
+    slots:
+      scimitar:
+        name: scimitar
+        insertVerbText: sheath-insert-verb
+        ejectVerbText: sheath-eject-verb
+        insertSound:
+          collection: NigWeaponSwordSheath
+        ejectSound:
+          collection: NigWeaponSwordUnsheath
+        whitelist:
+          tags:
+          - NigWeaponScimitar
+  - type: ItemMapper
+    mapLayers:
+      sheath-blade:
+        whitelist:
+          tags:
+          - NigWeaponScimitar
+    sprite: _NigWeb/Objects/Weapons/Melee/scimitar_sheath.rsi
+  - type: Appearance
+  - type: ContainerContainer
+    containers:
+      scimitar: !type:ContainerSlot
+
+- type: entity
+  parent: NigWeaponScimitarSheath
+  id: NigWeaponScimitarSheathFilled
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      scimitar:
+      - NigWeaponScimitar

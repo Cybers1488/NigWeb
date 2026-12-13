@@ -23,6 +23,9 @@
     solutions:
       cauldron:
         maxVol: 500
+  - type: MixableSolution
+    solution: cauldron
+  - type: AlchemicalCauldron
   - type: RefillableSolution
     solution: cauldron
   - type: DrainableSolution

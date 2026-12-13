@@ -10,8 +10,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
          HorizontalExpand="True">
         <!-- Left side -->
         <BoxContainer Orientation="Vertical" Margin="10 10 10 10" HorizontalExpand="True">
-            <!-- Middle container -->
-            <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalExpand="True">
+            <!-- Middle container (customization disabled in lobby) -->
+            <BoxContainer Name="TopCustomizeRow" Visible="False" Orientation="Horizontal" SeparationOverride="10" HorizontalExpand="True">
                 <!-- Name box-->
                 <BoxContainer Orientation="Vertical">
                     <ui:HighlightedContainer>
@@ -48,10 +48,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     </ui:HighlightedContainer>
                 </BoxContainer>
             </BoxContainer>
-            <Control MinHeight="10" />
+            <Control Name="TopSpacer" MinHeight="10" Visible="False" />
             <!-- tabContainer -->
             <TabContainer Name="TabContainer" VerticalExpand="True">
-                <BoxContainer Orientation="Vertical">
+                <BoxContainer Name="AppearanceTab" Orientation="Vertical">
                     <ScrollContainer VerticalExpand="True">
                         <!-- appearanceList -->
                         <BoxContainer Orientation="Vertical">
@@ -141,7 +141,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         </BoxContainer>
                     </ScrollContainer>
                 </BoxContainer>
-                <BoxContainer Orientation="Vertical">
+                <BoxContainer Name="JobsTab" Orientation="Vertical">
                     <!-- Jobs -->
                     <OptionButton Name="PreferenceUnavailableButton" />
                     <ScrollContainer VerticalExpand="True">
@@ -154,7 +154,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         <BoxContainer Name="AntagList" Orientation="Vertical" />
                     </ScrollContainer>
                 </BoxContainer>
-                <BoxContainer Orientation="Vertical" Margin="10">
+                <BoxContainer Name="TraitsTab" Orientation="Vertical" Margin="10">
                     <!-- Traits -->
                     <ScrollContainer VerticalExpand="True">
                         <BoxContainer Name="TraitsList" Orientation="Vertical" />

@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: radioChannel
+  id: Wahhabitae
+  name: chat-radio-wahhabitae
+  keycode: 'в'
+  frequency: 1489
+  color: "#34C759"
+  longRange: true
+
+- type: entity
+  parent: RadioHandheld
+  id: RadioHandheldWahhabite
+  name: полевая рация
+  description: Грубая переносная рация бойцов Wahhabitae. Работает в кармане и в руках — нажми для передачи или пиши через ; либо :в.
+  components:
+  - type: RadioMicrophone
+    broadcastChannel: Wahhabitae
+    listenRange: 2
+    enabled: false
+  - type: RadioSpeaker
+    channels:
+    - Wahhabitae
+    enabled: true
+  - type: WahhabiteRadio
+    channel: Wahhabitae
+  - type: Appearance
+  - type: Sprite
+    sprite: _NigWeb/Objects/Devices/lw_radio.rsi
+    layers:
+    - state: radio
+    - state: radio-on
+      map: [ "broadcasting" ]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.RadioDeviceVisuals.Broadcasting:
+        broadcasting:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Item
+    size: Small
+    sprite: _NigWeb/Objects/Devices/lw_radio.rsi
+    heldPrefix: null

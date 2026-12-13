@@ -1,6 +1,6 @@
 ﻿[game]
-hostname = "🛰️ CorvaxGoob — Мейн 🚀 [MRP] [TTS]"
-desc = "Corvax — первый русскоязычный проект в Space Station 14!\n• 🛠️ На этом сервере используется измененная сборка Goob Station.\n   Больше контента, возможностей и взаимодействия!\n• 🟡 Средние требования к RP.\n• 🔊 Имеется интеграция TTS (Text-To-Speech)."
+hostname = "Gutterhold — Мейн"
+desc = "Русскоязычный сервер Gutterhold."
 maxplayers = 180
 soft_max_players = 100
 map_rotation = true
@@ -8,8 +8,8 @@ map_rotation = true
 # peaceful_end = false
 
 [server]
-# rules_file = "CorvaxLRPRuleset"
-lobby_name = "️🛰️ CorvaxGoob — Мейн 🚀 [MRP] [TTS]"
+# rules_file = "DefaultRuleset"
+lobby_name = "Gutterhold — Мейн"
 
 [lobby]
 server_hub_enabled = true

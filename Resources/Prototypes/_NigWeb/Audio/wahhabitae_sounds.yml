@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: soundCollection
+  id: WahhabiteTakbirSounds
+  files:
+  - /Audio/_NigWeb/Wahhabitae/takbir_1.ogg
+  - /Audio/_NigWeb/Wahhabitae/takbir_2.ogg
+
+- type: soundCollection
+  id: WahhabiteChatShort
+  files:
+  - /Audio/_NigWeb/Wahhabitae/arab_short_1.ogg
+  - /Audio/_NigWeb/Wahhabitae/arab_short_2.ogg
+  - /Audio/_NigWeb/Wahhabitae/arab_short_3.ogg
+  - /Audio/_NigWeb/Wahhabitae/arab_short_4.ogg
+
+- type: soundCollection
+  id: WahhabiteChatLong
+  files:
+  - /Audio/_NigWeb/Wahhabitae/arab_long_1.ogg
+  - /Audio/_NigWeb/Wahhabitae/arab_long_2.ogg
+  - /Audio/_NigWeb/Wahhabitae/arab_long_3.ogg
+  - /Audio/_NigWeb/Wahhabitae/arab_long_4.ogg
+
+- type: soundCollection
+  id: WahhabiteRadioShort
+  files:
+  - /Audio/_NigWeb/Wahhabitae/radio_short_1.ogg
+  - /Audio/_NigWeb/Wahhabitae/radio_short_2.ogg
+  - /Audio/_NigWeb/Wahhabitae/radio_short_3.ogg
+
+- type: soundCollection
+  id: WahhabiteRadioLong
+  files:
+  - /Audio/_NigWeb/Wahhabitae/radio_long_1.ogg
+  - /Audio/_NigWeb/Wahhabitae/radio_long_2.ogg
+  - /Audio/_NigWeb/Wahhabitae/radio_long_3.ogg
+
+- type: emoteSounds
+  id: WahhabiteMaleHuman
+  params:
+    pitchScale: 0.78
+    variation: 0.125
+    volume: 2.0
+  sounds:
+    Scream:
+      collection: MaleScreams
+    Laugh:
+      collection: MaleLaugh
+    Sneeze:
+      collection: MaleSneezes
+    Cough:
+      collection: MaleCoughs
+    Yawn:
+      collection: MaleYawn
+    Snore:
+      collection: Snores
+    Sigh:
+      collection: MaleSigh
+    Crying:
+      collection: MaleCry
+    Whistle:
+      collection: Whistles
+    Gasp:
+      collection: MaleGasp
+    DefaultDeathgasp:
+      collection: MaleDeathGasp
+    PrayAllah:
+      collection: WahhabiteTakbirSounds
+      params:
+        pitchScale: 0.98
+        variation: 0.06
+        volume: 2.5

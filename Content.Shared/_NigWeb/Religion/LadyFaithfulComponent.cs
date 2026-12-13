@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._NigWeb.Religion;
 
@@ -13,4 +14,16 @@ public sealed partial class LadyFaithfulComponent : Component
 {
     [ViewVariables]
     public bool CommunionBriefed;
+
+    [DataField]
+    public EntProtoId ReturnAction = "ActionOrdoReturnToAltar";
+
+    [DataField]
+    public EntityUid? ReturnActionEntity;
+
+    [DataField]
+    public EntProtoId ProtectAction = "ActionGuardianLadyProtect";
+
+    [DataField]
+    public EntityUid? ProtectActionEntity;
 }

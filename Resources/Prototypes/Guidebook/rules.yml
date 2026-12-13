@@ -1,17 +1,75 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-- type: guideEntry # Default for forks and stuff. Should not be listed anywhere if the server is using a custom ruleset.
+- type: guideEntry # Default for Gutterhold.
   id: DefaultRuleset
   name: guide-entry-rules
   priority: 60
-  text: "/ServerInfo/_CorvaxGoob/Guidebook/ServerRules/MrpRuleset.xml" # CorvaxGoob-MRPRules
+  text: "/ServerInfo/_NigWeb/Guidebook/ServerRules/GutterholdRuleset.xml"
   children:
-  - CoreRules
-  - RoleplayRules
-  - SiliconRules
-  - RoleTypes
-  - BanTypes
-  - BanDurations
+  - GutterholdRule1
+  - GutterholdRule2
+  - GutterholdRule3
+  - GutterholdRule4
+  - GutterholdRule5
+  - GutterholdRule6
+  - GutterholdRule7
+  - GutterholdSanctions
+
+- type: guideEntry
+  id: GutterholdRule1
+  name: guide-entry-gutterhold-rule1
+  ruleEntry: true
+  priority: 1
+  text: "/ServerInfo/_NigWeb/Guidebook/ServerRules/GutterholdRule1.xml"
+
+- type: guideEntry
+  id: GutterholdRule2
+  name: guide-entry-gutterhold-rule2
+  ruleEntry: true
+  priority: 2
+  text: "/ServerInfo/_NigWeb/Guidebook/ServerRules/GutterholdRule2.xml"
+
+- type: guideEntry
+  id: GutterholdRule3
+  name: guide-entry-gutterhold-rule3
+  ruleEntry: true
+  priority: 3
+  text: "/ServerInfo/_NigWeb/Guidebook/ServerRules/GutterholdRule3.xml"
+
+- type: guideEntry
+  id: GutterholdRule4
+  name: guide-entry-gutterhold-rule4
+  ruleEntry: true
+  priority: 4
+  text: "/ServerInfo/_NigWeb/Guidebook/ServerRules/GutterholdRule4.xml"
+
+- type: guideEntry
+  id: GutterholdRule5
+  name: guide-entry-gutterhold-rule5
+  ruleEntry: true
+  priority: 5
+  text: "/ServerInfo/_NigWeb/Guidebook/ServerRules/GutterholdRule5.xml"
+
+- type: guideEntry
+  id: GutterholdRule6
+  name: guide-entry-gutterhold-rule6
+  ruleEntry: true
+  priority: 6
+  text: "/ServerInfo/_NigWeb/Guidebook/ServerRules/GutterholdRule6.xml"
+
+- type: guideEntry
+  id: GutterholdRule7
+  name: guide-entry-gutterhold-rule7
+  ruleEntry: true
+  priority: 7
+  text: "/ServerInfo/_NigWeb/Guidebook/ServerRules/GutterholdRule7.xml"
+
+- type: guideEntry
+  id: GutterholdSanctions
+  name: guide-entry-gutterhold-sanctions
+  ruleEntry: true
+  priority: 8
+  text: "/ServerInfo/_NigWeb/Guidebook/ServerRules/GutterholdSanctions.xml"
 
 - type: guideEntry
   id: RoleTypes

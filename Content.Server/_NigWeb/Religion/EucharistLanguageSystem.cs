@@ -31,6 +31,8 @@ public sealed class EucharistLanguageSystem : EntitySystem
     [Dependency] private readonly CollectiveMindUpdateSystem _collectiveMind = default!;
     [Dependency] private readonly EucharistDietarySystem _dietary = default!;
     [Dependency] private readonly LanguageSystem _language = default!;
+    [Dependency] private readonly OrdoReturnAltarSystem _returnAltar = default!;
+    [Dependency] private readonly GuardianLadySystem _guardianLady = default!;
 
     public override void Initialize()
     {
@@ -47,12 +49,16 @@ public sealed class EucharistLanguageSystem : EntitySystem
     {
         _dietary.EnsureEucharistMetabolizer(ent.Owner);
         ApplyEucharistTraits(ent.Owner);
+        _returnAltar.EnsureReturnAction(ent);
+        _guardianLady.EnsureProtectAction(ent);
     }
 
     private void OnFaithfulMapInit(Entity<LadyFaithfulComponent> ent, ref MapInitEvent args)
     {
         _dietary.EnsureEucharistMetabolizer(ent.Owner);
         ApplyEucharistTraits(ent.Owner);
+        _returnAltar.EnsureReturnAction(ent);
+        _guardianLady.EnsureProtectAction(ent);
     }
 
     private void OnDetermineLanguages(Entity<LadyFaithfulComponent> ent, ref DetermineEntityLanguagesEvent args)

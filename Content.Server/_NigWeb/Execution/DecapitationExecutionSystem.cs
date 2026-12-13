@@ -5,8 +5,10 @@ using System.Linq;
 using System.Numerics;
 using Content.Goobstation.Common.Grab;
 using Content.Goobstation.Shared.GrabIntent;
+using Content.Server.Chat.Systems;
 using Content.Server.Effects;
 using Content.Server.Weapons.Melee;
+using Content.Shared._NigWeb.Religion;
 using Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Body.Components;
@@ -40,6 +42,7 @@ public sealed class DecapitationExecutionSystem : EntitySystem
     [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly SharedBodySystem _body = default!;
+    [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly ColorFlashEffectSystem _color = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
@@ -294,7 +297,8 @@ public sealed class DecapitationExecutionSystem : EntitySystem
             _color.RaiseEffect(Color.Red, new() { victim }, Filter.Pvs(victim, entityManager: EntityManager));
         }
 
-        TryDecapitate(victim);
+        if (TryDecapitate(victim) && HasComp<WahhabiteFaithfulComponent>(attacker))
+            _chat.TryEmoteWithChat(attacker, "PrayAllah");
 
         var lethal = new DamageSpecifier();
         lethal.DamageDict.Add("Slash", 350);

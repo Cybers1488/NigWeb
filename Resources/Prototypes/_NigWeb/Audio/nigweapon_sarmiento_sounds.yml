@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+
+- type: soundCollection
+  id: NigWeaponSarmientoSwing
+  files:
+  - /Audio/_NigWeb/Weapons/Sarmiento/swing1.ogg
+  - /Audio/_NigWeb/Weapons/Sarmiento/swing2.ogg
+  - /Audio/_NigWeb/Weapons/Sarmiento/swing3.ogg
+
+- type: soundCollection
+  id: NigWeaponSarmientoHit
+  files:
+  - /Audio/_NigWeb/Weapons/Sarmiento/hit1.ogg
+  - /Audio/_NigWeb/Weapons/Sarmiento/hit2.ogg
+  - /Audio/_NigWeb/Weapons/Sarmiento/hit3.ogg
+
+- type: soundCollection
+  id: NigWeaponSarmientoLightningSwing
+  files:
+  - /Audio/_NigWeb/Weapons/Sarmiento/lightning_swing1.ogg
+  - /Audio/_NigWeb/Weapons/Sarmiento/lightning_swing2.ogg
+  - /Audio/_NigWeb/Weapons/Sarmiento/lightning_swing3.ogg
+
+- type: soundCollection
+  id: NigWeaponSarmientoLightningHit
+  files:
+  - /Audio/_NigWeb/Weapons/Sarmiento/lightning_hit1.ogg
+  - /Audio/_NigWeb/Weapons/Sarmiento/lightning_hit2.ogg
+  - /Audio/_NigWeb/Weapons/Sarmiento/lightning_hit3.ogg

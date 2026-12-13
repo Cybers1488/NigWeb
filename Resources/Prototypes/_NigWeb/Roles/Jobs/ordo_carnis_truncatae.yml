@@ -180,6 +180,7 @@
     back:
     - NigWebChalice
     - AlguacilCandle
+    - NigWeaponSarmientoRapiers
 
 - type: startingGear
   id: ParabalaniGear

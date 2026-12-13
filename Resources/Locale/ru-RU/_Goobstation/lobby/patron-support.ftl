@@ -1,6 +1,6 @@
-patron-support-window-title = Поддержите Corvax
+patron-support-window-title = Поддержите Gutterhold
 patron-support-window-header = Благодарим вас за то, что играете на наших серверах!
-patron-support-window-description1 = Если вам по-настоящему нравится играть на Corvax, настоятельно просим поддержать нас на нашем Boosty.
+patron-support-window-description1 = Если вам по-настоящему нравится играть на Gutterhold, настоятельно просим поддержать нас на нашем Boosty.
 patron-support-window-description2 = Ваша помощь поможет нам оплачивать серверное содержание, TTS-озвучку и улучшать существующий контент!
 patron-support-window-tiers-header = Уровни поддержки и награды
 patron-support-window-tier1-name = 🗲 Революционер (200RUB/месяц)

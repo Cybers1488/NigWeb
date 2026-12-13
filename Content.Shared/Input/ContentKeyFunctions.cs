@@ -91,6 +91,10 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction TargetNavLeft = "TargetNavLeft";
         public static readonly BoundKeyFunction TargetNavRight = "TargetNavRight";
         // Shitmed Change End
+        public static readonly BoundKeyFunction OrdoReturnToAltar = "OrdoReturnToAltar";
+        public static readonly BoundKeyFunction RuegoToggleFire = "RuegoToggleFire";
+        public static readonly BoundKeyFunction MeaCulpaSpecialAttack = "MeaCulpaSpecialAttack";
+        public static readonly BoundKeyFunction MeaCulpaRecall = "MeaCulpaRecall";
 
 
         public static readonly BoundKeyFunction ArcadeUp = "ArcadeUp";

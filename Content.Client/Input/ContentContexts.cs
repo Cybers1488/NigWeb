@@ -121,6 +121,10 @@ namespace Content.Client.Input
             human.AddFunction(ContentKeyFunctions.TargetNavLeft);
             human.AddFunction(ContentKeyFunctions.TargetNavRight);
             // Shitmed Change End
+            human.AddFunction(ContentKeyFunctions.OrdoReturnToAltar);
+            human.AddFunction(ContentKeyFunctions.RuegoToggleFire);
+            human.AddFunction(ContentKeyFunctions.MeaCulpaSpecialAttack);
+            human.AddFunction(ContentKeyFunctions.MeaCulpaRecall);
 
             // actions should be common (for ghosts, mobs, etc)
             common.AddFunction(ContentKeyFunctions.OpenActionsMenu);

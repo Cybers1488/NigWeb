@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: MIT
+
+- type: Tag
+  id: NigWeaponRuegoAlAlba
+
+- type: entity
+  parent: [BaseItem, BaseMinorContraband]
+  id: NigWeaponRuegoAlAlba
+  name: Ruego Al Alba
+  description: Изогнутый палаш с переплетённой кожаной рукоятью, резной костяной гардой и обвивающими лезвие чётками. По нажатию клавиши N клинок вспыхивает священным пламенем.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_ruego.rsi
+    layers:
+    - state: ruego
+    - state: ruego_flame
+      visible: false
+      shader: unshaded
+      map: [ "flame" ]
+  - type: Icon
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_ruego.rsi
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_ruego_inhand.rsi
+    storedRotation: 0
+  - type: Tag
+    tags:
+    - NigWeaponRuegoAlAlba
+  - type: Clothing
+    sprite: _NigWeb/Objects/Weapons/Melee/nigweapon_ruego.rsi
+    quickEquip: false
+    slots:
+    - belt
+    - back
+    - suitStorage
+  - type: Sharp
+  - type: RuegoBlade
+    igniteFireStacks: 0.65
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/_NigWeb/Weapons/Ruego/ignite.ogg
+      params:
+        volume: -2
+    soundDeactivate:
+      path: /Audio/_NigWeb/Weapons/Ruego/extinguish.ogg
+      params:
+        volume: -3
+  - type: ItemToggleHot
+  - type: ItemTogglePointLight
+  - type: UseDelay
+    delay: 0.6
+  - type: PointLight
+    enabled: false
+    radius: 3.0
+    energy: 2.4
+    color: "#ff7e24"
+    castShadows: false
+    netsync: false
+  - type: Appearance
+  - type: ToggleableVisuals
+    spriteLayer: flame
+    inhandVisuals:
+      left:
+      - state: inhand-left-fire
+        shader: unshaded
+      right:
+      - state: inhand-right-fire
+        shader: unshaded
+    clothingVisuals:
+      back:
+      - state: equipped-BACK-fire
+        shader: unshaded
+      suitStorage:
+      - state: equipped-SUITSTORAGE-fire
+        shader: unshaded
+      belt:
+      - state: equipped-BELT-fire
+        shader: unshaded
+  - type: MeleeWeapon
+    animation: WeaponArcNigWebRuego
+    missAnimation: WeaponArcNigWebRuego
+    wideAnimation: WeaponArcNigWebRuegoWide
+    angle: 65
+    range: 2.0
+    attackRate: 1.0
+    heavyStaminaCost: 10
+    damage:
+      types:
+        Slash: 12
+        Piercing: 2
+      woundSeverityMultipliers:
+        Slash: 1.25
+    soundHit:
+      collection: NigWeaponRuegoHit
+    soundSwing:
+      collection: NigWeaponRuegoSwing
+    soundNoDamage:
+      collection: NigWeaponRuegoSwing
+  - type: ItemToggleMeleeWeapon
+    activatedSoundOnHit:
+      collection: NigWeaponRuegoFireHit
+    activatedSoundOnHitNoDamage:
+      collection: NigWeaponRuegoFireSwing
+    activatedSoundOnSwing:
+      collection: NigWeaponRuegoFireSwing
+    deactivatedSoundOnHit:
+      collection: NigWeaponRuegoHit
+    deactivatedSoundOnHitNoDamage:
+      collection: NigWeaponRuegoSwing
+    deactivatedSoundOnSwing:
+      collection: NigWeaponRuegoSwing
+    activatedDamage:
+      types:
+        Slash: 12
+        Piercing: 2
+        Heat: 4
+      woundSeverityMultipliers:
+        Slash: 1.25
+        Heat: 1.15

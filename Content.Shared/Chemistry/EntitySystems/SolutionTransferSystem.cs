@@ -124,7 +124,12 @@ public sealed class SolutionTransferSystem : EntitySystem
                 (target, targetRefillable),
                 out var ownerSoln,
                 out var targetSoln,
-                out _))
+                out _)
+            && !(ownerSoln.Value.Comp.Solution.Volume <= FixedPoint2.Zero
+                && ent.Comp.CanReceive
+                && _drainableQuery.TryComp(target, out var altDrainable)
+                && _solution.TryGetDrainableSolution((target, altDrainable), out _, out var altDrainSoln)
+                && altDrainSoln.Volume > FixedPoint2.Zero))
         {
             args.Handled = true; //If we reach this point, the interaction counts as handled.
 

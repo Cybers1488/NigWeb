@@ -52,84 +52,12 @@ public sealed class GhostBarSystem : EntitySystem
     const string MapPath = "Maps/_Goobstation/Nonstations/ghostbar.yml";
     private void OnRoundStart(RoundStartingEvent ev)
     {
-        var resPath = new ResPath(MapPath);
-
-        if (_mapLoader.TryLoadMap(resPath, out var map, out _, new DeserializationOptions { InitializeMaps = true }))
-            _mapSystem.SetPaused(map.Value.Comp.MapId, false);
+        return;
     }
 
     public void SpawnPlayer(GhostBarSpawnEvent msg, EntitySessionEventArgs args)
     {
-        var player = args.SenderSession;
-
-        if (!_mindSystem.TryGetMind(player, out var mindId, out var mind))
-        {
-            Log.Warning($"Failed to find mind for player {player.Name}.");
-            return;
-        }
-
-        if (!_entityManager.TryGetComponent<GhostComponent>(player.AttachedEntity, out var ghost))
-        {
-            Log.Warning($"User {player.Name} tried to spawn at ghost bar without being a ghost.");
-            return;
-        }
-
-        if (!ghost.CanEnterGhostBar)
-        {
-            Log.Warning($"User {player.Name} tried to enter ghost bar while they cannot enter it.");
-            return;
-        }
-
-        var spawnPoints = new List<EntityCoordinates>();
-        var query = EntityQueryEnumerator<GhostBarSpawnComponent>();
-        while (query.MoveNext(out var ent, out _))
-        {
-            spawnPoints.Add(_entityManager.GetComponent<TransformComponent>(ent).Coordinates);
-        }
-
-        if (spawnPoints.Count == 0)
-        {
-            Log.Warning("No spawn points found for ghost bar.");
-            return;
-        }
-
-        var data = player.ContentData();
-
-        if (data == null)
-        {
-            Log.Warning($"ContentData was null when trying to spawn {player.Name} in ghost bar.");
-            return;
-        }
-
-        // auto clearing existed before player's characters
-        var ghostBarEntitiesQuery = EntityQueryEnumerator<GhostBarPlayerComponent>();
-        while (ghostBarEntitiesQuery.MoveNext(out var ent, out var ghostBar))
-        {
-            if (ghostBar.PlayerSession == player)
-                QueueDel(ent);
-        }
-
-        var randomSpawnPoint = _random.Pick(spawnPoints);
-        var randomJob = _random.Pick(_jobComponents);
-        var profile = _ticker.GetPlayerProfile(args.SenderSession);
-        var mobUid = _spawningSystem.SpawnPlayerMob(randomSpawnPoint, randomJob, profile, null);
-
-        var ghostBarPlayer = _entityManager.EnsureComponent<GhostBarPlayerComponent>(mobUid);
-        _entityManager.EnsureComponent<MindShieldComponent>(mobUid);
-        _entityManager.EnsureComponent<AntagImmuneComponent>(mobUid);
-        _entityManager.EnsureComponent<IsDeadICComponent>(mobUid);
-        _entityManager.EnsureComponent<AntagObjectiveImmunityComponent>(mobUid); // CorvaxGoob antag-target-immunity
-        _entityManager.EnsureComponent<GhostHearingComponent>(mobUid); // CorvaxGoob
-
-        ghostBarPlayer.OpenGhostRolesListActionEntity = _actions.AddAction(mobUid, ghostBarPlayer.OpenGhostRolesListAction);
-        ghostBarPlayer.PlayerSession = player;
-
-        Dirty(mobUid, ghostBarPlayer);
-
-        if (mind.Objectives.Count == 0)
-            _mindSystem.WipeMind(player);
-        mindId = _mindSystem.CreateMind(data.UserId, profile.Name).Owner;
-        _mindSystem.TransferTo(mindId, mobUid, true);
+        return;
     }
 
     public void OnActionOpenGhostRoles(Entity<GhostBarPlayerComponent> entity, ref OpenGhostRolesListActionEvent args)

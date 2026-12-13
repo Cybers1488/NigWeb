@@ -1,0 +1,384 @@
+# SPDX-License-Identifier: MIT
+
+# === Light randomized attack pool ===
+- type: entity
+  id: WeaponArcMeaCulpaCombo1
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: atk_combo1
+      drawdepth: OverMobs
+      scale: 0.70, 0.70
+    - type: PointLight
+      enabled: true
+      radius: 2.6
+      energy: 1.8
+      color: "#d94343"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.46
+
+- type: entity
+  id: WeaponArcMeaCulpaCombo2
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: atk_combo2
+      drawdepth: OverMobs
+      scale: 0.70, 0.70
+    - type: PointLight
+      enabled: true
+      radius: 2.6
+      energy: 1.8
+      color: "#e68545"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.46
+
+- type: entity
+  id: WeaponArcMeaCulpaCombo3
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: atk_combo3
+      drawdepth: OverMobs
+      scale: 0.70, 0.70
+    - type: PointLight
+      enabled: true
+      radius: 2.8
+      energy: 2.0
+      color: "#d94343"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.58
+
+- type: entity
+  id: WeaponArcMeaCulpaUpper
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: atk_upper
+      drawdepth: OverMobs
+      scale: 0.70, 0.70
+    - type: PointLight
+      enabled: true
+      radius: 2.6
+      energy: 1.8
+      color: "#d94343"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.42
+
+- type: entity
+  id: WeaponArcMeaCulpaLunge
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: atk_lunge
+      drawdepth: OverMobs
+      scale: 0.72, 0.72
+    - type: PointLight
+      enabled: true
+      radius: 2.8
+      energy: 2.0
+      color: "#ffd166"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.56
+
+- type: entity
+  id: WeaponArcMeaCulpaJumpCrouch
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: atk_jump_crouch
+      drawdepth: OverMobs
+      scale: 0.70, 0.70
+    - type: PointLight
+      enabled: true
+      radius: 2.6
+      energy: 1.8
+      color: "#d94343"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.58
+
+# === Wide / Heavy randomized attack pool ===
+- type: entity
+  id: WeaponArcMeaCulpaCombo4
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: wide_combo4
+      drawdepth: OverMobs
+      scale: 0.74, 0.74
+    - type: PointLight
+      enabled: true
+      radius: 3.0
+      energy: 2.2
+      color: "#e65345"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.56
+
+- type: entity
+  id: WeaponArcMeaCulpaSpin
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: wide_spin
+      drawdepth: OverMobs
+      scale: 0.75, 0.75
+    - type: PointLight
+      enabled: true
+      radius: 3.2
+      energy: 2.2
+      color: "#e68545"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.60
+
+- type: entity
+  id: WeaponArcMeaCulpaWindWheel
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: wide_windwheel
+      drawdepth: OverMobs
+      scale: 0.75, 0.75
+    - type: PointLight
+      enabled: true
+      radius: 3.2
+      energy: 2.4
+      color: "#ff5c5c"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.86
+
+- type: entity
+  id: WeaponArcMeaCulpaVertical
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: wide_vertical
+      drawdepth: OverMobs
+      scale: 0.74, 0.74
+    - type: PointLight
+      enabled: true
+      radius: 3.0
+      energy: 2.0
+      color: "#e65345"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.48
+
+- type: entity
+  id: WeaponArcMeaCulpaParryStab
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: wide_parry_stab
+      drawdepth: OverMobs
+      scale: 0.74, 0.74
+    - type: PointLight
+      enabled: true
+      radius: 3.2
+      energy: 2.4
+      color: "#ffd166"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.63
+
+# === Charged Special Attack (Hotkey M) + Wave Projectile ===
+- type: entity
+  id: WeaponArcMeaCulpaCharged
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_attack.rsi
+      state: atk_charged
+      drawdepth: OverMobs
+      shader: unshaded
+      scale: 0.76, 0.76
+    - type: PointLight
+      enabled: true
+      radius: 3.6
+      energy: 2.8
+      color: "#ffd166"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.64
+
+- type: entity
+  id: EffectMeaCulpaProjectileHit
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Transform
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_special.rsi
+      state: projectile_hit
+      drawdepth: OverMobs
+      shader: unshaded
+      scale: 0.68, 0.68
+    - type: PointLight
+      enabled: true
+      radius: 3.0
+      energy: 2.5
+      color: "#7bf0d9"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.34
+
+- type: entity
+  parent: BaseBullet
+  id: ProjectileMeaCulpaWave
+  name: алая волна Mea Culpa
+  description: Карающая волна вины, выпущенная взмахом Mea Culpa.
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Sprite
+      noRot: false
+      sprite: _NigWeb/Effects/meaculpa_special.rsi
+      layers:
+      - state: projectile
+        shader: unshaded
+      scale: 0.72, 0.72
+    - type: PointLight
+      enabled: true
+      radius: 2.8
+      energy: 2.2
+      color: "#ff5a4a"
+      castShadows: false
+    - type: Projectile
+      impactEffect: EffectMeaCulpaProjectileHit
+      damage:
+        types:
+          Slash: 14
+          Piercing: 4
+      soundHit:
+        path: /Audio/_NigWeb/Weapons/MeaCulpa/projectile_hit.ogg
+        params:
+          volume: -2
+    - type: TimedDespawn
+      lifetime: 0.45
+
+# === First Owner Binding & Cherub Recall VFX ===
+- type: entity
+  id: EffectMeaCulpaBind
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Transform
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_special.rsi
+      state: bind_aura
+      drawdepth: OverMobs
+      shader: unshaded
+      offset: 0, -0.10
+      scale: 0.72, 0.72
+    - type: PointLight
+      enabled: true
+      radius: 3.6
+      energy: 2.8
+      color: "#ff6659"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.72
+
+- type: entity
+  id: EffectMeaCulpaTeleportOut
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Transform
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_special.rsi
+      state: teleport_out
+      drawdepth: OverMobs
+      shader: unshaded
+      scale: 0.70, 0.70
+    - type: PointLight
+      enabled: true
+      radius: 2.8
+      energy: 2.2
+      color: "#ff7066"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.67
+
+- type: entity
+  id: EffectMeaCulpaCherubReturn
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Transform
+    - type: Sprite
+      sprite: _NigWeb/Effects/meaculpa_special.rsi
+      state: cherub_return
+      drawdepth: OverMobs
+      offset: 0, 0.15
+      scale: 0.78, 0.78
+    - type: PointLight
+      enabled: true
+      radius: 3.8
+      energy: 3.0
+      color: "#ffd97d"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 1.38

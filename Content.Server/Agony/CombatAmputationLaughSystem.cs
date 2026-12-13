@@ -35,7 +35,7 @@ public sealed class CombatAmputationLaughSystem : EntitySystem
         Log.Info("[CombatAmputationLaughSystem] Initiating...");
         
         SubscribeLocalEvent<DamageableComponent, DamageChangedEvent>(OnDamageChanged, before: new[] { typeof(Content.Shared._Shitmed.Medical.Surgery.Wounds.Systems.WoundSystem) });
-        SubscribeLocalEvent<Content.Shared.Body.Components.BodyComponent, BeforeAmputationDamageEvent>(OnBeforeAmputation);
+        SubscribeLocalEvent<LastAttackerComponent, BodyPartRemovedEvent>(OnBodyPartRemoved);
     }
 
     private void OnDamageChanged(EntityUid uid, DamageableComponent component, ref DamageChangedEvent args)
@@ -60,32 +60,34 @@ public sealed class CombatAmputationLaughSystem : EntitySystem
         }
     }
 
-    private void OnBeforeAmputation(EntityUid uid, Content.Shared.Body.Components.BodyComponent component, ref BeforeAmputationDamageEvent args)
+    private void OnBodyPartRemoved(EntityUid uid, LastAttackerComponent last, ref BodyPartRemovedEvent args)
     {
-        Log.Debug($"[CombatAmputationLaughSystem] Processing BeforeAmputation on entity {uid}");
+        Log.Debug($"[CombatAmputationLaughSystem] Processing BodyPartRemoved on entity {uid}");
 
-        if (TryComp<LastAttackerComponent>(uid, out var last))
+        if (last.Attacker != uid && last.Attacker.IsValid())
         {
-            if (last.Attacker != uid && last.Attacker.IsValid())
+            if ((_timing.CurTime - last.LastDamageTime).TotalSeconds < 1.0)
             {
-                if ((_timing.CurTime - last.LastDamageTime).TotalSeconds < 1.0)
+                if (TryComp<CombatModeComponent>(last.Attacker, out var combat))
                 {
-                    if (TryComp<CombatModeComponent>(last.Attacker, out var combat))
+                    if (combat.IsInCombatMode && _mobState.IsAlive(last.Attacker) && !_mobState.IsIncapacitated(last.Attacker))
                     {
-                        if (combat.IsInCombatMode && _mobState.IsAlive(last.Attacker) && !_mobState.IsIncapacitated(last.Attacker))
+                        if (IsLadyFaithful(last.Attacker))
                         {
-                            if (IsLadyFaithful(last.Attacker))
-                            {
-                                Log.Info($"[CombatAmputationLaughSystem] Attacker {last.Attacker} belongs to the Ordo Carnis Truncatae - praying to the Lady instead of laughing.");
-                                _chat.TryEmoteWithChat(last.Attacker, "PrayLady");
-                            }
-                            else
-                            {
-                                Log.Info($"[CombatAmputationLaughSystem] Attacker {last.Attacker} amputated limb - laughing in combat mode.");
-                                _chat.TryEmoteWithChat(last.Attacker, "Laugh");
-                            }
-                            last.Attacker = EntityUid.Invalid;
+                            Log.Info($"[CombatAmputationLaughSystem] Attacker {last.Attacker} belongs to the Ordo Carnis Truncatae - praying to the Lady instead of laughing.");
+                            _chat.TryEmoteWithChat(last.Attacker, "PrayLady");
                         }
+                        else if (HasComp<Content.Shared._NigWeb.Religion.WahhabiteFaithfulComponent>(last.Attacker))
+                        {
+                            var emote = args.Part.Comp.PartType == BodyPartType.Head ? "PrayAllah" : "Laugh";
+                            _chat.TryEmoteWithChat(last.Attacker, emote);
+                        }
+                        else
+                        {
+                            Log.Info($"[CombatAmputationLaughSystem] Attacker {last.Attacker} amputated limb - laughing in combat mode.");
+                            _chat.TryEmoteWithChat(last.Attacker, "Laugh");
+                        }
+                        last.Attacker = EntityUid.Invalid;
                     }
                 }
             }

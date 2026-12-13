@@ -31,8 +31,11 @@
     exactVolume: true
   - type: DrawableSolution
     solution: drink
+  - type: Spillable
+    solution: drink
   - type: SolutionTransfer
-    maxTransferAmount: 30
+    transferAmount: 60
+    maxTransferAmount: 60
     minTransferAmount: 5
     canChangeTransferAmount: true
   - type: SolutionItemStatus

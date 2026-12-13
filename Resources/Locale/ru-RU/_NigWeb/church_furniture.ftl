@@ -46,6 +46,9 @@ ent-NigWebAltarAraAbyssi = Ara Abyssi
 ent-NigWebAltarAraPrecum = Ara Precum
     .desc = Молитвенный алтарь Prie-Dieu с живым пламенем священных свечей.
 
+ent-NigWebAltarPrieDieu = Prie-Dieu Sanctum
+    .desc = Великий молитвенный алтарь Ордена Усечённой Плоти, негасимо пылающий священным огнём и призывающий верных к себе.
+
 ent-NigWebAltarAraCulpaeMeae = Ara Culpae Meae
     .desc = Каменное святилище с коленопреклоненной фигурой, хранящее освященный клинок Меа Кульпа.
 

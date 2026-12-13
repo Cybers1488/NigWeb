@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# ====================================================
+# Wahhabitae — Боевое братство пустыни
+# ====================================================
+
+- type: department
+  id: Wahhabitae
+  name: department-Wahhabitae
+  description: department-Wahhabitae-description
+  color: "#2E5A36"
+  weight: 22
+  roles:
+  - NigWebJihadus
+
+- type: playTimeTracker
+  id: JobNigWebJihadus
+
+- type: job
+  id: NigWebJihadus
+  name: job-name-jihadus
+  description: job-description-jihadus
+  playTimeTracker: JobNigWebJihadus
+  startingGear: JihadusGear
+  icon: "JobIconUnknown"
+  supervisors: job-supervisors-wahhabitae
+  canBeAntag: false
+  setPreference: true
+  weight: 10
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: WahhabiteFaithful
+  - !type:WahhabitePresetSpecial
+
+# ====================================================
+# Стартовая экипировка
+# ====================================================
+
+- type: startingGear
+  id: JihadusGear
+  equipment:
+    head: ClothingHeadHatNigWebPapakha
+    mask: ClothingMaskBandMerc
+    outerClothing: ClothingOuterArmorRU6B2Vest
+    jumpsuit: ClothingUniformNigWebSoulbreaker
+    gloves: ClothingHandsGlovesNigWebSoulbreaker
+    shoes: ClothingShoesNigWebSoulbreaker
+    belt: NigWeaponScimitarSheathFilled
+    pocket1: RadioHandheldWahhabite
+
+# ====================================================
+# Точка спавна и префаб для F5 / карты
+# ====================================================
+
+- type: entity
+  id: SpawnPointJihadus
+  parent: SpawnPointJobBase
+  name: точка спавна Jihadus
+  components:
+  - type: SpawnPoint
+    job_id: NigWebJihadus
+  - type: Sprite
+    layers:
+    - state: green
+    - state: passenger
+
+- type: entity
+  parent: MobHuman
+  id: MobHumanWahhabiteJihadus
+  name: Jihadus
+  description: Боец подразделения Wahhabitae.
+  components:
+  - type: WahhabiteFaithful
+  - type: SpawnStartingGear
+    gear: JihadusGear
+    job: NigWebJihadus

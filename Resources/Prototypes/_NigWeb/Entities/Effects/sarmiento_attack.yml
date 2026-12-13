@@ -1,0 +1,521 @@
+# SPDX-License-Identifier: MIT
+
+# === Tier 0: Steel twin-rapier attacks (native 1:1 scale, full frames with blank tail) ===
+- type: entity
+  id: WeaponArcSarmientoHoriz
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: atk_horiz
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: TimedDespawn
+      lifetime: 0.62
+
+- type: entity
+  id: WeaponArcSarmientoDiagUp
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: atk_diag_up
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: TimedDespawn
+      lifetime: 0.62
+
+- type: entity
+  id: WeaponArcSarmientoCrouchDiag
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: atk_crouch_diag
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: TimedDespawn
+      lifetime: 0.59
+
+- type: entity
+  id: WeaponArcSarmientoUpper
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: atk_upper
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: TimedDespawn
+      lifetime: 0.56
+
+- type: entity
+  id: WeaponArcSarmientoAirHoriz
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: atk_air_horiz
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: TimedDespawn
+      lifetime: 0.56
+
+- type: entity
+  id: WeaponArcSarmientoParryRiposte
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: atk_parry_riposte
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: TimedDespawn
+      lifetime: 0.63
+
+- type: entity
+  id: WeaponArcSarmientoFinisher
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: wide_finisher
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: TimedDespawn
+      lifetime: 0.89
+
+- type: entity
+  id: WeaponArcSarmientoAirDiagUp
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: wide_air_diag_up
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: TimedDespawn
+      lifetime: 0.60
+
+- type: entity
+  id: WeaponArcSarmientoAirDiagDown
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: wide_air_diag_down
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: TimedDespawn
+      lifetime: 0.60
+
+# === Verdadera Destreza Tier 1 (VD1) ===
+- type: entity
+  id: WeaponArcSarmientoVD1Horiz
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd1_horiz
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 1.8
+      energy: 1.1
+      color: "#69e8ff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.62
+
+- type: entity
+  id: WeaponArcSarmientoVD1DiagUp
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd1_diag_up
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 1.8
+      energy: 1.1
+      color: "#69e8ff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.62
+
+- type: entity
+  id: WeaponArcSarmientoVD1CrouchDiag
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd1_crouch_diag
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 1.8
+      energy: 1.1
+      color: "#69e8ff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.59
+
+- type: entity
+  id: WeaponArcSarmientoVD1Upper
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd1_upper
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 1.8
+      energy: 1.1
+      color: "#69e8ff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.56
+
+- type: entity
+  id: WeaponArcSarmientoVD1Finisher
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd1_finisher
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.2
+      energy: 1.4
+      color: "#69e8ff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.89
+
+# === Verdadera Destreza Tier 2 (VD2) ===
+- type: entity
+  id: WeaponArcSarmientoVD2Horiz
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd2_horiz
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.2
+      energy: 1.5
+      color: "#7aefff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.62
+
+- type: entity
+  id: WeaponArcSarmientoVD2DiagUp
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd2_diag_up
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.2
+      energy: 1.5
+      color: "#7aefff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.62
+
+- type: entity
+  id: WeaponArcSarmientoVD2CrouchDiag
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd2_crouch_diag
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.2
+      energy: 1.5
+      color: "#7aefff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.59
+
+- type: entity
+  id: WeaponArcSarmientoVD2Upper
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd2_upper
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.2
+      energy: 1.5
+      color: "#7aefff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.56
+
+- type: entity
+  id: WeaponArcSarmientoVD2Finisher
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd2_finisher
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.6
+      energy: 1.7
+      color: "#7aefff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.89
+
+# === Verdadera Destreza Tier 3 (VD3 Max Lightning) ===
+- type: entity
+  id: WeaponArcSarmientoVD3Horiz
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd3_horiz
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.7
+      energy: 1.9
+      color: "#8ff6ff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.71
+
+- type: entity
+  id: WeaponArcSarmientoVD3DiagUp
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd3_diag_up
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.7
+      energy: 1.9
+      color: "#8ff6ff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.62
+
+- type: entity
+  id: WeaponArcSarmientoVD3CrouchDiag
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd3_crouch_diag
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.7
+      energy: 1.9
+      color: "#8ff6ff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.68
+
+- type: entity
+  id: WeaponArcSarmientoVD3Upper
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd3_upper
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.7
+      energy: 1.9
+      color: "#8ff6ff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.65
+
+- type: entity
+  id: WeaponArcSarmientoVD3Finisher
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: vd3_finisher
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 3.0
+      energy: 2.2
+      color: "#9ff9ff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.93
+
+# === Special Cross-Slash Vortex & Tier-Up VFX ===
+- type: entity
+  id: WeaponArcSarmientoAirCross
+  parent: WeaponArcAnimated
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: WeaponArcVisuals
+      fadeOut: false
+      anchorToUser: true
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: special_air_cross
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 3.1
+      energy: 2.2
+      color: "#7beeff"
+      castShadows: false
+    - type: TimedDespawn
+      lifetime: 0.79
+
+- type: entity
+  id: EffectSarmientoTierUp
+  categories: [ HideSpawnMenu ]
+  components:
+    - type: Sprite
+      sprite: _NigWeb/Effects/sarmiento_attack.rsi
+      state: special_tier_burst
+      drawdepth: OverMobs
+      scale: 1.0, 1.0
+    - type: PointLight
+      enabled: true
+      radius: 2.4
+      energy: 1.8
+      color: "#69e8ff"
+      castShadows: false
+    - type: EffectVisuals
+    - type: TimedDespawn
+      lifetime: 0.63

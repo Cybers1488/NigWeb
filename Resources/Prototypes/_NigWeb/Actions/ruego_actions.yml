@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+
+- type: entity
+  parent: BaseAction
+  id: ActionRuegoToggleFire
+  name: Зажечь Ruego Al Alba
+  description: Воспламеняет клинок Ruego Al Alba священным огнём (горячая клавиша N).
+  components:
+  - type: Action
+    useDelay: 0.6
+    icon:
+      sprite: _NigWeb/Actions/ruego_fire.rsi
+      state: icon
+    checkCanInteract: true
+    priority: -4
+  - type: InstantAction
+    event: !type:RuegoToggleFireActionEvent

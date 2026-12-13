@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+
+- type: entity
+  parent: BaseItem
+  id: NigWebRelicGuardianLady
+  name: Чётки Девы-хранительницы
+  description: Холодные серебряные чётки с вырезанной фигурой заступницы в терниях. Пока они при вас, на хотбаре доступна молитва Покрова.
+  components:
+  - type: Sprite
+    sprite: _NigWeb/Objects/Specific/Religion/guardian_rosary.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - neck
+  - type: ActionGrant
+    actions:
+    - ActionGuardianLadyProtect
+  - type: ItemActionGrant
+    actions:
+    - ActionGuardianLadyProtect

@@ -27,7 +27,9 @@
   - type: DrawableSolution
     solution: jar
   - type: SolutionTransfer
+    transferAmount: 20
     maxTransferAmount: 50
+    minTransferAmount: 5
     canChangeTransferAmount: true
   - type: SolutionItemStatus
     solution: jar

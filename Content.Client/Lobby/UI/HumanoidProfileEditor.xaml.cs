@@ -198,7 +198,8 @@ namespace Content.Client.Lobby.UI
 
             #region Appearance
 
-            TabContainer.SetTabTitle(0, Loc.GetString("humanoid-profile-editor-appearance-tab"));
+            TabContainer.SetTabTitle(AppearanceTab, Loc.GetString("humanoid-profile-editor-appearance-tab"));
+            TabContainer.SetTabVisible(AppearanceTab, false);
 
             #region Sex
 
@@ -443,7 +444,7 @@ namespace Content.Client.Lobby.UI
 
             #region Jobs
 
-            TabContainer.SetTabTitle(1, Loc.GetString("humanoid-profile-editor-jobs-tab"));
+            TabContainer.SetTabTitle(JobsTab, Loc.GetString("humanoid-profile-editor-jobs-tab"));
 
             PreferenceUnavailableButton.AddItem(
                 Loc.GetString("humanoid-profile-editor-preference-unavailable-stay-in-lobby-button"),
@@ -458,6 +459,8 @@ namespace Content.Client.Lobby.UI
                 PreferenceUnavailableButton.SelectId(args.Id);
                 Profile = Profile?.WithPreferenceUnavailable((PreferenceUnavailableMode) args.Id);
                 SetDirty();
+                if (IsDirty)
+                    Save?.Invoke();
             };
 
             _jobCategories = new Dictionary<string, BoxContainer>();
@@ -471,13 +474,13 @@ namespace Content.Client.Lobby.UI
 
             RefreshTraits();
 
-            TabContainer.SetTabTitle(3, Loc.GetString("humanoid-profile-editor-traits-tab")); // CorvaxGoob-TTS-Edit
-            TabContainer.SetTabVisible(3, false);
+            TabContainer.SetTabTitle(TraitsTab, Loc.GetString("humanoid-profile-editor-traits-tab")); // CorvaxGoob-TTS-Edit
+            TabContainer.SetTabVisible(TraitsTab, false);
 
             #region Markings
 
-            TabContainer.SetTabTitle(4, Loc.GetString("humanoid-profile-editor-markings-tab"));
-            TabContainer.SetTabVisible(4, false);
+            TabContainer.SetTabTitle(MarkingsTab, Loc.GetString("humanoid-profile-editor-markings-tab"));
+            TabContainer.SetTabVisible(MarkingsTab, false);
 
             Markings.OnMarkingAdded += OnMarkingChange;
             Markings.OnMarkingRemoved += OnMarkingChange;
@@ -487,8 +490,14 @@ namespace Content.Client.Lobby.UI
             #endregion Markings
 
             RefreshFlavorText();
+            if (_flavorText != null)
+                TabContainer.SetTabVisible(_flavorText, false);
 
             RefreshVoiceTab(); // CorvaxGoob-TTS
+            if (_ttsTab != null)
+                TabContainer.SetTabVisible(_ttsTab, false);
+
+            SelectTab(JobsTab);
 
             #region Dummy
 
@@ -573,7 +582,7 @@ namespace Content.Client.Lobby.UI
                 TabContainer.AddChild(children[i]);
             }
 
-            TabContainer.SetTabTitle(1, Loc.GetString("humanoid-profile-editor-voice-tab"));
+            TabContainer.SetTabTitle(_ttsTab, Loc.GetString("humanoid-profile-editor-voice-tab"));
 
             _ttsTab.OnVoiceSelected += voiceId =>
             {
@@ -816,6 +825,8 @@ namespace Content.Client.Lobby.UI
                 {
                     Profile = Profile?.WithAntagPreference(antag.ID, preference == 0);
                     SetDirty();
+                    if (IsDirty)
+                        Save?.Invoke();
                 };
 
                 antagContainer.AddChild(selector);
@@ -855,6 +866,18 @@ namespace Content.Client.Lobby.UI
                 // Goob end
 
                 AntagList.AddChild(antagContainer);
+            }
+        }
+
+        private void SelectTab(Control target)
+        {
+            for (var i = 0; i < TabContainer.ChildCount; i++)
+            {
+                if (TabContainer.GetChild(i) == target)
+                {
+                    TabContainer.CurrentTab = i;
+                    return;
+                }
             }
         }
 
@@ -1142,6 +1165,8 @@ namespace Content.Client.Lobby.UI
 
                         UpdateJobPriorities();
                         SetDirty();
+                        if (IsDirty)
+                            Save?.Invoke();
                     };
 
                     var loadoutWindowBtn = new Button()

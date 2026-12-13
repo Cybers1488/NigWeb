@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+
+- type: gameMap
+  id: DesertSun
+  mapName: Desert Sun
+  mapPath: /Maps/_NigWeb/desert_sun.yml
+  minPlayers: 0
+  fallback: true
+  stations:
+    DesertSun:
+      stationProto: StandardNanotrasenStation
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: "Desert Sun"
+        - type: StationJobs
+          availableJobs:
+            NigWebCenobiarca: [ 1, 1 ]
+            NigWebIatrosophista: [ 2, 2 ]
+            NigWebCalycifer: [ 2, 2 ]
+            NigWebParabalani: [ -1, -1 ]
+
+- type: gameMapPool
+  id: NigWebMapPool
+  maps:
+    - DesertSun

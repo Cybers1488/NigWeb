@@ -10,6 +10,9 @@
   whitelist:
     components:
     - Vocal
+  blacklist:
+    components:
+    - WahhabiteFaithful
   chatMessages:
   - chat-emote-msg-pray-lady-1
   - chat-emote-msg-pray-lady-2
@@ -28,3 +31,27 @@
   - pray lady
   - ordo
   - ceno
+
+- type: emote
+  id: PrayAllah
+  name: chat-emote-name-pray-allah
+  category: Vocal
+  icon:
+    sprite: _NigWeb/Clothing/Head/papakha.rsi
+    state: icon
+  whitelist:
+    components:
+    - WahhabiteFaithful
+  chatMessages:
+  - chat-emote-msg-pray-allah-1
+  - chat-emote-msg-pray-allah-2
+  - chat-emote-msg-pray-allah-3
+  chatTriggers:
+  - верование в аллаха
+  - верует в аллаха
+  - молится аллаху
+  - аллаху акбар
+  - такбир
+  - prayallah
+  - takbir
+  - allah

@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+
+- type: soundCollection
+  id: NigWeaponRuegoSwing
+  files:
+  - /Audio/_NigWeb/Weapons/Ruego/swing1.ogg
+  - /Audio/_NigWeb/Weapons/Ruego/swing2.ogg
+  - /Audio/_NigWeb/Weapons/Ruego/swing3.ogg
+
+- type: soundCollection
+  id: NigWeaponRuegoFireSwing
+  files:
+  - /Audio/_NigWeb/Weapons/Ruego/swing_fire1.ogg
+  - /Audio/_NigWeb/Weapons/Ruego/swing_fire2.ogg
+  - /Audio/_NigWeb/Weapons/Ruego/swing_fire3.ogg
+
+- type: soundCollection
+  id: NigWeaponRuegoHit
+  files:
+  - /Audio/_NigWeb/Weapons/Ruego/hit1.ogg
+  - /Audio/_NigWeb/Weapons/Ruego/hit2.ogg
+  - /Audio/_NigWeb/Weapons/Ruego/hit3.ogg
+
+- type: soundCollection
+  id: NigWeaponRuegoFireHit
+  files:
+  - /Audio/_NigWeb/Weapons/Ruego/hit_fire1.ogg
+  - /Audio/_NigWeb/Weapons/Ruego/hit_fire2.ogg
+  - /Audio/_NigWeb/Weapons/Ruego/hit_fire3.ogg

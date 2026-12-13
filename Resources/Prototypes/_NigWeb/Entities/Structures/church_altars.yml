@@ -168,3 +168,74 @@
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
+
+- type: entity
+  id: NigWebAltarPrieDieu
+  name: Prie-Dieu Sanctum
+  description: Великий молитвенный алтарь Ордена Усечённой Плоти, негасимо пылающий священным огнём и призывающий верных к себе.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.0,-0.9,1.0,0.7"
+        density: 1500
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Sprite
+    sprite: _NigWeb/Structures/Decoration/priedieu_level2.rsi
+    state: lit
+    scale: 0.88, 0.88
+    offset: 0, 1.0
+  - type: Icon
+    sprite: _NigWeb/Structures/Decoration/priedieu_level2.rsi
+    state: lit
+  - type: PointLight
+    enabled: true
+    radius: 5.5
+    energy: 2.2
+    color: "#ffaa44"
+    castShadows: false
+  - type: LightBehaviour
+    behaviours:
+    - !type:RandomizeBehaviour
+      id: priedieu_radius_flicker
+      property: AnimatedRadius
+      isLooped: true
+      enabled: true
+      minDuration: 0.08
+      maxDuration: 0.22
+      startValue: 4.8
+      endValue: 6.0
+    - !type:RandomizeBehaviour
+      id: priedieu_energy_flicker
+      property: Energy
+      isLooped: true
+      enabled: true
+      minDuration: 0.06
+      maxDuration: 0.18
+      startValue: 1.7
+      endValue: 2.6
+  - type: PrieDieuAltar
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

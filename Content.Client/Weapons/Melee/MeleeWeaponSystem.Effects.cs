@@ -94,10 +94,18 @@ public sealed partial class MeleeWeaponSystem
                     _animation.Play(animationUid, GetFadeAnimation(sprite, length * 0.5f, length + 0.15f), FadeAnimationKey);
                 break;
             case WeaponArcAnimation.None:
-                var (mapPos, mapRot) = TransformSystem.GetWorldPositionRotation(userXform);
-                var worldPos = mapPos + (mapRot - userXform.LocalRotation).RotateVec(localPos);
-                var newLocalPos = Vector2.Transform(worldPos, TransformSystem.GetInvWorldMatrix(xform.ParentUid));
-                TransformSystem.SetLocalPositionNoLerp(animationUid, newLocalPos, xform);
+                if (arcComponent.AnchorToUser)
+                {
+                    track = EnsureComp<TrackUserComponent>(animationUid);
+                    track.User = user;
+                }
+                else
+                {
+                    var (mapPos, mapRot) = TransformSystem.GetWorldPositionRotation(userXform);
+                    var worldPos = mapPos + (mapRot - userXform.LocalRotation).RotateVec(localPos);
+                    var newLocalPos = Vector2.Transform(worldPos, TransformSystem.GetInvWorldMatrix(xform.ParentUid));
+                    TransformSystem.SetLocalPositionNoLerp(animationUid, newLocalPos, xform);
+                }
                 if (arcComponent.Fadeout)
                     _animation.Play(animationUid, GetFadeAnimation(sprite, 0f, 0.15f), FadeAnimationKey);
                 break;
