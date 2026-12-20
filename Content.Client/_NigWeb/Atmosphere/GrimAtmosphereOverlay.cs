@@ -29,7 +29,7 @@ public sealed partial class GrimAtmosphereOverlay : Overlay
     {
         IoCManager.InjectDependencies(this);
         _shader = _prototypeManager.Index(Shader).InstanceUnique();
-        ZIndex = 50; // Draw over world tiles, decals, and sprites, but before HUD and UI
+        ZIndex = 50; // Draw over world tiles, decals, FOV, and sprites, before HUD and UI
     }
 
     protected override void Draw(in OverlayDrawArgs args)

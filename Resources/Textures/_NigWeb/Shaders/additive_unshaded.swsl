@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: MIT
+
+light_mode unshaded;
+blend_mode add;
+
+void fragment() {
+    COLOR = zTexture(UV);
+}

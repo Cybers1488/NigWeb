@@ -315,6 +315,9 @@ public sealed class DecapitationExecutionSystem : EntitySystem
         if (head == default || chest == default)
             return false;
 
+        if (HasComp<WahhabiteFaithfulComponent>(victim))
+            EnsureComp<WahhabiteMartyrHeadComponent>(head);
+
         _wounds.AmputateWoundable(chest, head);
         return true;
     }

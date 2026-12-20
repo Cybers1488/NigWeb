@@ -4,10 +4,12 @@ using Content.Client.Audio;
 using Content.Client.Gameplay;
 using Content.Shared._NigWeb.Audio;
 using Content.Shared._NigWeb.Bosses.EternalSummoner;
+using Content.Shared._NigWeb.Religion;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Parallax.Biomes;
 using Robust.Client.Player;
+using Robust.Client.ResourceManagement;
 using Robust.Client.State;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
@@ -16,6 +18,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Client._NigWeb.Audio;
@@ -34,7 +37,17 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
         new ResolvedPathSpecifier("/Audio/_NigWeb/Ambience/my_lonely_brain.ogg"),
     ];
 
+    private static readonly ResolvedSoundSpecifier[] WahhabitePlanetTracks =
+    [
+        new ResolvedPathSpecifier("/Audio/_NigWeb/Ambience/tileor-_1_.ogg"),
+        new ResolvedPathSpecifier("/Audio/_NigWeb/Ambience/tileor-_2_.ogg"),
+        new ResolvedPathSpecifier("/Audio/_NigWeb/Ambience/tileor-_3_.ogg"),
+        new ResolvedPathSpecifier("/Audio/_NigWeb/Ambience/tileor-_4_.ogg"),
+        new ResolvedPathSpecifier("/Audio/_NigWeb/Ambience/tileor-_5_.ogg"),
+    ];
+
     private const float DefaultVolumeDb = -10.0f;
+    private const float WahhabitePlanetVolumeDb = -12.0f;
     private const float DefaultFadeDuration = 3.0f;
     private const float PlanetProbeInterval = 0.25f;
 
@@ -47,6 +60,8 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly ITileDefinitionManager _tileDefs = default!;
     [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private readonly IResourceCache _res = default!;
+    [Dependency] private readonly IPrototypeManager _proto = default!;
 
     private float _sliderGain = 1.5f;
     private EntityUid? _shrineStream;
@@ -75,6 +90,36 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
         SubscribeLocalEvent<PlayAmbientMusicEvent>(OnPlayAmbientMusic);
         SubscribeNetworkEvent<RoundEndMessageEvent>(OnRoundEnd);
         _state.OnStateChanged += OnStateChanged;
+
+        PreloadTracks();
+    }
+
+    private void PreloadTracks()
+    {
+        PreloadTrack(DefaultShrineTrack);
+        foreach (var track in DefaultPlanetTracks)
+            PreloadTrack(track);
+        foreach (var track in WahhabitePlanetTracks)
+            PreloadTrack(track);
+
+        PreloadCollection("WahhabiteChatShort");
+        PreloadCollection("WahhabiteChatLong");
+        PreloadCollection("WahhabiteTakbirSounds");
+    }
+
+    private void PreloadCollection(string id)
+    {
+        if (!_proto.TryIndex<SoundCollectionPrototype>(id, out var col))
+            return;
+
+        foreach (var file in col.PickFiles)
+            _res.TryGetResource<AudioResource>(file, out _);
+    }
+
+    private void PreloadTrack(ResolvedSoundSpecifier specifier)
+    {
+        if (specifier is ResolvedPathSpecifier path)
+            _res.TryGetResource<AudioResource>(path.Path, out _);
     }
 
     public override void Shutdown()
@@ -247,6 +292,13 @@ public sealed class DesertPlanetMusicSystem : EntitySystem
 
         if (_planetTracksBuffer.Count == 0)
             _planetTracksBuffer.AddRange(DefaultPlanetTracks);
+
+        if (HasComp<WahhabiteFaithfulComponent>(player))
+        {
+            _planetTracksBuffer.Clear();
+            _planetTracksBuffer.AddRange(WahhabitePlanetTracks);
+            planetVol = WahhabitePlanetVolumeDb;
+        }
 
         var onDesertPlanet = hasShrineOnMap || _cachedMapIsDesertPlanet;
 

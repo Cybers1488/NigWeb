@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+
+- type: soundCollection
+  id: NigWebBlindChildCry
+  files:
+    - /Audio/_NigWeb/Mobs/BlindChild/blind_child_cry_1.ogg
+    - /Audio/_NigWeb/Mobs/BlindChild/blind_child_cry_2.ogg

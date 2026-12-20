@@ -57,6 +57,9 @@ public sealed class EnvironmentalReverbSystem : EntitySystem
     {
         base.Initialize();
 
+        UpdatesOutsidePrediction = true;
+        UpdatesBefore.Add(typeof(AudioSystem));
+
         _blockWeatherQuery = GetEntityQuery<BlockWeatherComponent>();
         _doorQuery = GetEntityQuery<DoorComponent>();
         _occluderQuery = GetEntityQuery<OccluderComponent>();
@@ -102,21 +105,21 @@ public sealed class EnvironmentalReverbSystem : EntitySystem
     {
         return new ReverbProperties(
             density: 1.0f,
-            diffusion: 0.95f,
-            gain: Math.Clamp(0.85f * gainMult, 0.0f, 1.0f),
-            gainHF: 0.75f,
+            diffusion: 0.92f,
+            gain: Math.Clamp(0.55f * gainMult, 0.0f, 1.0f),
+            gainHF: 0.88f,
             gainLF: 1.0f,
-            decayTime: 2.3f, // 2.3s cavernous stone hall tail
-            decayHFRatio: 0.75f,
+            decayTime: 1.45f,
+            decayHFRatio: 0.80f,
             decayLFRatio: 1.0f,
-            reflectionsGain: 0.90f,
-            reflectionsDelay: 0.020f,
+            reflectionsGain: 0.48f,
+            reflectionsDelay: 0.016f,
             reflectionsPan: Vector3.Zero,
-            lateReverbGain: 1.20f,
-            lateReverbDelay: 0.030f,
+            lateReverbGain: 0.65f,
+            lateReverbDelay: 0.024f,
             lateReverbPan: Vector3.Zero,
-            echoTime: 0.22f, // 220ms spatial delay
-            echoDepth: 0.40f, // Rich atmospheric echo repetition
+            echoTime: 0.16f,
+            echoDepth: 0.25f,
             modulationTime: 0.25f,
             modulationDepth: 0.0f,
             airAbsorptionGainHF: 0.994f,
@@ -294,9 +297,9 @@ public sealed class EnvironmentalReverbSystem : EntitySystem
         _audio.SetEffect(auxEnt, auxComp, efxEnt);
     }
 
-    public override void Update(float frameTime)
+    public override void FrameUpdate(float frameTime)
     {
-        base.Update(frameTime);
+        base.FrameUpdate(frameTime);
 
         if (!_config.GetCVar(CCVars.EnvironmentalReverb))
         {
@@ -331,13 +334,13 @@ public sealed class EnvironmentalReverbSystem : EntitySystem
         if (!indoors)
         {
             // Open planet wasteland / outdoor air:
-            // Absolutely ZERO echo! Detach OpenAL auxiliary reverb send from all in-world sounds!
+            // Detach OpenAL auxiliary reverb send from all in-world sounds.
             var query = AllEntityQuery<AudioComponent>();
             while (query.MoveNext(out var uid, out var comp))
             {
                 if (comp.Auxiliary != null)
                 {
-                    _audio.SetAuxiliary(uid, comp, null);
+                    _audio.SetAuxiliaryDirect(uid, comp, null);
                 }
             }
             return;
@@ -358,7 +361,7 @@ public sealed class EnvironmentalReverbSystem : EntitySystem
 
             if (comp.Auxiliary != _auxiliaryUid)
             {
-                _audio.SetAuxiliary(uid, comp, _auxiliaryUid.Value);
+                _audio.SetAuxiliaryDirect(uid, comp, _auxiliaryUid.Value);
             }
         }
     }
@@ -372,7 +375,7 @@ public sealed class EnvironmentalReverbSystem : EntitySystem
             {
                 if (comp.Auxiliary == _auxiliaryUid)
                 {
-                    _audio.SetAuxiliary(uid, comp, null);
+                    _audio.SetAuxiliaryDirect(uid, comp, null);
                 }
             }
 

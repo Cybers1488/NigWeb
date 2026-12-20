@@ -93,19 +93,6 @@ public sealed class WahhabiteSystem : EntitySystem
     private void OnMindAdded(Entity<WahhabiteFaithfulComponent> ent, ref MindAddedMessage args)
     {
         ApplyWahhabiteTraits(ent.Owner);
-
-        if (ent.Comp.BriefingSent || !TryComp<ActorComponent>(ent, out var actor))
-            return;
-
-        ent.Comp.BriefingSent = true;
-        var briefing = Loc.GetString("wahhabitae-briefing");
-        _chatManager.ChatMessageToOne(
-            ChatChannel.Server,
-            briefing,
-            briefing,
-            EntityUid.Invalid,
-            false,
-            actor.PlayerSession.Channel);
     }
 
     private void OnEmote(Entity<WahhabiteFaithfulComponent> ent, ref EmoteEvent args)
@@ -120,6 +107,8 @@ public sealed class WahhabiteSystem : EntitySystem
             _audio.PlayPvs(sound, ent.Owner, AudioParams.Default.WithPitchScale(pitch).WithVolume(2.5f));
             args.Handled = true;
         }
+
+        RaiseLocalEvent(new PrayAllahTriggeredEvent(ent.Owner));
     }
 
     private void OnGetEmoteSounds(Entity<WahhabiteFaithfulComponent> ent, ref GetEmoteSoundsEvent args)
